@@ -1,16 +1,16 @@
 =================================================================================================
-  E8 普朗克晶格湧現宇宙：Phase 8.2 [模組 2] — 「重力自己產生重力」全閉環實證
-  三大考題：純真空 GW 自生 1/r² 引力井 ＋ GW 透鏡效應 ＋ 全階非線性 Regge 雙波對撞
+  E8 Planck lattice emergent universe: Phase 8.2 [Module 2] -- gravity generating gravity, a closed-loop demonstration
+  three questions: a pure-vacuum GW self-generating a 1/r^2 well, GW lensing, and full-order nonlinear Regge two-wave collisions
 =================================================================================================
 
 =================================================================================================
-[Audit 2A] 純真空強重力波自生引力井 (T_matter ≡ 0, 零手寫 1/r 邊界, R_int = 9.4)
+[Audit 2A] pure-vacuum strong GW self-generating a gravitational well (T_matter = 0, no hand-written 1/r boundary, R_int = 9.4)
 =================================================================================================
-  [大複形就緒] E8: V_int=3407 | Tets=17104 | Edges=21618 | Voronoi散度=5.2e-15 | 平直赤字角=8.0e-15
+  [large complex ready] E8: V_int=3407 | Tets=17104 | Edges=21618 | Voronoi divergence=5.2e-15 | flat deficit=8.0e-15
 
-  [2A-1] 純真空 GW 振幅掃描 (σ = 1.00, k0 = 1.30, 相位平均 h_+) — 零物質空對照與 A² 標度律：
+  [2A-1] pure-vacuum GW amplitude scan (sigma = 1.00, k0 = 1.30, phase-averaged h_+) -- zero-matter null control and the A^2 scaling law:
   -----------------------------------------------------------------------------------------------------------
-  振幅 A_GW |  M_GW(Regge) | M_GW / A² |   Φ_min   | |Φ_min|/A² | CG殘差   | 外場冪次 α | 擬合R² | g/(GM/r²)
+  amplitude A_GW |  M_GW(Regge) | M_GW / A^2 |  Phi_min  | |Phi_min|/A^2 | CG residual | exterior exponent alpha | fit R^2 | g/(GM/r^2)
   -----------------------------------------------------------------------------------------------------------
        0.00 |     0.000000 |    0.0000 |  +0.00000 |     0.0000 |    0.0e0 |    -0.0000 | 0.0000 |    0.0000
        0.05 |     0.002749 |    1.0997 |  -0.00541 |     2.1635 |  1.0e-13 |     2.0381 | 0.9968 |    1.0092
@@ -19,23 +19,23 @@
        0.25 |     0.068860 |    1.1018 |  -0.13577 |     2.1724 |  1.0e-13 |     2.0381 | 0.9968 |    1.0092
        0.30 |     0.099245 |    1.1027 |  -0.19588 |     2.1765 |  1.0e-13 |     2.0381 | 0.9968 |    1.0092
 
-  [2A-2] 基準純重力波包 (A_GW = 0.30, M_GW = 0.09925) 外部徑向引力場 g_GW(r) = dΦ/dr 逐殼層對標牛頓律：
+  [2A-2] reference pure GW packet (A_GW = 0.30, M_GW = 0.09925): the exterior radial field g_GW(r) = dPhi/dr shell by shell against Newton:
   ----------------------------------------------------------------------------
-  徑向中點 r | 實測 g_GW(r) | 理論 GM_GW/r² | 相對比值 g/(GM/r²) | 偏差 (%)
+  radial midpoint r | measured g_GW(r) | theory GM_GW/r^2 | ratio g/(GM/r^2) | deviation (%)
   ----------------------------------------------------------------------------
        4.358 |     0.005418 |      0.005227 |            1.03669 |   +3.67%
        4.920 |     0.004046 |      0.004099 |            0.98691 |   -1.31%
        5.450 |     0.003339 |      0.003342 |            0.99917 |   -0.08%
        6.029 |     0.002794 |      0.002731 |            1.02329 |   +2.33%
        6.600 |     0.002279 |      0.002279 |            1.00002 |   +0.00%
-  [Audit 2A 耗時] 0.22 s | 自生外場 g ∝ r^(-2.0381) (R²=0.99677, 均值比 1.0092) | 井深 ∝ A^2.00666, 質量 ∝ A^2.00311！
+  [Audit 2A time] 0.21 s | self-generated exterior g ~ r^(-2.0381) (R^2=0.99677, mean ratio 1.0092) | depth ~ A^2.00666, mass ~ A^2.00311!
 
 =================================================================================================
-[Audit 2B] 純重力波透鏡效應：複數測試光子沿球心 z 軸掠過 (-b,0,0) 純 GW 能量包
+[Audit 2B] pure gravitational-wave lensing: a complex test photon flies along the z axis past a pure GW energy packet at (-b,0,0)
 =================================================================================================
-  [2B-1] 振幅掃描與零偏誤空對照 (撞擊參數 b = 2.80, h_+ 重力波包)：
+  [2B-1] amplitude scan and zero-bias null control (impact parameter b = 2.80, h_+ packet):
   -----------------------------------------------------------------------------------------------------------
-  振幅 A_GW | 實測偏折 Δθ(°) | Δθ / A² (°) | GR程函積分(°) | GR弦長公式(°) | 實測/程函 | 出口 z_cm | 辛能量漂移
+  amplitude A_GW | measured deflection dtheta(deg) | dtheta / A^2 (deg) | GR eikonal(deg) | GR chord formula(deg) | measured/eikonal | exit z_cm | symplectic drift
   -----------------------------------------------------------------------------------------------------------
        0.00 |        -0.0000 |        0.00 |       +0.0000 |       +0.0000 |    0.0000 |    +2.104 |    2.71e-3
        0.15 |        +1.6387 |       72.83 |       +1.5081 |       +1.3602 |    1.0866 |    +2.061 |    2.68e-3
@@ -43,52 +43,48 @@
        0.25 |        +4.3025 |       68.84 |       +4.0512 |       +3.7319 |    1.0620 |    +1.970 |    2.64e-3
        0.30 |        +5.9328 |       65.92 |       +5.6923 |       +5.3195 |    1.0423 |    +1.899 |    2.62e-3
 
-  [2B-2] 撞擊參數 1/b 標度律與 h_+ vs. h_× 四極偏振透鏡等價性 (A_GW = 0.30)：
+  [2B-2] impact-parameter 1/b scaling and the h_+ vs. h_x quadrupole lensing equivalence (A_GW = 0.30):
   -----------------------------------------------------------------------------------------------------------
-  撞擊參數 b | h_+ 實測Δθ(°) | h_× 實測Δθ(°) | 偏振差異% | GR程函積分(°) | Δθ·b (h_+) | 實測/程函 | 辛漂移
+  impact b | h_+ measured dtheta(deg) | h_x measured dtheta(deg) | pol difference % | GR eikonal(deg) | dtheta b (h_+) | measured/eikonal | symplectic drift
   -----------------------------------------------------------------------------------------------------------
         2.40 |       +6.5796 |       +6.8149 |    3.514% |       +7.1830 |     15.791 |    0.9160 |  2.61e-3
         2.80 |       +5.9328 |       +6.0585 |    2.096% |       +5.6923 |     16.612 |    1.0423 |  2.62e-3
         3.20 |       +5.1382 |       +5.0936 |    0.871% |       +4.4582 |     16.442 |    1.1525 |  2.63e-3
         3.60 |       +4.2727 |       +4.1729 |    2.363% |       +3.5245 |     15.382 |    1.2123 |  2.64e-3
-  [Audit 2B 耗時] 0.55 s | 空對照 Δθ(0) = -0.0000° | 振幅標度 Δθ ∝ A^1.9191 (弱場 A<=0.20) / A^1.8593 (全段) | h_+/h_× 差 3.514% (按 M_GW 歸一化 3.499%)！
+  [Audit 2B time] 0.55 s | null control dtheta(0) = -0.0000 deg | amplitude scaling dtheta ~ A^1.9191 (weak field A<=0.20) / A^1.8593 (full range) | h_+/h_x difference 3.514% (3.499% after M_GW normalisation)!
 
 =================================================================================================
-[Audit 2C] 雙強重力波正面對撞 — 全階精確非線性 Regge 曲率回力與強場紅線 (R_int = 6.0)
+[Audit 2C] head-on collision of two strong GWs -- full-order exact nonlinear Regge curvature backreaction and the strong-field line (R_int = 6.0)
 =================================================================================================
-  [對撞複形自檢] Tets=3236, Edges=4600, V_gw=283 | 平直赤字角=3.6e-15 | 非線性梯度 4 階 FD 誤差 = 3.31e-9 (PASS)
+  [collision complex self-check] Tets=3236, Edges=4600, V_gw=283 | flat deficit=3.6e-15 | nonlinear gradient vs. 4th-order FD err = 3.31e-9 (PASS)
 
-  [2C-1] 純雙波非線性交互作用 δh_NL = h_(1+2) - h_1 - h_2 雙線性 A1·A2 縮放律與偏振對照：
+  [2C-1] pure two-wave nonlinear interaction dh_NL = h_(1+2) - h_1 - h_2: bilinear A1 A2 scaling law and the polarisation comparison:
   ------------------------------------------------------------------------------------------------------------------
-  對撞組態 (A1, A2)            | ||δh_NL||_L2 | ||δh_NL||/(A1·A2) | 散射占比% | 核心跡占比% | 辛能量漂移 | Vmin/V0
+  collision case (A1, A2)      | ||dh_NL||_L2 | ||dh_NL||/(A1 A2) | scattering frac % | core trace frac % | symplectic drift | Vmin/V0
   ------------------------------------------------------------------------------------------------------------------
-  平行 h_+ + h_+ (0.02, 0.02)    |   2.29179e-5 |            0.0573 |    0.055% |      30.00% |    7.73e-5 |  0.9953
-  平行 h_+ + h_+ (0.04, 0.04)    |   9.16927e-5 |            0.0573 |    0.111% |      30.03% |    7.73e-5 |  0.9905
-  平行 h_+ + h_+ (0.04, 0.08)    |   1.83422e-4 |            0.0573 |    0.136% |      29.99% |    7.63e-5 |  0.9846
-  平行 h_+ + h_+ (0.08, 0.08)    |   3.67222e-4 |            0.0574 |    0.221% |      30.01% |    7.72e-5 |  0.9809
-  平行 h_+ + h_+ (0.16, 0.16)    |   1.47698e-3 |            0.0577 |    0.444% |      29.66% |    7.71e-5 |  0.9616
-  正交 h_+ + h_× (0.08, 0.08)    |   3.41864e-4 |            0.0534 |    0.171% |       5.21% |    5.50e-5 |  0.9806
+  parallel h_+ + h_+ (0.02, 0.02) |   2.29179e-5 |            0.0573 |    0.055% |      30.00% |    7.73e-5 |  0.9953
+  parallel h_+ + h_+ (0.04, 0.04) |   9.16927e-5 |            0.0573 |    0.111% |      30.03% |    7.73e-5 |  0.9905
+  parallel h_+ + h_+ (0.04, 0.08) |   1.83422e-4 |            0.0573 |    0.136% |      29.99% |    7.63e-5 |  0.9846
+  parallel h_+ + h_+ (0.08, 0.08) |   3.67222e-4 |            0.0574 |    0.221% |      30.01% |    7.72e-5 |  0.9809
+  parallel h_+ + h_+ (0.16, 0.16) |   1.47698e-3 |            0.0577 |    0.444% |      29.66% |    7.71e-5 |  0.9616
+  orthogonal h_+ + h_x (0.08, 0.08) |   3.41864e-4 |            0.0534 |    0.171% |       5.21% |    5.50e-5 |  0.9806
 
-  [2C-2] 強場雙重力波正面對撞壓力掃描 (A1 = A2 = A, 平行 h_+ + h_+) — 標定動態安全紅線：
+  [2C-2] strong-field head-on collision stress scan (A1 = A2 = A, parallel h_+ + h_+) -- pinning down the dynamic safety line:
   ----------------------------------------------------------------------------------------------------
-  單波振幅 A | 狀態             | 終止時間 t | 辛能量漂移 | 最小體積 Vmin/V0 | 峰值赤字角 | 非線性占比
+  single amplitude A | state         | stop time t | symplectic drift | min volume Vmin/V0 | peak deficit | nonlinear fraction
   ----------------------------------------------------------------------------------------------------
-        0.25 | 平穩么正散射           |       3.60 |    7.69e-5 |           0.9393 |     0.1041 |      0.70%
-        0.50 | 平穩么正散射           |       3.60 |    7.60e-5 |           0.8744 |     0.2166 |      1.45%
-        0.80 | 平穩么正散射           |       3.60 |    7.47e-5 |           0.7890 |     0.3641 |      2.51%
-        1.20 | 平穩么正散射           |       3.60 |    7.67e-5 |           0.6545 |     0.5869 |      4.25%
-        1.60 | 平穩么正散射           |       3.60 |    8.00e-5 |           0.4695 |     0.8521 |      6.45%
-        2.00 | 四面體翻轉/崩潰!        |      0.000 |        INF |           0.0000 |        INF |        ---
-        2.40 | 四面體翻轉/崩潰!        |      0.000 |        INF |           0.0000 |        INF |        ---
+        0.25 | steady unitary scattering |       3.60 |    7.69e-5 |           0.9393 |     0.1041 |      0.70%
+        0.50 | steady unitary scattering |       3.60 |    7.60e-5 |           0.8744 |     0.2166 |      1.45%
+        0.80 | steady unitary scattering |       3.60 |    7.47e-5 |           0.7890 |     0.3641 |      2.51%
+        1.20 | steady unitary scattering |       3.60 |    7.67e-5 |           0.6545 |     0.5869 |      4.25%
+        1.60 | steady unitary scattering |       3.60 |    8.00e-5 |           0.4695 |     0.8521 |      6.45%
+        2.00 | tetrahedron flip / collapse! |      0.000 |        INF |           0.0000 |        INF |        ---
+        2.40 | tetrahedron flip / collapse! |      0.000 |        INF |           0.0000 |        INF |        ---
 
 =================================================================================================
-[Phase 8.2 — 模組 2 動態數據裁決] Audit 2C 耗時 1.84 s | 總耗時 2.61 s
-  1) [Audit 2A] 純真空 GW 自生引力井 (T_matter≡0)：外場 g ∝ r^(-2.0381) (R²=0.99677, 比值 1.0092) | 井深 ∝ A^2.00666 | 空對照=0.0e0
-  2) [Audit 2B] 純重力波透鏡：空對照 Δθ(0)=-0.0000° | A=0.30, b=2.80 實測 +5.933° (實測/程函 1.0423) | Δθ ∝ A^1.9191 | h_+/h_× 差 3.514%
-  3) [Audit 2C] 全階非線性 Regge 雙波對撞 (FD誤 3.31e-9)：||δh_NL|| ∝ A^2.0011 (非對稱誤 0.04%) | 跡殘留(平行 30.0% vs 正交 5.2%) | 安全上界 A <= 1.60 (首崩 2.00)
-  => 模組 2 裁決：PASS — 「重力自己產生重力」全閉環（自生 1/r² 井、純 GW 透鏡、全階非線性 Regge 雙波散射與強場紅線）全面過關！
+[Phase 8.2 -- Module 2 dynamic data verdict] Audit 2C 1.95 s | total 2.71 s
+  1) [Audit 2A] pure-vacuum GW self-generated well (T_matter=0): exterior g ~ r^(-2.0381) (R^2=0.99677, ratio 1.0092) | depth ~ A^2.00666 | null control=0.0e0
+  2) [Audit 2B] pure GW lensing: null control dtheta(0)=-0.0000 deg | A=0.30, b=2.80 measured +5.933 deg (measured/eikonal 1.0423) | dtheta ~ A^1.9191 | h_+/h_x difference 3.514%
+  3) [Audit 2C] full-order nonlinear Regge two-wave collision (FD err 3.31e-9): ||dh_NL|| ~ A^2.0011 (asymmetry err 0.04%) | trace residual (parallel 30.0% vs orthogonal 5.2%) | safety ceiling A <= 1.60 (first collapse 2.00)
+  => Module 2 verdict: PASS -- the full gravity-generates-gravity loop (self-generated 1/r^2 well, pure GW lensing, full-order nonlinear Regge two-wave scattering and the strong-field line) all pass!
 =================================================================================================
-
-real	0m2.820s
-user	0m2.854s
-sys	0m0.017s
