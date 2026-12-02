@@ -8,44 +8,46 @@
 \begin{tikzpicture}
 \begin{groupplot}[
   group style={group size=2 by 1, horizontal sep=2.2cm},
-  width=6.4cm, height=5.2cm,
+  width=6.4cm, height=5.4cm,
   tick label style={font=\scriptsize}, label style={font=\small},
 ]
 \nextgroupplot[
   title={(a) harmonic amplitudes at $k_0=0.70$},
   xlabel={$\ell$}, ylabel={$A_\ell$},
-  ymode=log, ymin=1e-5, ymax=2e-2,
+  ymode=log, ymin=5e-6, ymax=3e-2,
   xtick={2,4,6,8},
-  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.8, text opacity=1},
+  legend style={font=\scriptsize, at={(0.98,0.02)}, anchor=south east, draw=none, fill=white, fill opacity=0.85, text opacity=1},
 ]
-\addplot[only marks, mark=*, mark size=2.8pt, blue] coordinates {
- (2,1.912e-4) (4,3.361e-3) (6,8.203e-4) (8,9.973e-6)
+\addplot[only marks, mark=*, mark size=2.6pt, blue] coordinates {
+ (2,4.8499e-4) (4,1.9221e-3) (6,8.203e-4) (8,9.973e-6)
 };
 \addlegendentry{$\mathbb{Z}^3$}
-\addplot[only marks, mark=square*, mark size=2.8pt, red] coordinates {
- (2,1.786e-4) (4,1.786e-4) (6,1.996e-4) (8,1.335e-5)
+\addplot[only marks, mark=square*, mark size=2.6pt, red] coordinates {
+ (2,1.9195e-4) (4,1.9221e-3) (6,1.001e-4) (8,1.335e-5)
 };
-\addlegendentry{$E_8 \rightarrow H_3$}
-\node[font=\scriptsize, anchor=north] at (axis cs:4,3e-5) {$A_4$: $18.8\times$ suppression};
+\addlegendentry{$E_8$ single seed}
+\addplot[only marks, mark=triangle*, mark size=3.0pt, black] coordinates {
+ (2,4.1546e-5) (4,9.7645e-5) (6,1.0009e-4) (8,1.2e-5)
+};
+\addlegendentry{$E_8$ 4-seed ensemble}
+\node[font=\scriptsize, anchor=north] at (axis cs:4,1.5e-5) {$A_4$: $19.7\times$};
 
 \nextgroupplot[
-  title={(b) pulling-order convergence},
-  xlabel={core radius $R_{\rm safe}$ [lattice units]}, ylabel={ratio},
-  xmin=4.0, xmax=8.0, ymin=0, ymax=22,
-  ylabel style={at={(axis description cs:-0.22,0.5)}},
-  legend style={font=\scriptsize, at={(0.97,0.06)}, anchor=south east, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+  title={(b) five-volume convergence},
+  xlabel={safe-core radius $R_{\rm safe}$}, ylabel={ratio},
+  xmin=4.0, xmax=9.0, ymin=0, ymax=28,
+  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.85, text opacity=1},
 ]
-\addplot[red, mark=*, mark size=2.4pt, error bars/.cd, y dir=both, y explicit] coordinates {
- (4.5,7.45) +- (0,2.42)
- (7.5,17.16) +- (0,1.94)
+\addplot[red, thick, mark=*, mark size=2.4pt] coordinates {
+ (4.5,8.64) (5.5,6.92) (6.5,10.18) (7.5,17.04) (8.5,17.16)
 };
 \addlegendentry{$\sigma_{\rm tot}(\mathbb{Z}^3)/\sigma_{\rm tot}(E_8)$}
-\addplot[blue, mark=square*, mark size=2.4pt, dashed] coordinates {
- (4.5,2.01) (7.5,1.26)
+\addplot[blue, thick, dashed, mark=square*, mark size=2.4pt] coordinates {
+ (4.5,17.4) (5.5,17.2) (6.5,19.9) (7.5,22.1) (8.5,24.4)
 };
-\addlegendentry{seed spread [$\times$]}
-\node[font=\scriptsize, anchor=west] at (axis cs:4.6,20) {$303 \to 1727$ vertices};
-\node[font=\scriptsize, anchor=west] at (axis cs:4.6,18.2) {$A_2$ median down $3.7\times$};
+\addlegendentry{$A_4(\mathbb{Z}^3)/A_4(E_8)$}
+\node[font=\scriptsize, anchor=north west, align=left] at (axis cs:4.05,13.2)
+  {$\alpha = 0.534 \pm 0.226$\\ vs $N^{-1/2} = 0.5$};
 \end{groupplot}
 \end{tikzpicture}
 \end{document}

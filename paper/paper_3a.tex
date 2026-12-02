@@ -17,6 +17,11 @@
     urlcolor=blue!60!black
 }
 
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\-\do\/\do\=}
+\makeatother
+\setlength{\emergencystretch}{3em}
+
 \newcommand{\Ih}{I_h}
 \newcommand{\Oh}{O_h}
 \newcommand{\Zphi}{\mathbb{Z}[\phi]}
@@ -30,8 +35,9 @@
 \newcommand{\TBH}{\mathcal{T}_{\mathrm{BH}}}
 \newcommand{\RBH}{\mathcal{R}_{\mathrm{BH}}}
 \newcommand{\ReffTD}{R_{\mathrm{eff}}^{\mathrm{TD}}}
+\newcommand{\ReffFD}{R_{\mathrm{eff}}^{\mathrm{FD}}}
 
-\title{\textbf{Conforming Regge Gravity, Spin-2 Isotropy, and Near-Horizon Echo Bounds on a Three-Dimensional $E_8 \to H_3$ Quasicrystal}}
+\title{\textbf{Conforming Regge Gravity, Spin-2 Isotropy, and Near-Horizon Echo Screening on a Three-Dimensional $E_8 \to H_3$ Quasicrystal}}
 
 \author{
 Yen-Fu Chen\thanks{Corresponding author: \texttt{dev@jecision.com}. ORCID: \texttt{0009-0007-5349-6846}.} \\
@@ -40,18 +46,12 @@ Yen-Fu Chen\thanks{Corresponding author: \texttt{dev@jecision.com}. ORCID: \text
 
 \date{December 2, 2026}
 
-% Long file paths inside \texttt{} do not break by default and push lines past the margin.
-\makeatletter
-\g@addto@macro\UrlBreaks{\do\_\do\.\do\-\do\/\do\=}
-\makeatother
-\setlength{\emergencystretch}{3em}
-
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Discretizing linearized and nonlinear Einstein gravity on a three-dimensional lattice confronts three structural obstacles: the Gibbons--Hawking conformal ghost mode, lattice-induced spin-2 birefringence and directional anisotropy, and tight observational bounds on Planck-scale near-horizon echoes. Building on the three-dimensional $E_8 \to H_3$ icosahedral quasicrystal complex ($\Ih$ spherical $5$-design) established in companion work, we present a zero-external-dependency Rust suite of seven discrete-exterior-calculus (DEC) and conforming $P_1 \to \text{Delaunay Schlaefli Regge}$ engines ($\Pi^{\mathsf{T}} \Kinc \Pi$) spanning linearized gravitons, nonlinear Regge self-gravity, and 1+1D black-hole horizon cavities. First, we verify exact discrete Kr\"oner--Calabi diffeomorphism cohomology ($93/93$ zero modes on $E_8$ with $\|\Kinc D\| = 1.01\times 10^{-17}$, versus $123 > 99$ fake soft modes on $\mathbb{Z}^3$), explicitly expose the bare Regge conformal ghost ($41/23$ negative modes; conformal-to-TT potential ratio $-0.8579$), and eliminate all negative modes ($0/0$) using continuum-exact de~Donder and trace coefficients $(c_{\mathrm{dD}}, c_{\mathrm{tr}}) = (1, 1)$ while preserving exact trace-free TT purity ($0.0000\%$ trace energy). On a single point cloud, scalar, Maxwell, and spin-2 gravitational waves share an infrared light cone ($v_{\mathrm{GW}}/v_{\mathrm{EM}} = 1.00124$, $v_{\mathrm{GW}}/v_S = 0.99170$), obey the $45^\circ$ quadrupole helicity law (max residual $2.40\times 10^{-3}$), and exhibit a five-direction graviton roundness CV of $0.0655\%$ ($12.8\times$ sharper than $\mathbb{Z}^3$). Second, resolving the open spin-2 pulling-triangulation limitation of Paper~2, a $1{,}024$-direction gauge-invariant polarization-averaged $Y_{\ell m}$ audit reveals that while vertices and polytopal DEC edges preserve $\Ih$ to $\|Q\|_F \sim 10^{-17}$, pulling subdivision introduces a $N_{\mathrm{poly}}^{-1/2}$ random-walk quadrupole ($\|Q\|_F = 6.594\times 10^{-3}$) that self-averages with volume: increasing the safe core $5.7\times$ ($303 \to 1{,}727$ vertices) shrinks median $A_2(E_8)$ by $3.7\times$, narrows the four-seed spread from $2.01\times$ to $1.26\times$, and raises total anisotropy suppression to $\sigma_{\mathrm{tot}}(\mathbb{Z}^3)/\sigma_{\mathrm{tot}}(E_8) = 17.2 \pm 1.7$, exposing the intrinsic $\ell = 6$ floor ($A_6 \approx 1.0\times 10^{-4}$). Third, full-order nonlinear Regge dynamics satisfy finite-amplitude Schlaefli and diffeomorphism identities ($\le 4.44\times 10^{-15}$), extend the strong-field stability ceiling ($h_{\mathrm{crit}} = 1.7853$ vs.~$1.5996$ on $\mathbb{Z}^3$), and demonstrate pure-vacuum ($T_{\mathrm{matter}} \equiv 0$) gravitational-wave self-gravity: a self-generated $1/r^2$ well ($g_{\mathrm{GW}} \propto r^{-2.0381}$, Newton ratio $1.0092$), test-photon lensing ($\Delta\theta \propto A_{\mathrm{GW}}^2/b$, eikonal ratio $1.0423$), and two-wave nonlinear scattering ($A^{2.0011}$). Finally, we confront four microscopic horizon models with the October~2026 GW250114 echo reflectivity bound $|\Rs| < 0.059$ (using an exact stationary Regge--Wheeler solver verified to $1.475\times 10^{-9}$ unitarity and cross-checked against a time-domain impedance boundary to $3.166\times 10^{-3}$). Both static hard walls and unitary $E_8$ band-edge walls ($d_{\mathrm{tp}} = 1.036\,\lP$) are ruled out ($16.9\times$ above bound), dissipative static lattices must absorb $> 99.652\%$ of incident energy ($\gamma_{\mathrm{diss}} > 2.8302$), Kerr frame dragging at $\chi_f = 0.68$ amplifies Boltzmann thermal reflectivity $15\times$ to $0.1360$ (constraining $\gamma_B < 0.705$), and the free-falling Painlev\'e--Gullstrand horizon inherits exact zero reflectivity ($|\RPG| \equiv 0$) directly from the measured subluminal $E_8$ dispersion ($\eta_2 = -0.0815 < 0$).
+Discretizing classical linearized and nonlinear general relativity on a three-dimensional lattice confronts three structural challenges: diffeomorphism-preserving stiffness operators free of spurious soft modes, lattice-induced spin-2 birefringence and rotational breaking, and observational constraints on Planck-scale near-horizon reflectivity. Treating the three-dimensional $E_8 \to H_3$ icosahedral quasicrystal ($\Ih$ spherical $5$-design) primarily as a deterministic discrete geometric regulator---while also auditing the observational bounds that apply if it is interpreted as a physical Planck-scale spacetime---we present a zero-external-dependency Rust suite of seven discrete-exterior-calculus (DEC) and conforming $P_1 \to \text{Delaunay Schlaefli Regge}$ engines ($\Pi^{\mathsf{T}} \Kinc \Pi$). First, on a flat cavity we verify exact discrete Kr\"oner--Calabi diffeomorphism cohomology ($93/93$ zero modes for $V_{\mathrm{deep}} = 31$ on $E_8$, $\|\Kinc D\| = 1.01\times 10^{-17}$, versus $123 > 99$ with $24$ spurious soft modes for $V_{\mathrm{deep}} = 33$ on $\mathbb{Z}^3$), expose the expected bare-Regge conformal negative modes ($41$ on $E_8$, $23$ on $\mathbb{Z}^3$), and achieve strictly positive-definite harmonic-gauge stabilization ($0/0$ negative modes) at the unique continuum-exact de~Donder and trace-reversal coefficients $(c_{\mathrm{dD}}, c_{\mathrm{tr}}) = (1, 1)$ with static TT trace energy $0.0000\%$ and evolved trace leak $\le 0.0653\%$. On a shared point cloud, scalar, Maxwell, and spin-2 waves agree within $\approx 1.0\%$ in the infrared (with $v_2(0)$ converging from $0.9898$ to $0.9971$ as core radius grows from $4.5$ to $8.5$), satisfy the $45^\circ$ quadrupole helicity law ($2.40\times 10^{-3}$), and yield $12.8\times$ sharper five-direction graviton roundness ($0.0655\%$ vs.~$0.8401\%$). Second, diagnosing and mitigating Paper~2's spin-2 pulling-triangulation limitation via a $1{,}024$-direction gauge-invariant polarization-averaged $Y_{\ell m}$ probe across five safe-core volumes ($N_{\mathrm{safe}} = 303 \to 2{,}717$), we separate machine-precision $\Ih$ symmetry of vertices and polytopal DEC edges ($\|Q\|_F \sim 10^{-17}$) from the pulling-injected quadrupole ($\|Q\|_F = 6.594\times 10^{-3}$): $A_2(E_8)$ scales as $N_{\mathrm{safe}}^{-0.534\pm 0.226}$, $A_4(\mathbb{Z}^3)/A_4(E_8)$ rises to $24.4\times$, and a four-seed pulling ensemble average at $R_{\mathrm{safe}} = 7.5$ cuts $A_2$ by $4.6\times$ to $4.15\times 10^{-5}$ ($\sigma_{\mathrm{tot}}$ ratio $36.3\times$), isolating the intrinsic $\Ih$ $\ell = 6$ floor ($A_6 = 1.001\times 10^{-4}$). Third, full-order nonlinear Regge dynamics satisfy finite-amplitude Schlaefli and diffeomorphism identities ($\le 4.44\times 10^{-15}$), extend the mesh-stability ceiling ($h_{\mathrm{crit}} = 1.7853$ vs.~$1.5996$), and pass percentage-level consistency checks of Isaacson-sourced effective self-gravity and two-wave nonlinear Regge scattering. Finally, using a stationary Regge--Wheeler solver ($1.475\times 10^{-9}$ unitarity), a non-circular time-domain impedance wall ($3.166\times 10^{-3}$), and a 1+1D dispersive Painlev\'e--Gullstrand (PG) evolution, we screen four near-horizon models against the October~2026 GW250114 bound $|\Rs| < 0.059$: static hard walls and unitary $E_8$ band-edge walls ($d_{\mathrm{tp}} = 1.036\,\lP$) are ruled out ($16.9\times$), Kerr $\chi_f = 0.68$ Boltzmann membranes are sensitive to barrier bandwidth ($\ReffFD = 0.054\text{--}0.073$ over the Kerr transparent band, straddling $0.059$), and the subluminal $E_8$ PG horizon ($\eta_2 = -0.0815 < 0$) suppresses interior escape $263\times$ relative to a superluminal reference and produces no late-time reflection echo ($7.01\times$ below a hard-wall control).
 \end{abstract}
 
 \tableofcontents
@@ -62,40 +62,43 @@ Discretizing linearized and nonlinear Einstein gravity on a three-dimensional la
 \label{sec:intro}
 % ============================================================================
 
-Constructing a discrete, coordinate-free formulation of linearized and nonlinear general relativity that simultaneously preserves diffeomorphism invariance, avoids unphysical ghosts, suppresses directional birefringence, and confronts precision gravitational-wave observations remains a central challenge in discrete quantum gravity~\cite{Regge1961,RocekWilliams1981,Cheeger1984,FriedbergLee1984}. On periodic three-dimensional cubic lattices ($\mathbb{Z}^3$, symmetry $\Oh$), crystallographic restriction forces leading rotational breaking at fourth order in spherical harmonics ($\ell = 4$), splitting the two transverse-traceless (TT) gravitational-wave polarizations ($h_+, h_\times$) along generic propagation directions and destabilizing bare simplicial stencils.
+Constructing a discrete, coordinate-free formulation of linearized and nonlinear general relativity that simultaneously preserves exact diffeomorphism zero modes, maintains a well-posed hyperbolic evolution in harmonic gauge, suppresses lattice-induced spin-2 birefringence, and connects cleanly to gravitational-wave observations remains a long-standing problem in discrete gravity~\cite{Regge1961,RocekWilliams1981,Cheeger1984,FriedbergLee1984,BrewinGentle2001,BahrDittrich2009,Christiansen2011,DittrichSteinhaus2014}. On periodic three-dimensional cubic lattices ($\mathbb{Z}^3$, point group $\Oh$), crystallographic restriction forces leading rotational breaking at fourth order in spherical harmonics ($\ell = 4$), splitting the two transverse-traceless (TT) gravitational-wave polarizations ($h_+, h_\times$) along generic directions and introducing spurious soft modes when cubes are subdivided into tetrahedra.
 
-In companion work (Paper~2~\cite{Paper2}), we demonstrated that deterministic three-dimensional icosahedral quasicrystals obtained by cut-and-project from $D_6 \subset E_8$ over $\Zphi$ carry the non-crystallographic point group $\Ih = A_5 \times \mathbb{Z}_2$---a spherical $5$-design that eliminates $\ell = 4$ anisotropy in scalar dispersion ($402\times\text{--}5{,}171\times$ total reduction) and suppresses cubic stepping in non-perturbative gauge potentials---while leaving open a concrete question in the spin-2 sector (Paper~2, Section~6, Limitation~6): \emph{how does pulling triangulation of co-spherical Voronoi--Delaunay polyhedra affect spin-2 rotational symmetry, nonlinear Regge self-gravity, and near-horizon gravitational-wave phenomenology?}
+In companion work (Paper~2~\cite{Paper2}), we showed that deterministic three-dimensional icosahedral quasicrystals cut-and-projected from $D_6 \subset E_8$ over $\Zphi$ carry the non-crystallographic icosahedral group $\Ih = A_5 \times \mathbb{Z}_2$---a spherical $5$-design that removes $\ell = 4$ scalar dispersion anisotropy ($402\times\text{--}5{,}171\times$ total RMS reduction) and suppresses cubic stepping in non-perturbative gauge potentials---while leaving open Paper~2, Section~6, Limitation~6: \emph{how does pulling triangulation of co-spherical Voronoi--Delaunay polyhedra affect spin-2 rotational symmetry, nonlinear Regge dynamics, and near-horizon gravitational-wave phenomenology?}
 
-This paper answers that question across a unified suite of seven zero-external-dependency Rust engines, tying the discrete $E_8 \to H_3$ gravitational sector directly to three real-world astrophysical bounds through a single measured dispersion parameter, $\eta_2 = -0.0815 < 0$ (strictly subluminal quadratic dispersion with vanishing linear term $|\eta_1| < 10^{-16}$):
+\paragraph{Unified Physical Stance: Geometric Regulator First, Physical-Lattice Audit Explicit.}
+To avoid mixing incompatible interpretations of finite-lattice residuals, we adopt one explicit primary stance throughout this paper: \textbf{the $E_8 \to H_3$ complex is studied primarily as a 3D discrete geometric regulator and effective lattice model for classical and semiclassical gravity}. Within this regulator interpretation, $\sim 0.3\%\text{--}1\%$ infrared speed offsets at finite patch radius are finite-volume discretization artifacts that we track toward unity as safe-core volume increases. Whenever we additionally ask what constraints arise if the same lattice is promoted to a \emph{physical} Planck-scale spacetime ($a = \kappaSM\lP$, Section~\ref{sec:multi_messenger} and Section~\ref{sec:horizon_echoes}), we confront it candidly with the strongest astrophysical bounds---specifically gravitational Cherenkov radiation from ultra-high-energy cosmic rays (UHECRs)~\cite{MooreNelson2001}, preferred-frame GW170817 tensor-speed bounds~\cite{GW170817,Oost2018}, and the October~2026 GW250114 near-horizon reflectivity limit $|\Rs| < 0.059$~\cite{GW250114PRL,Prasad2026}.
+
+Our four principal contributions are:
 \begin{enumerate}
-    \item \textbf{GW170817 multi-messenger light cone and chiral spin ratio}: On a single point cloud and unified primal--dual complex, we construct a conforming $P_1 \to \text{Schlaefli Regge}$ operator that first exposes the genuine Gibbons--Hawking conformal ghost in bare Regge calculus and then eliminates all negative modes using continuum-exact de~Donder and trace coefficients $(1, 1)$. Time-domain symplectic evolution establishes a common scalar--photon--graviton light cone, verifies the $45^\circ$ spin-2 helicity transformation law, and measures a live chiral rotation ratio $\mathrm{GW}/\mathrm{EM} = 2.01519$ (within $0.76\%$ of the spin ratio $2:1$), while confirming a $1.8\times 10^{66}\times$ safety margin against the GW170817 Lorentz-invariance bound.
-    \item \textbf{Resolution of Paper~2's spin-2 pulling-triangulation limitation}: Extending the $1{,}024$-direction Fibonacci spherical-harmonic ($Y_{\ell m}$) probe to the gauge-invariant polarization-averaged spin-2 velocity $v_2(\hat{\mathbf{k}}) = k_0^{-1}\sqrt{\tfrac{1}{2}(\omega_+^2 + \omega_\times^2)}$ on a 2-ring safe core, we trace the residual $A_2(E_8)$ quadrupole directly to pulling-triangulation index ordering ($\|Q\|_F = 6.594\times 10^{-3}$ on pulled Regge edges versus $\sim 10^{-17}$ on vertices and polytopal DEC edges). Across multi-seed volume scaling ($303 \to 1{,}727$ safe-core vertices), $A_2$ self-averages as $N_{\mathrm{poly}}^{-1/2}$, raising $\sigma_{\mathrm{tot}}(\mathbb{Z}^3)/\sigma_{\mathrm{tot}}(E_8)$ from $7.45\times$ to $17.2 \pm 1.7\times$ and revealing the intrinsic $\ell = 6$ floor ($A_6 \approx 1.0\times 10^{-4}$).
-    \item \textbf{Nonlinear Regge invariants, strong-field ceiling, and pure-vacuum self-gravity}: Using an intrinsic Cayley--Menger tetrahedral solver, we verify finite-amplitude Schlaefli and diffeomorphism identities up to $10\%$ edge deformations ($\le 4.44\times 10^{-15}$), locate the strong-field conformal-ghost revival ceiling ($h_{\mathrm{crit}} = 1.7853$ on $E_8$ vs.~$1.5996$ on $\mathbb{Z}^3$), and close the pure-vacuum ($T_{\mathrm{matter}} \equiv 0$) ``gravity generates gravity'' loop via Isaacson-sourced well relaxation, time-domain photon lensing, and full-order two-wave nonlinear Regge collisions.
-    \item \textbf{Observational confrontation with GW250114 ($|\Rs| < 0.059$)}: Combining the PRL~2025 remnant parameters of GW250114 ($M_f^{\mathrm{src}} = 62.7\,M_\odot$, $\chi_f = 0.68$, $z = 0.090$~\cite{GW250114PRL}) with the October~2026 near-horizon echo reflectivity bound $|\Rs| < 0.059$~\cite{Prasad2026}, we audit four microscopic horizon models using an exact stationary Regge--Wheeler scattering matrix cross-checked against a time-domain impedance boundary. Both static hard walls and unitary static $E_8$ band-edge walls ($d_{\mathrm{tp}} = 1.036\,\lP$) are ruled out by $16.9\times$; Kerr frame dragging at $\chi_f = 0.68$ amplifies Boltzmann thermal reflectivity $15\times$ to $0.1360$ (constraining $\gamma_B < 0.705$); and the free-falling Painlev\'e--Gullstrand horizon survives naturally with $|\RPG| \equiv 0$ precisely because $\eta_2 = -0.0815 < 0$ prevents superluminal horizon leakage.
+    \item \textbf{Diffeomorphism-exact Regge cohomology, unique harmonic-gauge stabilization, and multi-messenger light cone}: On a unified primal--dual complex, we verify exact $93/93$ discrete Kr\"oner--Calabi diffeomorphism zero modes on $E_8$ (versus $24$ spurious soft modes on $\mathbb{Z}^3$), derive the uniqueness of continuum-exact harmonic-gauge coefficients $(c_{\mathrm{dD}}, c_{\mathrm{tr}}) = (1, 1)$ under 4D trace-reversal $\bar{h}_{ij} = h_{ij} - \frac{1}{2}(\mathrm{Tr}\,h)\delta_{ij}$, and verify three-messenger infrared light-cone agreement within $\approx 1.0\%$ (converging to $-0.29\%$ at $R_{\mathrm{safe}} = 8.5$), $45^\circ$ quadrupole helicity ($2.40\times 10^{-3}$), $12.8\times$ sharper five-direction graviton roundness, and a synthetic parity-breaking helicity-ratio probe ($\mathrm{GW}/\mathrm{EM} = 2.020\text{--}2.027$ extrapolated to $k_0^2 \to 0$).
+    \item \textbf{Five-volume diagnosis and ensemble mitigation of spin-2 pulling systematics}: Extending the $1{,}024$-direction Fibonacci $Y_{\ell m}$ probe to the gauge-invariant polarization-averaged spin-2 velocity across five safe-core radii ($R_{\mathrm{safe}} \in [4.5, 8.5]$, $N_{\mathrm{safe}} = 303 \to 2{,}717$), we prove that vertices and polytopal DEC edges preserve $\Ih$ to $\|Q\|_F \sim 10^{-17}$ while pulling subdivision injects a $N_{\mathrm{safe}}^{-0.534 \pm 0.226}$ quadrupole ($\|Q\|_F = 6.594\times 10^{-3}$). Across the five volumes, $A_4(\mathbb{Z}^3)/A_4(E_8)$ climbs to $24.4\times$, and a four-seed pulling ensemble average at $R_{\mathrm{safe}} = 7.5$ cuts $A_2$ by $4.6\times$ (raising total anisotropy suppression to $36.3\times$) and cleanly isolates the intrinsic $\Ih$ $\ell = 6$ floor ($A_6 = 1.001\times 10^{-4}$).
+    \item \textbf{Nonlinear Regge invariants, mesh-stability ceiling, and effective self-gravity consistency checks}: Using an intrinsic Cayley--Menger tetrahedral solver, we verify finite-amplitude Schlaefli and diffeomorphism identities up to $10\%$ edge deformations ($\le 4.44\times 10^{-15}$), locate the large-deformation mesh-stability ceiling ($h_{\mathrm{crit}} = 1.7853$ on $E_8$ vs.~$1.5996$ on $\mathbb{Z}^3$), and pass percentage-level ($1\%\text{--}4\%$) consistency checks of Isaacson-sourced effective self-gravity, photon lensing, and full-order two-wave nonlinear Regge scattering.
+    \item \textbf{Near-horizon echo screening against GW250114 ($|\Rs| < 0.059$) with time-domain dispersive PG scattering}: Combining exact stationary Regge--Wheeler scattering ($1.475\times 10^{-9}$ unitarity), a non-circular time-domain impedance wall ($3.166\times 10^{-3}$), broadband frequency-dependent weighting, and a genuine 1+1D time-domain dispersive Painlev\'e--Gullstrand (PG) PDE solver, we rule out static hard walls and unitary $E_8$ band-edge walls ($16.9\times$ above bound), show quantitatively why Kerr $\chi_f = 0.68$ Boltzmann thermal membranes straddle $0.059$ ($\ReffFD = 0.054\text{--}0.073$ over the Kerr transparent band) and must remain a screening proxy pending full Teukolsky modeling, and demonstrate directly in time-domain scattering that subluminal $E_8$ dispersion ($\eta_2 = -0.0815 < 0$) blocks interior escape by $263\times$ relative to a superluminal reference and yields zero late-time reflection echo ($7.01\times$ below a hard-wall control).
 \end{enumerate}
 
 \paragraph{Explicit Scope and Non-Claims.}
-To maintain strict scientific clarity, we state five boundaries up front (detailed quantitatively in Section~\ref{sec:boundaries}):
+We summarize five boundaries up front (detailed quantitatively in Section~\ref{sec:boundaries}):
 \begin{itemize}
-    \item \textbf{Classical and semiclassical gravitational focus}: This paper covers classical linearized/nonlinear Regge dynamics and 1+1D semiclassical horizon cavities. Multi-spin entanglement area laws ($\kappaSM \in [3.243, 3.507]\,\lP$, quoted here as input from companion modules) and one-loop black-hole logarithmic entropies ($+\frac{106}{45}\ln A_H$, Lean~4 \texttt{Link~5}) are separated into a dedicated \texttt{hep-th} companion study (Paper~3B).
-    \item \textbf{Preserved native verdicts}: Three legacy engines carry non-\texttt{PASS} native verdicts (\texttt{8.1~m1}: \texttt{CHECK}; \texttt{8.1~m4} and \texttt{8.2~m1}: \texttt{PARTIAL PASS}). We do \emph{not} relax any threshold to force green labels; each residual ($Y_6 = 2.373\%$, $P_1$ UV roll-off $12.93\%$, and $+3.46\%$ continuum extrapolation offset) is diagnosed and reported as an explicit discrete-physics boundary.
-    \item \textbf{Self-gravity scope}: Module~\texttt{8.2~m2} implements self-consistent relaxation of a metric potential sourced by Isaacson-type Regge wave energy (Audit~2A) together with time-domain photon lensing and two-wave Regge collisions (Audits~2B--2C); it is not a full 3+1D numerical-relativity binary black-hole merger solver with dynamical BSSN/ADM constraint evolution.
-    \item \textbf{Semiclassical Kerr approximation}: Our 1+1D wave barrier is the Schwarzschild Regge--Wheeler potential. Applying the Kerr $\chi_f = 0.68$ co-rotating Boltzmann factor to it is an effective approximation rather than a full 2+1D Teukolsky evolution, and the $|\Rs| < 0.059$ bound of Ref.~\cite{Prasad2026} is quoted for a frequency-independent constant reflectivity.
-    \item \textbf{Screening, not confirmation}: Exact zero echo reflectivity ($|\RPG| \equiv 0$) in the free-falling Painlev\'e--Gullstrand branch is a survival/screening check consistent with GW250114, not a positive observational detection of a quasicrystalline horizon.
+    \item \textbf{Classical and semiclassical gravitational focus}: Multi-spin entanglement area laws ($\kappaSM \in [3.243, 3.507]\,\lP$, quoted below with its explicit derivation summary) and one-loop black-hole logarithmic entropies ($+\frac{106}{45}\ln A_H$, Lean~4 \texttt{Link~5}) are treated separately in a dedicated \texttt{hep-th} companion study (Paper~3B).
+    \item \textbf{Preserved native verdicts}: Three legacy engines carry non-\texttt{PASS} native verdicts (\texttt{8.1~m1}: \texttt{CHECK}; \texttt{8.1~m4} and \texttt{8.2~m1}: \texttt{PARTIAL PASS}). No threshold is relaxed; each residual is reported as a quantitative discrete-physics boundary.
+    \item \textbf{Harmonic-gauge stabilization, not path-integral cure}: Adding $(c_{\mathrm{dD}}, c_{\mathrm{tr}}) = (1, 1)$ stabilizes the 3+1 hyperbolic evolution operator in harmonic gauge; it does not resolve the Euclidean Gibbons--Hawking--Perry conformal-factor indefiniteness of quantum gravity path integrals.
+    \item \textbf{Effective self-gravity consistency checks}: Module~\texttt{8.2~m2} couples Isaacson-type Regge energy density to discrete Poisson relaxation (Audit~2A) and performs time-domain photon lensing and full-order two-wave Regge collisions (Audits~2B--2C); it is not a full 3+1D dynamical BSSN/ADM numerical-relativity solver.
+    \item \textbf{Screening vs.~full Teukolsky inference}: Our 1+1D barrier is the Schwarzschild Regge--Wheeler potential, whereas the $|\Rs| < 0.059$ bound of Ref.~\cite{Prasad2026} is a Teukolsky flux-normalized constant-reflectivity limit. Accordingly, hard-wall exclusions are robust, O(1) Boltzmann/dissipation thresholds are convention-sensitive screening estimates, and PG zero-echo survival is a consistency screening check rather than a positive observational detection.
 \end{itemize}
 
 % ============================================================================
-\section{Conforming $P_1 \to$ Schlaefli Regge Formulation and Ghost Elimination}
+\section{Conforming $P_1 \to$ Schlaefli Regge Formulation and Harmonic-Gauge Stabilization}
 \label{sec:regge_formulation}
 % ============================================================================
 
 \subsection{Unified Primal--Dual Complex and Seven-Engine Architecture}
 
-All 3D spatial engines generate equal-density $E_8 \to H_3$ point clouds from $D_6 \subset E_8$ over $\Zphi$ with acceptance radius $w_\perp = 0.80$ ($\aeff \approx 1.00$), paired with matched-density cubic controls ($\mathbb{Z}^3$, and FCC/BCC in \texttt{8.1~m1}). From the identical point set, exact 3D half-space clipping builds the Voronoi dual complex $(\star_0, \star_1, \star_2)$ for DEC $0$-form scalars and $1/2$-form Maxwell fields, while deterministic pulling triangulation of empty-sphere Delaunay polytopes builds a 100\% conformal 3D tetrahedral complex for the spin-2 Regge sector. Table~\ref{tab:engine_inventory} summarizes the discretization, machine-precision geometric gates, and native verdicts across all seven engines.
+All 3D spatial engines generate equal-density $E_8 \to H_3$ point clouds from $D_6 \subset E_8$ over $\Zphi$ with acceptance radius $w_\perp = 0.80$ ($\aeff \approx 1.00$), paired with matched-density cubic controls ($\mathbb{Z}^3$, plus FCC/BCC in \texttt{8.1~m1}). Exact 3D half-space clipping builds the Voronoi dual complex $(\star_0, \star_1, \star_2)$ for DEC $0$-form scalars and $1/2$-form Maxwell fields, while deterministic pulling triangulation of empty-sphere Delaunay polytopes builds a conformal 3D tetrahedral complex for the spin-2 Regge sector. Table~\ref{tab:engine_inventory} summarizes all seven engines (total default runtime $42.68\,\mathrm{s}$).
 
 \begin{table}[t]
 \centering
-\caption{Complete inventory of the seven zero-dependency Rust gravity engines in Paper~3A (all compiling with \texttt{rustc -O} at $0$ errors and $0$ warnings; total default runtime $\approx 40\,\mathrm{s}$). Native verdicts are preserved verbatim without threshold relaxation.}
+\caption{Complete inventory of the seven zero-dependency Rust gravity engines in Paper~3A (all compiling with \texttt{rustc -O} at $0$ errors and $0$ warnings; total default runtime $42.68\,\mathrm{s}$). Native verdicts are preserved verbatim without threshold relaxation.}
 \label{tab:engine_inventory}
 \vspace{4pt}
 \footnotesize
@@ -110,138 +113,186 @@ Tag & Engine (\texttt{src/}) & Discretization & Key Scale ($E_8$) & Geometric Ga
 \texttt{8.1~m4} & \texttt{e8\_phase8\_m4\_chiral\_gw\_and\_ligo.rs} & 3D self-adjoint chiral curl + Kerr echo & $T=13{,}864$, $V_{\mathrm{gw}}=1{,}727$ & Self-adj $3.8\times 10^{-16}$ & $2.41\,\mathrm{s}$ & \textbf{PARTIAL} ($P_1$ UV) \\
 \texttt{8.2~m1} & \texttt{e8\_phase8\_2\_m1\_nonlinear\_regge\_bianchi.rs} & Intrinsic Cayley--Menger nonlinear Regge & $T=412 / 7{,}988$ & NL Schlaefli $4.4\times 10^{-15}$ & $0.86\,\mathrm{s}$ & \textbf{PARTIAL} (1B $+3.5\%$) \\
 \texttt{8.2~m2} & \texttt{e8\_phase8\_2\_m2\_gw\_self\_gravity.rs} & Isaacson relaxation + time-domain scatter & $T=17{,}104$, $V_{\mathrm{int}}=3{,}407$ & FD grad $3.3\times 10^{-9}$ & $2.61\,\mathrm{s}$ & \textbf{PASS} \\
-\texttt{9B-m2}  & \texttt{e8\_phase9b\_m2\_planck\_horizon\_echoes.rs} & 1+1D 4th-order RK4 + RW scattering & $r_* \in [-320, 320]\,M$ & Isospec $0.0035\%$ & $28.31\,\mathrm{s}$ & \textbf{PASS} (+ T2) \\
+\texttt{9B-m2}  & \texttt{e8\_phase9b\_m2\_planck\_horizon\_echoes.rs} & 1+1D RK4 + RW scattering + PG PDE & $r_* \in [-320, 320]\,M$ & Isospec $0.0035\%$ & $28.31\,\mathrm{s}$ & \textbf{PASS} (+ T2) \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
-\subsection{Discrete Kr\"oner--Calabi Cohomology and Bare Regge Conformal Ghosts}
+\subsection{Discrete Kr\"oner--Calabi Cohomology and Bare-Regge Conformal Modes}
 
-In three-dimensional Euclidean Regge calculus~\cite{Regge1961,RocekWilliams1981}, the linearized Einstein--Hilbert (incompatibility) stiffness matrix acting on edge-length perturbations $\delta\ell_e$ is assembled tetrahedron-by-tetrahedron from the exact symmetric dihedral-angle derivatives $\partial\theta_a/\partial\ell_b$ (derived via the $12\times 6$ vertex-displacement chain rule in Appendix~\ref{app:regge_deriv}):
+In three-dimensional Euclidean Regge calculus~\cite{Regge1961,RocekWilliams1981}, the second variation of the Regge action $S_{\mathrm{Regge}} = \sum_e \ell_e \varepsilon_e$ around flat space is $\delta^2 S_{\mathrm{Regge}} = -\sum_t \sum_{a,b=1}^6 (\partial\theta_{t,a}/\partial\ell_{t,b})\,\delta\ell_{t,a}\delta\ell_{t,b}$. To match the continuum Fierz--Pauli / Einstein--Hilbert quadratic form $E_{\mathrm{inc}} = \int h_{ij} (\mathrm{inc}\,h)^{ij}\,d^3x$ under the metric-to-edge scaling $\delta\ell_e \approx \frac{1}{2}\ell_e h_{\hat{e}\hat{e}}$, we normalize the discrete incompatibility stiffness matrix with the exact factor of~$4$ relative to the bare Roček--Williams Hessian:
 \begin{equation}
 \left(\Kinc\,\delta\ell\right)_e = 4 \sum_{t \ni e} \sum_{b=1}^{6} \frac{\partial\theta_{t,e}}{\partial\ell_{t,b}}\,\delta\ell_{t,b}.
 \label{eq:k_inc}
 \end{equation}
-Per-tetrahedron Schlaefli identities $\sum_a \ell_a (\partial\theta_a/\partial\ell_b) = 0$ hold to $4.7\times 10^{-15}$ on $E_8$ ($8.9\times 10^{-16}$ on $\mathbb{Z}^3$), and analytic $\partial\theta/\partial\ell$ matches central finite differences to $2.65\times 10^{-10}$.
+This factor of~$4$ affects neither the zero-mode count nor sign inertia, while setting the continuum-limit phase velocity of TT waves directly to $c_{\mathrm{GW}} = 1$. Per-tetrahedron Schlaefli identities $\sum_a \ell_a (\partial\theta_a/\partial\ell_b) = 0$ hold to $4.7\times 10^{-15}$ on $E_8$ ($8.9\times 10^{-16}$ on $\mathbb{Z}^3$), and analytic $\partial\theta/\partial\ell$ (Appendix~\ref{app:regge_deriv}) matches central finite differences to $2.65\times 10^{-10}$.
 
-Engine~\texttt{8.1~m2} audits the exact discrete Kr\"oner--Calabi (linearized Bianchi) cochain complex on a spherical cavity ($R_{\mathrm{cav}} = 2.65$):
+Engine~\texttt{8.1~m2} audits the exact discrete Kr\"oner--Calabi cochain complex on a spherical cavity ($R_{\mathrm{cav}} = 2.65$; $E_{\mathrm{int}} = 344$, $V_{\mathrm{deep}} = 31$ on $E_8$; $E_{\mathrm{int}} = 418$, $V_{\mathrm{deep}} = 33$ on $\mathbb{Z}^3$):
 \begin{itemize}
-    \item \textbf{Exact diffeomorphism zero modes ($m_g = 0$)}: For arbitrary infinitesimal vertex displacements $\xi_v \in \mathbb{R}^3$ on the $V_{\mathrm{deep}} = 31$ interior vertices, the induced edge deformations $\delta\ell = D\xi$ satisfy $\|\Kinc D\| = 1.01\times 10^{-17}$ on $E_8$ ($6.17\times 10^{-18}$ on $\mathbb{Z}^3$). Full dense diagonalization counts \emph{exactly} $93 = 3|V_{\mathrm{deep}}|$ zero modes on $E_8 \to H_3$ with zero spurious soft modes ($\lambda_{\min,+} = 0.51839$), whereas the pulled $\mathbb{Z}^3$ cavity exhibits $123 > 99 = 3|V_{\mathrm{deep}}|$ zero modes ($24$ extra soft modes from degenerate cubic diagonals).
-    \item \textbf{Exposure of the Gibbons--Hawking conformal ghost}: Without gauge-fixing or trace stabilization, the unconstrained cavity spectrum honestly exposes $61$ negative modes on $E_8$ ($\lambda_{\min} = -3.98$) and $63$ on $\mathbb{Z}^3$. Projecting onto the all-vertex York-TT subspace suppresses $95.1\%$ of the $E_8$ negative modes ($61 \to 3$, with strictly positive DeWitt metric $\min G_{\mathrm{DW}} = +2.3035$), while an anti-self-delusion autopsy shows that the $3$ residual negative modes carry $9.7\%\text{--}12.3\%$ tetrahedral-level trace leakage ($\sum V(\mathrm{Tr}\,h)^2/\sum V\mathrm{Tr}(h^2)$) near $r/R_{\mathrm{cav}} \approx 0.68$.
-    \item \textbf{Zero-parameter continuum calibration}: On a large cavity ($R_{\mathrm{cav}} = 6.8$, $T = 8{,}108$), Richardson extrapolation in true effective wavenumber $k_{\mathrm{eff}}^2 \to 0$ yields $v_{\mathrm{GW}}(0) = 1.00568$ ($+0.568\%$) and conformal-to-Einstein-Hilbert ratio $-0.97735$ ($2.265\%$ from $-1.000$), with four-direction polarization splitting $\le 0.026\%$ on $E_8$ versus $1.480\%$ on $\mathbb{Z}^3$.
+    \item \textbf{Exact diffeomorphism zero modes ($m_g = 0$)}: For arbitrary infinitesimal vertex shifts $\xi_v \in \mathbb{R}^3$ on interior vertices, induced edge deformations $\delta\ell = D\xi$ satisfy $\|\Kinc D\| = 1.01\times 10^{-17}$ on $E_8$ ($6.17\times 10^{-18}$ on $\mathbb{Z}^3$). Full dense diagonalization counts \emph{exactly} $93 = 3|V_{\mathrm{deep}}|$ ($V_{\mathrm{deep}} = 31$) zero modes on $E_8 \to H_3$ with zero spurious soft modes ($\lambda_{\min,+} = 0.51839$), whereas the pulled $\mathbb{Z}^3$ cavity exhibits $123 > 99 = 3|V_{\mathrm{deep}}|$ ($V_{\mathrm{deep}} = 33$) zero modes ($24$ extra soft modes arising from degenerate cubic diagonals).
+    \item \textbf{Bare-Regge conformal negative modes}: On this edge-variable cavity ($E_{\mathrm{int}} = 344 / 418$), the unconstrained spectrum exposes $61$ negative modes on $E_8$ ($\lambda_{\min} = -3.98$) and $63$ on $\mathbb{Z}^3$. Projecting onto the all-vertex York-TT subspace removes $95.1\%$ of $E_8$ negative modes ($61 \to 3$, with strictly positive DeWitt metric $\min G_{\mathrm{DW}} = +2.3035$), while residual-mode decomposition shows that the $3$ remaining negative modes carry $9.7\%\text{--}12.3\%$ tetrahedral-level trace leakage ($\sum V(\mathrm{Tr}\,h)^2/\sum V\mathrm{Tr}(h^2)$) near $r/R_{\mathrm{cav}} \approx 0.68$.
+    \item \textbf{Edge-variable continuum calibration}: On a large cavity ($R_{\mathrm{cav}} = 6.8$, $T = 8{,}108$), Richardson extrapolation in effective wavenumber $k_{\mathrm{eff}}^2 \to 0$ yields $v_{\mathrm{GW}}^{\mathrm{edge}}(0) = 1.00568$ ($+0.568\%$) and conformal-to-Einstein-Hilbert ratio $-0.97735$ ($2.265\%$ from $-1.000$ under the equal-component-amplitude convention, where $h_{\mathrm{conf}} = \frac{1}{\sqrt{3}}I_3$ is compared against unit-norm $h_{\mathrm{TT}}$; equal Kelvin norm gives $-2/3$), with four-direction polarization splitting $\le 0.026\%$ on $E_8$ versus $1.480\%$ on $\mathbb{Z}^3$.
 \end{itemize}
 
-\subsection{Conforming Vertex $P_1 \to$ Regge Embedding and Exact Ghost Elimination}
+\subsection{Conforming Vertex $P_1 \to$ Regge Embedding, 3+1 Hyperbolic Structure, and Uniqueness of $(1,1)$}
 
-To eliminate the residual $9.7\%\text{--}12.3\%$ non-conforming trace mixing seen in edge-variable projection, engine~\texttt{8.1~m3} introduces a \emph{conforming vertex symmetric-tensor embedding} $\Pi: h_v \mapsto \delta\ell_e$: each active interior vertex $v \in V_{\mathrm{gw}}$ carries a 6-component Kelvin symmetric tensor $h_v = (h_{xx}, h_{yy}, h_{zz}, \sqrt{2}h_{yz}, \sqrt{2}h_{zx}, \sqrt{2}h_{xy})$, mapped to edge-length changes via the exact midpoint projection $\delta\ell_e = \frac{1}{2}\mathbf{b}_e \cdot (h_u + h_w)$ with $\mathbf{b}_e = (2\ell_e)^{-1}(\Delta x^2, \Delta y^2, \Delta z^2, \sqrt{2}\Delta y\Delta z, \sqrt{2}\Delta z\Delta x, \sqrt{2}\Delta x\Delta y)$. Pulling back the exact Schlaefli curvature and adding the continuum-exact $P_1$ de~Donder and trace-gradient terms defines the symmetric stiffness operator
+Because 3D Euclidean Regge calculus itself has no local propagating degrees of freedom, graviton propagation requires a 3+1 Hamiltonian structure with continuous external time $t$. To eliminate the residual $9.7\%\text{--}12.3\%$ non-conforming trace mixing of edge-variable projection, engine~\texttt{8.1~m3} assigns a 6-component Kelvin symmetric tensor $h_v = (h_{xx}, h_{yy}, h_{zz}, \sqrt{2}h_{yz}, \sqrt{2}h_{zx}, \sqrt{2}h_{xy})$ to each active interior vertex $v \in V_{\mathrm{gw}}$ and maps it to edge-length perturbations via the midpoint projection $(\Pi h)_e = \frac{1}{2}\mathbf{b}_e \cdot (h_u + h_w)$ with $\mathbf{b}_e = (2\ell_e)^{-1}(\Delta x^2, \Delta y^2, \Delta z^2, \sqrt{2}\Delta y\Delta z, \sqrt{2}\Delta z\Delta x, \sqrt{2}\Delta x\Delta y)$. Pulling back $\Kinc$ and adding $P_1$ harmonic-gauge and trace-gradient terms defines the symmetric stiffness operator
 \begin{equation}
 K_{\mathrm{conf}}(c_{\mathrm{dD}}, c_{\mathrm{tr}}) = \Pi^{\mathsf{T}} \Kinc \Pi + 2\,c_{\mathrm{dD}}\,K_{\mathrm{dD}}^{(P_1)} + \frac{1}{2}\,c_{\mathrm{tr}}\,L_{\mathrm{tr}}^{(P_1)},
 \label{eq:k_conf}
 \end{equation}
-whose continuum limit at $(c_{\mathrm{dD}}, c_{\mathrm{tr}}) = (1, 1)$ satisfies the exact Lichnerowicz identity $E_{\mathrm{inc}} + 2\int |\nabla\cdot\bar{h}|^2 + \frac{1}{2}\int |\nabla\mathrm{Tr}\,h|^2 \equiv \int |\nabla h_{ij}|^2\,d^3x$.
+where $K_{\mathrm{dD}}^{(P_1)}$ discretizes $\int |\nabla\cdot\bar{h}|^2\,d^3x$ using the \textbf{four-dimensional trace-reversed tensor}
+\begin{equation}
+\bar{h}_{ij} \equiv h_{ij} - \frac{1}{2}(\mathrm{Tr}\,h)\,\delta_{ij}
+\label{eq:hbar_def}
+\end{equation}
+(note that the 3D trace-free convention $h_{ij} - \frac{1}{3}(\mathrm{Tr}\,h)\delta_{ij}$ does \emph{not} satisfy the identity below), and $L_{\mathrm{tr}}^{(P_1)}$ discretizes $\int |\nabla\mathrm{Tr}\,h|^2\,d^3x$.
 
-Audit~3A ($R_{\mathrm{cav}} = 3.20$, $V_{\mathrm{gw}} = 31$, $\dim = 186$ on $E_8$; $V_{\mathrm{gw}} = 19$, $\dim = 114$ on $\mathbb{Z}^3$) provides a clean two-step anti-self-delusion verification (Figure~\ref{fig:regge_lightcone}(a)):
+\paragraph{Uniqueness of $(c_{\mathrm{dD}}, c_{\mathrm{tr}}) = (1, 1)$ and 3+1 hyperbolic evolution.}
+Integrating by parts in the continuum limit of Eq.~\eqref{eq:k_conf} yields the exact Lichnerowicz decomposition
+\begin{equation}
+E_{\mathrm{conf}}(c_{\mathrm{dD}}, c_{\mathrm{tr}}) = \int d^3x \left[ |\nabla h_{ij}|^2 + 2(c_{\mathrm{dD}} - 1)\,|\nabla\cdot\bar{h}|^2 + \frac{1}{2}(c_{\mathrm{tr}} - 1)\,|\nabla\mathrm{Tr}\,h|^2 \right].
+\label{eq:uniqueness_11}
+\end{equation}
+Hence $(c_{\mathrm{dD}}, c_{\mathrm{tr}}) = (1, 1)$ is the \emph{unique} continuum-exact coefficient pair that cancels both non-diagonal longitudinal and trace-gradient terms identically, reducing the spatial stiffness to the diagonal isotropic Laplacian $-\Delta\,\delta_{ik}\delta_{jl}$ of linearized GR in harmonic (de~Donder) gauge. Choosing $c_{\mathrm{dD}} < 1$ or $c_{\mathrm{tr}} < 1$ leaves conformal/longitudinal negative modes, whereas choosing $> 1$ renders gauge/trace modes superluminal ($v > 1$). We evolve the 3+1 harmonic-gauge wave equation
+\begin{equation}
+M\,\ddot{h} = -K_{\mathrm{conf}}(1, 1)\,h, \qquad M_{vv} = \left(\frac{1}{4}\sum_{t \ni v} V_t\right) I_6,
+\label{eq:3p1_eom}
+\end{equation}
+via symplectic leapfrog. Because all six symmetric-tensor components evolve with positive lumped kinetic energy $M$, Eq.~\eqref{eq:3p1_eom} is the standard harmonic-gauge hyperbolic system of linearized GR: the physical two-polarization TT subspace ($\nabla\cdot h = 0$, $\mathrm{Tr}\,h = 0$) is dynamically invariant in the continuum limit (zero initial gauge/trace excitation stays zero), and we monitor discrete constraint violation live throughout every run via the evolved core trace fraction ($\le 0.0653\%$). This is \emph{harmonic-gauge stabilization} of the hyperbolic evolution operator, not a resolution of the Euclidean Gibbons--Hawking--Perry path-integral conformal-factor problem~\cite{GibbonsHawking1978,DeWitt1967}.
+
+On the conforming-vertex small cavity ($R_{\mathrm{cav}} = 3.20$, $V_{\mathrm{gw}} = 31$, $\dim = 186$ on $E_8$; $V_{\mathrm{gw}} = 19$, $\dim = 114$ on $\mathbb{Z}^3$---distinct from the edge-variable $R_{\mathrm{cav}} = 2.65$ cavity of Section~2.2 that had $61/63$ negative modes), Audit~3A confirms both sides of Eq.~\eqref{eq:uniqueness_11} (Figure~\ref{fig:regge_lightcone}(a)):
 \begin{enumerate}
-    \item \textbf{Bare Regge ($c_{\mathrm{dD}} = 0, c_{\mathrm{tr}} = 0$)}: Dense symmetric eigendecomposition (symmetry error $1.8\times 10^{-15}$) exposes $41$ conformal ghost modes on $E_8$ ($\lambda_{\min} = -8.150$) and $23$ on $\mathbb{Z}^3$ ($\lambda_{\min} = -5.652$), and a pure conformal wavepacket has strictly negative potential ratio $E_{\mathrm{conf}}/E_{\mathrm{TT}} = -0.8579$, confirming genuine Einstein--Hilbert kinematics.
-    \item \textbf{Continuum-exact ($c_{\mathrm{dD}} = 1.0, c_{\mathrm{tr}} = 1.0$)}: Every negative mode vanishes on both lattices ($0/0$, with $\lambda_{\min} = +1.3740$ on $E_8$ and $+1.7111$ on $\mathbb{Z}^3$). For a smooth trace-free TT wavepacket ($k_0 = 0.70$, $R_{\mathrm{win}} = 7.2$) on the large complex ($T = 13{,}864$, $V_{\mathrm{gw}} = 1{,}727$), the trace potential is identically $0.0000\%$, true Regge curvature supplies $75.38\%$ of the potential energy, and the remaining $24.62\%$ de~Donder energy arises solely from the finite radial window gradient.
+    \item \textbf{Bare conforming Regge $(0, 0)$}: Dense symmetric eigendecomposition (symmetry error $1.8\times 10^{-15}$) exposes $41$ conformal negative modes on $E_8$ ($\lambda_{\min} = -8.150$) and $23$ on $\mathbb{Z}^3$ ($\lambda_{\min} = -5.652$), and a pure conformal wavepacket has strictly negative potential ratio $E_{\mathrm{conf}}/E_{\mathrm{TT}} = -0.8579$, confirming genuine Einstein--Hilbert kinematics.
+    \item \textbf{Unique harmonic-gauge coefficients $(1.0, 1.0)$}: Every negative mode disappears on both lattices ($0/0$, with $\lambda_{\min} = +1.3740$ on $E_8$ and $+1.7111$ on $\mathbb{Z}^3$). For a static smooth trace-free TT wavepacket ($k_0 = 0.70$, $R_{\mathrm{win}} = 7.2$) on the large complex ($T = 13{,}864$, $V_{\mathrm{gw}} = 1{,}727$), the static trace potential is identically $0.0000\%$, true Regge curvature supplies $75.38\%$ of the potential energy, and the remaining $24.62\%$ de~Donder energy arises solely from the finite radial window gradient.
 \end{enumerate}
 
 % ============================================================================
-\section{Multi-Messenger Light Cone, Quadrupole Helicity, and Chiral Spin Ratio}
+\section{Multi-Messenger Light Cone, Helicity, Chiral Probe, and Physical-Lattice Bounds}
 \label{sec:multi_messenger}
 % ============================================================================
 
-\subsection{Same-Complex Time-Domain Three-Messenger Race (GW170817 Benchmark)}
+\subsection{Same-Complex Three-Messenger Race and Finite-Volume Convergence}
 
-On the unified large complex ($R_{\mathrm{box}} = 11.4$, $R_{\mathrm{int}} = 8.8$, $R_{\mathrm{core}} = 2.0$; $V_{\mathrm{int}} = 2{,}867$, $E_{\mathrm{DEC}} = 12{,}330$, $F_{\mathrm{DEC}} = 17{,}136$, $T_{\mathrm{Regge}} = 13{,}864$, $V_{\mathrm{gw}} = 1{,}727$, $R_{\mathrm{gw}} = 7.38$; all geometric self-checks $\le 9.3\times 10^{-15}$), engine~\texttt{8.1~m3} evolves three messengers via symplectic leapfrog ($t \le 4.0$, strictly inside the $6.0$-cell reflection-free causal buffer): spin-0 scalar $0$-form, spin-1 Maxwell $1/2$-form (B-channel, Gauss divergence $\le 1.52\times 10^{-15}$), and spin-2 conforming Regge $h_+, h_\times$ (symplectic energy drift $\le 3.57\times 10^{-4}$, core trace leak $\le 0.0653\%$).
+On the unified large complex ($R_{\mathrm{box}} = 11.4$, $R_{\mathrm{int}} = 8.8$, $R_{\mathrm{core}} = 2.0$; $V_{\mathrm{int}} = 2{,}867$, $E_{\mathrm{DEC}} = 12{,}330$, $F_{\mathrm{DEC}} = 17{,}136$, $T_{\mathrm{Regge}} = 13{,}864$, $V_{\mathrm{gw}} = 1{,}727$, $R_{\mathrm{gw}} = 7.38$; all geometric self-checks $\le 9.3\times 10^{-15}$), engine~\texttt{8.1~m3} evolves three decoupled linear messengers via symplectic leapfrog ($t \le 4.0$, strictly inside the $6.0$-cell reflection-free causal buffer): spin-0 scalar $0$-form, spin-1 Maxwell $1/2$-form (B-channel, Gauss divergence $\le 1.52\times 10^{-15}$), and spin-2 conforming Regge $h_+, h_\times$ (symplectic energy drift $\le 3.57\times 10^{-4}$, evolved core trace leak $\le 0.0653\%$ from $0.0000\%$ initial trace).
 
 \begin{itemize}
-    \item \textbf{Infrared--ultraviolet dispersion and common light cone (Audit~3C-1)}: Along the generic golden axis $(1, \phi, 0)$ over $k_0 \in \{0.45, 0.70, 0.90, 1.15\}$, $E_8$ graviton birefringence is $0.0777\%$ at $k_0 = 0.45$ ($43\times$ smaller than $\mathbb{Z}^3$'s $3.3233\%$) and $0.2352\%$ at $k_0 = 0.70$ (vs.~$4.3891\%$). Richardson extrapolation in $k_0^2 \to 0$ gives
+    \item \textbf{Infrared--ultraviolet dispersion and honest $\approx 1\%$ finite-volume spread (Audit~3C-1)}: Along the golden axis $(1, \phi, 0)$ over $k_0 \in \{0.45, 0.70, 0.90, 1.15\}$, $E_8$ graviton birefringence is $0.0777\%$ at $k_0 = 0.45$ ($43\times$ smaller than $\mathbb{Z}^3$'s $3.3233\%$) and $0.2352\%$ at $k_0 = 0.70$ (vs.~$4.3891\%$). Two-point $k_0^2 \to 0$ Richardson extrapolation from $k_0 = 0.45, 0.70$ gives
     \begin{equation}
-    v_S(0) = 1.00030, \quad v_{\mathrm{EM}}(0) = 0.99077, \quad v_{\mathrm{GW}}(0) = 0.99200,
+    v_S(0) = 1.00030, \quad v_{\mathrm{EM}}(0) = 0.99077, \quad v_{\mathrm{GW}}(0) = 0.99200.
+    \label{eq:v_three_messenger}
     \end{equation}
-    yielding $v_{\mathrm{GW}}/v_{\mathrm{EM}} = 1.00124$ ($+0.124\%$) and $v_{\mathrm{GW}}/v_S = 0.99170$ ($-0.830\%$).
-    \item \textbf{Five-direction 3D light-cone roundness (Audit~3C-2, $k_0 = 0.70$, Figure~\ref{fig:regge_lightcone}(b))}: Across $(1,0,0)$, $(1,1,0)$, $(1,1,1)$, $(1,\phi,0)$, and $(0.41, 0.73, 0.55)$, $E_8$ achieves directional coefficients of variation of $0.0297\%$ (scalar), $0.2858\%$ (EM), and $\mathbf{0.0655\%}$ (GW, max polarization split $0.235\%$), compared to $\mathbb{Z}^3$'s $0.4804\%$ / $0.4806\%$ / $\mathbf{0.8401\%}$ (max split $4.711\%$)---a $12.8\times$ sharper graviton light cone and $20\times$ lower peak birefringence.
-    \item \textbf{Time-domain $45^\circ$ quadrupole helicity law (Audit~3D)}: Launching gravitons at polarization angles $\theta \in \{0^\circ, 22.5^\circ, 45^\circ, 90^\circ\}$ ($k_0 = 0.45$) and fitting full-waveform standing amplitudes over $t \in [0.2, 4.0]$ reproduces $(A_+/A_0, A_\times/A_0) = (\cos 2\theta, \sin 2\theta)$ to a maximum residual of $2.40\times 10^{-3}$ (e.g.~$(+0.000467, +0.997601)$ at $\theta = 45^\circ$).
+    Rather than citing only the $v_{\mathrm{GW}}/v_{\mathrm{EM}} = 1.00124$ ($+0.124\%$) pairing, we note candidly that the full three-messenger spread is $\approx 1.0\%$ ($v_{\mathrm{GW}}/v_S = 0.99170$, $-0.830\%$; $v_{\mathrm{EM}}/v_S = 0.99047$, $-0.953\%$), and that $v_{\mathrm{GW}}(0) = 0.99200$ differs by $1.37\%$ from the edge-variable static Rayleigh extrapolation $v_{\mathrm{GW}}^{\mathrm{edge}}(0) = 1.00568$ of Section~\ref{sec:regge_formulation}. Two separate finite-mesh effects drive these $\sim 0.8\%\text{--}1.0\%$ offsets: (i) the $1$-form Maxwell $-0.92\%$ shift matches the open-boundary finite-volume $1$-form offset observed in Paper~2 ($0.9921$ at $V = 1{,}727$, shrinking to $0.99795$ at $V = 3{,}647$); and (ii) for conforming $P_1 \to \text{Regge}$, our volume-scaling scan (Section~\ref{sec:s2_ylm}, \texttt{--s2-vol-scan}) directly measures the $k_0^2 \to 0$ intercept across three safe-core radii:
+    \begin{equation}
+    v_2(0) = 0.989833\;(R_{\mathrm{safe}}=4.5) \;\longrightarrow\; 0.992925\;(6.5) \;\longrightarrow\; \mathbf{0.997061}\;(8.5),
+    \label{eq:v2_vol_conv}
+    \end{equation}
+    reducing the $-1.02\%$ deficit by $3.5\times$ to $-0.29\%$ as $N_{\mathrm{safe}}$ grows from $303$ to $2{,}717$, confirming that the $-0.8\%$ offset is a finite-volume discretization artifact converging smoothly toward unity.
+    \item \textbf{Five-direction light-cone roundness and $45^\circ$ helicity (Audits~3C-2 \& 3D, Figure~\ref{fig:regge_lightcone}(b))}: At $k_0 = 0.70$ across five directions, $E_8$ achieves directional CVs of $0.0297\%$ (scalar), $0.2858\%$ (EM), and $\mathbf{0.0655\%}$ (GW, max split $0.235\%$), versus $\mathbb{Z}^3$'s $0.4804\%$ / $0.4806\%$ / $\mathbf{0.8401\%}$ (max split $4.711\%$)---a $12.8\times$ sharper graviton light cone and $20\times$ lower peak birefringence. Launching gravitons at $\theta \in \{0^\circ, 22.5^\circ, 45^\circ, 90^\circ\}$ ($k_0 = 0.45$) reproduces $(A_+/A_0, A_\times/A_0) = (\cos 2\theta, \sin 2\theta)$ over $t \in [0.2, 4.0]$ to maximum residual $2.40\times 10^{-3}$.
 \end{itemize}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.94\linewidth]{figs/fig1_regge_spectrum_lightcone.pdf}
-\caption{Conforming $P_1 \to \text{Schlaefli Regge}$ ghost elimination and three-messenger light cone (\texttt{8.1~m3}). (a) Dense eigenvalue spectrum on the $R_{\mathrm{cav}} = 3.20$ cavity comparing bare Regge $(0,0)$ ($41$ conformal negative modes on $E_8$, $\lambda_{\min} = -8.150$) against continuum-exact $(1,1)$ ($0$ negative modes, $\lambda_{\min} = +1.3740$). (b) Time-domain phase velocities $v_s(k_0)$ along $(1,\phi,0)$ and five-direction graviton roundness CV ($0.0655\%$ on $E_8$ vs.~$0.8401\%$ on $\mathbb{Z}^3$ at $k_0 = 0.70$).}
+\caption{Conforming $P_1 \to \text{Schlaefli Regge}$ harmonic-gauge stabilization and three-messenger light cone (\texttt{8.1~m3}). (a) Dense eigenvalue spectrum on the $R_{\mathrm{cav}} = 3.20$ cavity comparing bare Regge $(0,0)$ ($41$ conformal negative modes on $E_8$, $\lambda_{\min} = -8.150$) against unique harmonic-gauge $(1,1)$ ($0$ negative modes, $\lambda_{\min} = +1.3740$). (b) Time-domain phase velocities $v_s(k_0)$ along $(1,\phi,0)$ (including $k_0^2 \to 0$ intercepts) and five-direction graviton roundness CV ($0.0655\%$ on $E_8$ vs.~$0.8401\%$ on $\mathbb{Z}^3$ at $k_0 = 0.70$).}
 \label{fig:regge_lightcone}
 \end{figure}
 
-\subsection{Coordinate-Free Chiral Gravitational-Wave Birefringence and Spin-2/Spin-1 Ratio}
+\subsection{Synthetic Chiral Helicity Probe and Physical-Spacetime Observational Bounds}
 
-Engine~\texttt{8.1~m4} introduces a coordinate-free 3D self-adjoint chiral curl operator on the same conforming $P_1 \to \text{Regge}$ complex (self-adjoint error $1.5\times 10^{-15}$ for spin-1 and $3.8\times 10^{-16}$ for spin-2; finite-difference gradient residuals $2.6\times 10^{-9}$ and $5.4\times 10^{-11}$). At $\tau_0 = 0$, the null-control Stokes rotation is $+0.0018^\circ$ (drift $1.50\times 10^{-4}$); reversing chirality $\pm\tau_0$ ($\tau_0 = 0.025$, $k_0 = 0.55$) yields exact mirror parity ($\mathrm{d}\Phi/\mathrm{d}t = -0.047970$ vs.~$+0.047971$, net mirror residual $2.13\times 10^{-4}$). Across $k_0 \in \{0.35, 0.50, 0.70\}$ ($k^2$ spanning $4.0\times$), the same-grid dynamic rotation ratio measures
+Engine~\texttt{8.1~m4} introduces a synthetic, coordinate-free 3D self-adjoint parity-breaking curl operator (self-adjoint error $1.5\times 10^{-15}$ for spin-1, $3.8\times 10^{-16}$ for spin-2; FD gradient residuals $2.6\times 10^{-9}$, $5.4\times 10^{-11}$) as a \emph{numerical helicity-content probe} (not a physical Chern--Simons prediction at $a \sim \lP$). At $\tau_0 = 0$, the null-control Stokes rotation is $+0.0018^\circ$ (drift $1.50\times 10^{-4}$); reversing $\pm\tau_0$ ($\tau_0 = 0.025$, $k_0 = 0.55$) yields exact mirror parity ($\mathrm{d}\Phi/\mathrm{d}t = -0.047970$ vs.~$+0.047971$, net mirror residual $2.13\times 10^{-4}$). Across $k_0 \in \{0.35, 0.50, 0.70\}$, the dynamic rotation ratio is
 \begin{equation}
-\frac{|\mathrm{d}\Phi_{\mathrm{GW}}/\mathrm{d}t|}{|\mathrm{d}\Phi_{\mathrm{EM}}/\mathrm{d}t|} = 2.01977\;(k_0=0.35),\quad 2.01958\;(0.50),\quad 2.00622\;(0.70),
+\frac{|\mathrm{d}\Phi_{\mathrm{GW}}/\mathrm{d}t|}{|\mathrm{d}\Phi_{\mathrm{EM}}/\mathrm{d}t|} = 2.01977\;(k_0=0.35), \quad 2.01958\;(0.50), \quad 2.00622\;(0.70).
 \label{eq:gw_em_ratio}
 \end{equation}
-while the $12.93\%$ rate roll-off across $k_0 \in [0.35, 0.70]$ is the expected $P_1$ high-momentum UV attenuation (triggering the preserved \texttt{PARTIAL PASS} verdict; continuum achromaticity claims are restricted to the infrared $k_0 \lesssim 0.5$). In a weak-chirality polarimeter test ($k_0 = 0.85$, $\tau_0 = 0.015$), $E_8$ limits spurious Faraday ellipticity to $0.02214$ versus $0.11854$ on $\mathbb{Z}^3$ ($5.4\times$ higher fidelity). Using $\kappaSM = 3.4092\,\lP$ and $\eta_2 = -0.0815$, the GW170817 dispersion shift at $f = 100\,\mathrm{Hz}$ ($d = 40\,\mathrm{Mpc}$) is $|\delta c_{\mathrm{GW}}/c| = 5.43\times 10^{-82}$ ($1.8\times 10^{66}\times$ below the $10^{-15}$ observational bound).
+Whereas the native three-point arithmetic mean is $2.01519$ ($+0.76\%$), the ratio decreases with $k_0$ due to $P_1$ high-momentum attenuation ($12.93\%$ rate roll-off across $k_0 \in [0.35, 0.70]$, triggering the preserved \texttt{PARTIAL PASS} verdict). Applying the same $k_0^2 \to 0$ extrapolation used elsewhere in this paper yields $\mathbf{2.0200}$ ($+1.00\%$, two-point IR from $0.35, 0.50$) and $\mathbf{2.0265}$ ($+1.32\%$, three-point least squares)---confirming spin-2 vs.~spin-1 helicity content within $1.0\%\text{--}1.3\%$. In a weak-chirality polarimeter test ($k_0 = 0.85$, $\tau_0 = 0.015$), $E_8$ limits spurious Faraday ellipticity to $0.02214$ versus $0.11854$ on $\mathbb{Z}^3$ ($5.4\times$ higher fidelity).
+
+\paragraph{Unified dispersion convention and astrophysical bounds if interpreted as physical spacetime.}
+Across Sections~\ref{sec:multi_messenger} and~\ref{sec:horizon_echoes}, we unify the subluminal $E_8$ quadratic dispersion ($\eta_2 = -0.0815$, $|\eta_1| < 10^{-16}$) under the strictly positive-definite Pad\'e relation
+\begin{equation}
+\omega^2(k) = \frac{k^2}{1 + |\eta_2| k^2 a^2}
+\;\;\Longrightarrow\;\;
+\begin{aligned}
+v_{\mathrm{ph}}(k) &= (1 + |\eta_2| k^2 a^2)^{-1/2} \approx 1 + \frac{1}{2}\eta_2(ka)^2,\\
+v_g(k) &= (1 + |\eta_2| k^2 a^2)^{-3/2} \approx 1 + \frac{3}{2}\eta_2(ka)^2.
+\end{aligned}
+\label{eq:pade_disp}
+\end{equation}
+If the lattice is promoted from a numerical regulator to a \emph{physical} Planck-scale preferred-frame spacetime with $a = \kappaSM\lP = 3.4092\,\lP$, three distinct observational bounds govern it:
+\begin{enumerate}
+    \item \textbf{GW170817 tensor-speed and preferred-frame constraints}: At $f = 100\,\mathrm{Hz}$, $|\delta v_{\mathrm{ph}}| = \frac{1}{2}|\eta_2|(ka)^2 = 5.43\times 10^{-82}$ ($|\delta v_g| = 1.63\times 10^{-81}$), which is automatically satisfied by any inversion-symmetric lattice with $\eta_1 = 0$ and $a \lesssim \lP$ (carrying no $E_8$-specific information). By contrast, any surviving \emph{infrared} species-dependent offset $|v_{\mathrm{GW}}(0)/v_{\mathrm{EM}}(0) - 1| \sim 10^{-3}$ would violate GW170817 ($|c_T/c - 1| \lesssim 10^{-15}$~\cite{GW170817,Oost2018}) by $10^{12}\times$; thus a physical spacetime interpretation strictly requires the finite-volume offsets of Eq.~\eqref{eq:v_three_messenger} to vanish identically in the infinite-volume limit (consistent with Eq.~\eqref{eq:v2_vol_conv}).
+    \item \textbf{Gravitational Cherenkov radiation from UHECRs (Moore--Nelson~\cite{MooreNelson2001})}: Because $\eta_2 < 0$ is \emph{subluminal}, the tightest real constraint on physical quadratic graviton dispersion is not GW170817 but gravitational Cherenkov energy loss by ultra-high-energy cosmic rays. At $E = 10^{20}\,\mathrm{eV}$ ($ka = 2.80\times 10^{-8}$), $|\delta v_{\mathrm{ph}}| = 3.2\times 10^{-17}$ ($|\delta v_g| = 9.6\times 10^{-17}$), which retains only a $\sim 20\text{--}60\times$ margin against the conservative Galactic bound ($2\times 10^{-15}$) and is \emph{excluded by $\sim 300\text{--}1{,}000\times$} against extragalactic bounds ($\sim 10^{-19}$) whenever matter travels faster than gravitons. A physical subluminal $E_8$ spacetime is therefore viable against extragalactic UHECRs only if matter and gravitons share a common infrared speed ($c_{\mathrm{matter}} = c_{\mathrm{GW}} = 1$) and comparable subluminal quadratic dispersion ($\eta_{2,\mathrm{matter}} \le \eta_{2,\mathrm{GW}} < 0$), suppressing the Cherenkov threshold.
+\end{enumerate}
 
 % ============================================================================
-\section[Spin-2 Anisotropy and Pulling Systematics]{Spin-2 Anisotropy and Pulling Systematics}
+\section{Spin-2 Spherical-Harmonic Anisotropy and Five-Volume Pulling Systematics}
 \label{sec:s2_ylm}
 % ============================================================================
 
-\subsection{Gauge-Invariant Polarization-Averaged $Y_{\ell m}$ Probe and Safe-Core Requirement}
+\subsection{Gauge-Invariant Polarization-Averaged $Y_{\ell m}$ Probe and Trace-Free Quadrupole Audit}
 
-To answer Paper~2's open spin-2 isotropy question without relying on five hand-picked axes, we implement \texttt{--s2-ylm-probe} in \texttt{8.1~m3} over $N = 1{,}024$ uniform Fibonacci directions $\{\hat{\mathbf{k}}_i\}$ on $S^2$ at $k_0 \in \{0.25, 0.45, 0.70, 0.90\}$. Because any single linear polarization $\epsilon_+(\hat{\mathbf{k}})$ carries a coordinate branch cut on $S^2$, we define the strictly gauge-invariant polarization-averaged phase speed by averaging squared Rayleigh quotients \emph{before} taking the square root:
+To diagnose and mitigate Paper~2's open spin-2 isotropy question without hand-picked axes, we implement \texttt{--s2-ylm-probe} and \texttt{--s2-vol-scan} in \texttt{8.1~m3} over $N = 1{,}024$ uniform Fibonacci directions $\{\hat{\mathbf{k}}_i\}$ on $S^2$. Because any single linear polarization $\epsilon_+(\hat{\mathbf{k}})$ carries a coordinate branch cut on $S^2$, we define the strictly gauge-invariant polarization-averaged phase speed by averaging squared Rayleigh quotients \emph{before} taking the square root:
 \begin{equation}
 v_2(\hat{\mathbf{k}}_i, k_0) \equiv \frac{1}{k_0}\sqrt{\frac{1}{2}\left[\omega_+^2(\hat{\mathbf{k}}_i, k_0) + \omega_\times^2(\hat{\mathbf{k}}_i, k_0)\right]},
 \label{eq:v2_gauge_inv}
 \end{equation}
-evaluated on a complex plane wave $e^{i\mathbf{k}\cdot\mathbf{x}}$ ($\cos$ and $\sin$ quadratures summed identically to cancel $\cos(2\mathbf{k}\cdot\mathbf{x})$ standing-wave ripples). Because the conforming Regge stencil $\Pi^{\mathsf{T}}\Kinc\Pi$ spans two tetrahedral rings, vertices near the outer Dirichlet shell ($R_{\mathrm{gw}} = 7.38$) suffer boundary jump contamination if filtered only by the outer DEC interior mask ($R_{\mathrm{int}} = 8.8$). Restricting the Rayleigh sums to a 2-ring safe core ($r \le R_{\mathrm{safe}} = 4.5$, weighted purely on the sums by $W(r) = \cos^2(\frac{\pi r}{2 R_{\mathrm{safe}}})$ so no window gradient enters $K_{\mathrm{conf}} h$) restores exact Parseval completeness ($\sum_{\ell=2,4,6,8} A_\ell^2/\mathrm{RMS}(f)^2 = 1.0000$) and physical velocities ($\mathrm{mean}\,v_2 = 0.966\text{--}0.988$), while analytic quadrature self-checks confirm $A_4 = 0.33332391$ ($-0.0028\%$) and $A_6 = 0.27732646$ ($-0.0085\%$, worst-case cross-talk $0.27\%$).
+evaluated on a complex plane wave $e^{i\mathbf{k}\cdot\mathbf{x}}$ ($\cos$ and $\sin$ quadratures summed identically to cancel $\cos(2\mathbf{k}\cdot\mathbf{x})$ ripples). Restricting Rayleigh sums to a 2-ring safe core ($r \le R_{\mathrm{safe}}$, leaving a $4.5$-unit buffer to $R_{\mathrm{int}}$ and weighted purely on the sums by $W(r) = \cos^2(\frac{\pi r}{2 R_{\mathrm{safe}}})$ so no window gradient enters $K_{\mathrm{conf}}h$) yields exact Parseval completeness $\sum_{\ell=2,4,6,8} A_\ell^2/\mathrm{RMS}(f)^2 = 1.0000$ across every entry, with analytic quadrature checks $A_4 = 0.33332391$ ($-0.0028\%$) and $A_6 = 0.27732646$ ($-0.0085\%$, cross-talk $\le 0.27\%$).
 
-\subsection{Trace-Free Quadrupole Audit, Parity Identity, and $N_{\mathrm{poly}}^{-1/2}$ Volume Convergence}
-
-Evaluating Eq.~\eqref{eq:v2_gauge_inv} on the default $R_{\mathrm{safe}} = 4.5$ core ($303$ $E_8$ vertices, $389$ $\mathbb{Z}^3$ vertices) yields a striking diagnostic (Table~\ref{tab:s2_ylm}): whereas $\mathbb{Z}^3$ has $A_2 \le 1.58\times 10^{-6}$ (reduced $35\times$ by gauge-invariant $\omega^2$ averaging) and $\ell = 4$ scaling $p = 2.415$, $E_8$ exhibits an unexpected $A_2 = (2.18\text{--}5.04)\times 10^{-4}$ alongside $A_4(\mathbb{Z}^3)/A_4(E_8) = 10.6\text{--}19.7\times$.
-
-To isolate the origin of $A_2(E_8)$, we compute the normalized trace-free quadrupole tensor $Q_{ab} = \sum_i (v_{i,a} v_{i,b} - \frac{1}{3}|v_i|^2\delta_{ab})/\sum_i |v_i|^2$ inside $r \le 4.5$ across three geometric layers:
+On the default $R_{\mathrm{safe}} = 4.5$ core ($303$ $E_8$ vertices, $389$ $\mathbb{Z}^3$ vertices, seed~0), $\mathbb{Z}^3$ has $A_2 \le 1.58\times 10^{-6}$ (reduced $35\times$ by gauge-invariant $\omega^2$ averaging) and $\ell = 4$ slope $p = 2.415$, while $E_8$ shows $A_4(\mathbb{Z}^3)/A_4(E_8) = 10.6\text{--}19.7\times$ alongside an unexpected $A_2 = (2.18\text{--}5.04)\times 10^{-4}$. Computing the normalized trace-free quadrupole $Q_{ab} = \sum_i (v_{i,a} v_{i,b} - \frac{1}{3}|v_i|^2\delta_{ab})/\sum_i |v_i|^2$ inside $r \le 4.5$ across three geometric layers isolates the source cleanly:
 \begin{align}
 E_8 \text{ vertices } (n = 302): &\quad \|Q\|_F = 4.701\times 10^{-17}, \nonumber \\
 E_8 \text{ polytopal DEC edges } (n = 1{,}290): &\quad \|Q\|_F = 6.140\times 10^{-17}, \nonumber \\
-E_8 \text{ pulled Regge edges } (n = 1{,}634): &\quad \|Q\|_F = \mathbf{6.594\times 10^{-3}} \quad (Q_{zz} = -1.163\times 10^{-3}),
+E_8 \text{ pulled Regge edges } (n = 1{,}634): &\quad \|Q\|_F = \mathbf{6.594\times 10^{-3}},
 \label{eq:quadrupole_audit}
 \end{align}
-whereas all three layers on $\mathbb{Z}^3$ remain at $(4.55\text{--}7.76)\times 10^{-17}$. This proves unambiguously that the $E_8 \to H_3$ point cloud and polytopal DEC mesh preserve exact $\Ih$ symmetry to machine precision, and that the $\ell = 2$ quadrupole is injected exclusively by the vertex-index anchor choice in pulling triangulation of co-spherical $3$-cells. Moreover, reversing the $(x, y, z)$ tie-break (\texttt{--s2-reverse-sort}) reproduces $\|Q\|_F = 6.594\times 10^{-3}$ and every $A_\ell$ bit-for-bit: because the origin-centered point cloud is strictly centrosymmetric ($\mathbf{p} \in S \Leftrightarrow -\mathbf{p} \in S$), reversing $(x, y, z)$ is identically the global spatial inversion $\mathbf{p} \mapsto -\mathbf{p}$, under which even-parity observables ($v_a v_b$ and all even $A_\ell$) are invariant.
+with $Q_{zz} = -1.163\times 10^{-3}$ on pulled $E_8$ edges, whereas all three layers on $\mathbb{Z}^3$ remain at $(4.55\text{--}7.76)\times 10^{-17}$. Thus the $E_8 \to H_3$ point cloud and polytopal DEC mesh preserve exact $\Ih$ symmetry to machine precision, and the $\ell = 2$ quadrupole is injected exclusively by vertex-index anchor choices during pulling triangulation of co-spherical $3$-cells. Because $\|Q\|_F$ is an unweighted edge-vector moment while $K_{\mathrm{conf}}$ weights edges by Schlaefli derivatives and averages polarizations, the resulting speed anisotropy ($0.0464\%\text{--}0.126\%$ across pulling seeds at $R_{\mathrm{safe}} = 4.5$) matches the five-direction time-domain CV of $0.0655\%$ in Section~\ref{sec:multi_messenger} in magnitude. Reversing the $(x, y, z)$ tie-break (\texttt{--s2-reverse-sort}) reproduces $\|Q\|_F$ and every $A_\ell$ bit-for-bit because on a centrosymmetric point cloud ($\mathbf{p} \in S \Leftrightarrow -\mathbf{p} \in S$), reversing $(x, y, z)$ is identically spatial inversion $\mathbf{p} \mapsto -\mathbf{p}$, under which even-parity observables are invariant.
 
-To probe the pulling artifact genuinely without relying on an inversion symmetry, we apply deterministic non-symmetric vertex shuffles (\texttt{--s2-shuffle}) across eight pulling orders at $R_{\mathrm{safe}} = 4.5$ and four orders at a $5.7\times$-larger safe core ($R_{\mathrm{box}} = 15.0$, $R_{\mathrm{int}} = 12.0$, $R_{\mathrm{safe}} = 7.5$; $1{,}727$ $E_8$ vertices, $1{,}791$ $\mathbb{Z}^3$ vertices) at $k_0 = 0.70$:
+\subsection{Five-Volume Convergence Scan, Ensemble Mitigation, and Intrinsic $\ell = 6$ Floor}
+
+To quantify the volume scaling and mitigate the pulling artifact without relying on inversion symmetry, we run \texttt{--s2-vol-scan} across five safe-core radii $R_{\mathrm{safe}} \in \{4.5, 5.5, 6.5, 7.5, 8.5\}$ ($N_{\mathrm{safe}} = 303 \to 2{,}717$, each with full 2-ring buffer $R_{\mathrm{int}} = R_{\mathrm{safe}} + 4.5$, $R_{\mathrm{box}} = R_{\mathrm{int}} + 3.0$; note that $N_{\mathrm{safe}} = 1{,}727$ at $R_{\mathrm{safe}} = 7.5$ equals $V_{\mathrm{gw}}$ at $R_{\mathrm{gw}} = 7.38$ in Audit~3B because the origin-centered $E_8 \to H_3$ point cloud has a radial shell gap with zero vertices in $(7.38, 7.50]$), using four pulling orders (seeds~0--3) at $k_0 = 0.70$ (Table~\ref{tab:s2_ylm}, Figure~\ref{fig:s2_ylm}):
 \begin{itemize}
-    \item \textbf{Small volume ($303$ vertices, 8 seeds)}: On $\mathbb{Z}^3$, seed~0 (radial $r^2$ order) is an $O_h$-symmetric radial pulling ($\sigma_{\mathrm{tot}} = 0.3459\%$), while generic shuffled pullings (seeds~1--7) cluster tightly at $0.606\% \pm 0.018\%$ ($\pm 3.0\%$). Across all eight seeds, $E_8$ outperforms $\mathbb{Z}^3$ by $4.79\times\text{--}9.63\times$ (mean $7.45\times$, spread $2.01\times$), with $E_8$ $A_2 \in [3.36\times 10^{-4}, 1.18\times 10^{-3}]$.
-    \item \textbf{Large volume ($1{,}727$ vertices, $5.7\times$ volume, 4 seeds; Table~\ref{tab:s2_ylm}, Figure~\ref{fig:s2_ylm})}: If each randomly pulled co-spherical polyhedron contributes an independent quadrupole, the finite-volume residual must self-average as $N_{\mathrm{poly}}^{-1/2} \propto V_{\mathrm{core}}^{-1/2}$ (predicting a $\sqrt{5.7} = 2.4\times$ drop). Empirically, median $A_2(E_8)$ drops by $\mathbf{3.7\times}$ to $(0.59\text{--}2.11)\times 10^{-4}$, the ratio spread narrows from $2.01\times$ to $\mathbf{1.26\times}$, and total anisotropy suppression rises to
+    \item \textbf{Five-volume $N_{\mathrm{safe}}^{-\alpha}$ scaling and honest non-monotonic scatter}: Over the five volumes ($N_{\mathrm{safe}} = 303, 705, 1{,}215, 1{,}727, 2{,}717$), a least-squares log--log fit to median $A_2(E_8)$ gives
     \begin{equation}
-    \frac{\sigma_{\mathrm{tot}}(\mathbb{Z}^3)}{\sigma_{\mathrm{tot}}(E_8)} = \mathbf{17.2 \pm 1.7},
-    \label{eq:s2_largevol}
+    A_2(E_8) \propto N_{\mathrm{safe}}^{-\alpha}, \qquad \alpha = \mathbf{0.5342 \pm 0.2261},
+    \label{eq:alpha_fit}
     \end{equation}
-    while exposing a seed-stable intrinsic $\Ih$ $\ell = 6$ floor $A_6(E_8) = (0.96\text{--}1.08)\times 10^{-4}$. (In the companion linear stiffness audit \texttt{8.1~m1}, this exact $\Ih$ $Y_6 \neq 0$ channel accounts for the $2.373\%$ splitting along the $C_2$ $X$-axis versus $0.000\%$ along the five-fold golden axis, whereas pure 4th-order DEC transverse waves are protected to $0.099\%$ vs.~$24.99\%$ on FCC.)
+    consistent with the $N^{-1/2}$ random-walk expectation ($\alpha = 0.5000$) within the sampling scatter. Candidly, with only four pulling orders per radius, $R_{\mathrm{safe}} = 5.5$ exhibits a non-monotonic upward fluctuation ($A_2 = 6.94\times 10^{-4}$, $\sigma_{\mathrm{tot}} = 7.57\times 10^{-4}$ vs.~$6.09\times 10^{-4}$ at $R_{\mathrm{safe}} = 4.5$) before dropping and leveling off at $R_{\mathrm{safe}} = 7.5\text{--}8.5$ ($\sigma_{\mathrm{tot}}$ ratio $17.04\times \to 17.16\times$). Across the same five volumes, the clean $\ell = 4$ harmonic ratio climbs monotonically from $17.4\times$ to $\mathbf{24.4\times}$.
+    \item \textbf{Four-seed pulling-ensemble mitigation (isolating the $\ell = 6$ floor)}: Averaging $\omega^2(\hat{\mathbf{k}}_i)$ over the four pulling orders at $R_{\mathrm{safe}} = 7.5$ (equivalent to a pulling-ensemble-averaged stiffness operator) reduces $A_2(E_8)$ by $\mathbf{4.6\times}$ from the single-seed median $1.920\times 10^{-4}$ down to $\mathbf{4.155\times 10^{-5}}$, cuts $\sigma_{\mathrm{tot}}(E_8)$ to $1.461\times 10^{-4}$ (raising total anisotropy suppression $\sigma_{\mathrm{tot}}(\mathbb{Z}^3)/\sigma_{\mathrm{tot}}(E_8)$ to $\mathbf{36.3\times}$), and cleanly separates the seed-stable intrinsic $\Ih$ $\ell = 6$ floor:
+    \begin{equation}
+    A_6^{\mathrm{ens}}(E_8) = \mathbf{1.001\times 10^{-4}} \;>\; A_4^{\mathrm{ens}}(E_8) = 9.765\times 10^{-5} \;>\; A_2^{\mathrm{ens}}(E_8) = 4.155\times 10^{-5}.
+    \label{eq:ens_floor}
+    \end{equation}
+    In the companion Voronoi stiffness audit \texttt{8.1~m1}, this exact $\Ih$ $Y_6 \neq 0$ channel accounts for the $2.373\%$ $C_2$ $X$-axis splitting versus $0.000\%$ along the five-fold golden axis, whereas pure 4th-order DEC transverse waves are protected to $0.099\%$ vs.~$24.99\%$ on FCC.
+    \item \textbf{Testable prediction for $\Ih$-covariant coning}: In Paper~2~\cite{Paper2}, the unsubdivided polytopal $s = 0$ scalar achieved $A_4(E_8) \sim 10^{-11}$. Because our measured $A_4(E_8) \sim 10^{-4}$ here is still dominated by pulling triangulation, the measured $A_4(\mathbb{Z}^3)/A_4(E_8) = 17.4\text{--}24.4\times$ is a \emph{pulling-limited lower bound}, not the ceiling of the $\Ih$ $5$-design: replacing pulling subdivision with a fully $\Ih$-covariant circumcentric coning scheme is predicted to collapse $A_4(E_8)$ by several additional orders of magnitude while leaving the intrinsic $A_6 \approx 1.0\times 10^{-4}$ floor intact.
 \end{itemize}
 
 \begin{table}[t]
 \centering
-\caption{Spin-2 gauge-invariant polarization-averaged $1{,}024$-direction $Y_{\ell m}$ spectrum (\texttt{8.1~m3 --s2-ylm-probe}): seed-0 wavenumber scan at $R_{\mathrm{safe}} = 4.5$ ($303/389$ vertices) and large-volume multi-seed convergence at $R_{\mathrm{safe}} = 7.5$ ($1{,}727/1{,}791$ vertices, $5.7\times$ volume, $k_0 = 0.70$). Parseval completeness equals $1.0000$ across all entries.}
+\caption{Spin-2 gauge-invariant polarization-averaged $1{,}024$-direction $Y_{\ell m}$ spectrum (\texttt{8.1~m3 --s2-ylm-probe} and \texttt{--s2-vol-scan}): (top) small-core wavenumber scan at $R_{\mathrm{safe}} = 4.5$, seed~0; (middle) five-volume convergence scan at $k_0 = 0.70$ across seeds~0--3 (showing mean $\sigma_{\mathrm{tot}}$, clean $A_4$ ratio, and median $A_2$, including the honest non-monotonic fluctuation at $R_{\mathrm{safe}} = 5.5$); (bottom) four-seed pulling-ensemble average at $R_{\mathrm{safe}} = 7.5$.}
 \label{tab:s2_ylm}
 \vspace{4pt}
 \footnotesize
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lcccccccccc@{}}
+\begin{tabular}{@{}lccccccccc@{}}
 \toprule
-Run / $k_0$ & $\mathrm{mean}\,v_2$ ($\mathbb{Z}^3/E_8$) & $\mathbb{Z}^3\;\sigma_{\mathrm{tot}}$ [\%] & $E_8\;\sigma_{\mathrm{tot}}$ [\%] & $\mathbb{Z}^3/E_8$ & $\mathbb{Z}^3\;A_4$ & $E_8\;A_4$ & $A_4$ Ratio & $\mathbb{Z}^3\;A_6$ & $E_8\;A_6$ & $E_8\;A_2$ \\
+Run / $R_{\mathrm{safe}}$ & $N_{\mathrm{safe}}$ ($E_8$) & $\mathrm{mean}\,v_2$ ($E_8$) & $\mathbb{Z}^3\;\sigma_{\mathrm{tot}}$ & $E_8\;\sigma_{\mathrm{tot}}$ & $\sigma_{\mathrm{tot}}$ Ratio & $A_4(\mathbb{Z}^3)/A_4(E_8)$ & $E_8\;A_2$ & $E_8\;A_4$ & $E_8\;A_6$ \\
 \midrule
-\multicolumn{11}{@{}l}{\textbf{Small safe core ($R_{\mathrm{safe}} = 4.5$, seed~0)}: $A_4$ log--log slope $p = 2.415$ ($\mathbb{Z}^3$) / $1.931$ ($E_8$)} \\
-$k_0 = 0.25$ & $0.9848 / 0.9884$ & $9.199\times 10^{-2}$ & $2.319\times 10^{-2}$ & $3.97\times$ & $2.584\times 10^{-4}$ & $2.441\times 10^{-5}$ & $10.6\times$ & $8.828\times 10^{-4}$ & $7.586\times 10^{-5}$ & $2.177\times 10^{-4}$ \\
-$k_0 = 0.45$ & $0.9814 / 0.9851$ & $1.537\times 10^{-1}$ & $3.015\times 10^{-2}$ & $5.10\times$ & $1.272\times 10^{-3}$ & $7.569\times 10^{-5}$ & $16.8\times$ & $8.627\times 10^{-4}$ & $1.156\times 10^{-4}$ & $2.679\times 10^{-4}$ \\
-$k_0 = 0.70$ & $0.9742 / 0.9784$ & $3.459\times 10^{-1}$ & $4.638\times 10^{-2}$ & $7.46\times$ & $3.361\times 10^{-3}$ & $1.786\times 10^{-4}$ & $18.8\times$ & $8.203\times 10^{-4}$ & $1.996\times 10^{-4}$ & $3.783\times 10^{-4}$ \\
-$k_0 = 0.90$ & $0.9664 / 0.9709$ & $5.750\times 10^{-1}$ & $6.530\times 10^{-2}$ & $8.81\times$ & $5.698\times 10^{-3}$ & $2.893\times 10^{-4}$ & $19.7\times$ & $7.714\times 10^{-4}$ & $2.971\times 10^{-4}$ & $5.040\times 10^{-4}$ \\
+\multicolumn{10}{@{}l}{\textbf{Wavenumber scan ($R_{\mathrm{safe}} = 4.5$, seed~0)}: $A_4$ log--log slope $p = 2.415$ ($\mathbb{Z}^3$) / $1.931$ ($E_8$), Parseval $= 1.0000$} \\
+$k_0 = 0.25$ & $303$ & $0.9884$ & $9.199\times 10^{-4}$ & $2.319\times 10^{-4}$ & $3.97\times$ & $10.6\times$ & $2.177\times 10^{-4}$ & $2.441\times 10^{-5}$ & $7.586\times 10^{-5}$ \\
+$k_0 = 0.45$ & $303$ & $0.9851$ & $1.537\times 10^{-3}$ & $3.015\times 10^{-4}$ & $5.10\times$ & $16.8\times$ & $2.679\times 10^{-4}$ & $7.569\times 10^{-5}$ & $1.156\times 10^{-4}$ \\
+$k_0 = 0.70$ & $303$ & $0.9784$ & $3.459\times 10^{-3}$ & $4.638\times 10^{-4}$ & $7.46\times$ & $18.8\times$ & $3.783\times 10^{-4}$ & $1.786\times 10^{-4}$ & $1.996\times 10^{-4}$ \\
+$k_0 = 0.90$ & $303$ & $0.9709$ & $5.750\times 10^{-3}$ & $6.530\times 10^{-4}$ & $8.81\times$ & $19.7\times$ & $5.040\times 10^{-4}$ & $2.893\times 10^{-4}$ & $2.971\times 10^{-4}$ \\
 \midrule
-\multicolumn{11}{@{}l}{\textbf{Large safe core ($R_{\mathrm{safe}} = 7.5$, $5.7\times$ volume, $k_0 = 0.70$, 4 pulling orders)}: $\mathbb{Z}^3/E_8 = \mathbf{17.16 \pm 1.7}$ (spread $1.26\times$)} \\
-seed~0 (radial) & $0.983\text{--}0.984$ & $3.511\times 10^{-1}$ & $2.085\times 10^{-2}$ & $\mathbf{16.84\times}$ & --- & $1.680\times 10^{-4}$ & --- & --- & $1.083\times 10^{-4}$ & $5.917\times 10^{-5}$ \\
-seed~1 (shuffle) & $0.983\text{--}0.984$ & $5.856\times 10^{-1}$ & $3.952\times 10^{-2}$ & $\mathbf{14.82\times}$ & --- & $3.199\times 10^{-4}$ & --- & --- & $9.575\times 10^{-5}$ & $2.108\times 10^{-4}$ \\
-seed~2 (shuffle) & $0.983\text{--}0.984$ & $5.892\times 10^{-1}$ & $3.223\times 10^{-2}$ & $\mathbf{18.28\times}$ & --- & $2.384\times 10^{-4}$ & --- & --- & $1.005\times 10^{-4}$ & $1.912\times 10^{-4}$ \\
-seed~3 (shuffle) & $0.983\text{--}0.984$ & $5.928\times 10^{-1}$ & $3.172\times 10^{-2}$ & $\mathbf{18.69\times}$ & --- & $2.310\times 10^{-4}$ & --- & --- & $9.898\times 10^{-5}$ & $1.927\times 10^{-4}$ \\
+\multicolumn{10}{@{}l}{\textbf{Five-volume convergence scan ($k_0 = 0.70$, 4 pulling orders seeds~0--3)}: $A_2(E_8) \propto N_{\mathrm{safe}}^{-\alpha}$ with $\alpha = \mathbf{0.5342 \pm 0.2261}$} \\
+$R_{\mathrm{safe}} = 4.5$ & $303$     & $0.985414$ & $5.262\times 10^{-3}$ & $6.089\times 10^{-4}$ & $8.64\times$  & $17.4\times$ & $4.850\times 10^{-4}$ & --- & --- \\
+$R_{\mathrm{safe}} = 5.5$ & $705$     & $0.984251$ & $5.241\times 10^{-3}$ & $7.575\times 10^{-4}$ & $6.92\times$  & $17.2\times$ & $6.943\times 10^{-4}$ & --- & --- \\
+$R_{\mathrm{safe}} = 6.5$ & $1{,}215$ & $0.986444$ & $5.301\times 10^{-3}$ & $5.206\times 10^{-4}$ & $10.18\times$ & $19.9\times$ & $3.284\times 10^{-4}$ & --- & --- \\
+$R_{\mathrm{safe}} = 7.5$ & $1{,}727$ & $0.987852$ & $5.297\times 10^{-3}$ & $3.108\times 10^{-4}$ & $17.04\times$ & $22.1\times$ & $1.920\times 10^{-4}$ & --- & $1.01\times 10^{-4}$ \\
+$R_{\mathrm{safe}} = 8.5$ & $2{,}717$ & $0.989252$ & $5.347\times 10^{-3}$ & $3.116\times 10^{-4}$ & $17.16\times$ & $\mathbf{24.4\times}$ & $1.968\times 10^{-4}$ & --- & --- \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{Four-seed pulling-ensemble average at $R_{\mathrm{safe}} = 7.5$ ($k_0 = 0.70$, $\bar{\omega}^2 = \frac{1}{4}\sum_s \omega_s^2$)}} \\
+Ensemble ($s=0\text{--}3$) & $1{,}727$ & $0.987854$ & $5.297\times 10^{-3}$ & $\mathbf{1.461\times 10^{-4}}$ & $\mathbf{36.3\times}$ & --- & $\mathbf{4.155\times 10^{-5}}$ & $9.765\times 10^{-5}$ & $\mathbf{1.001\times 10^{-4}}$ \\
 \bottomrule
 \end{tabular}
 }
@@ -250,53 +301,53 @@ seed~3 (shuffle) & $0.983\text{--}0.984$ & $5.928\times 10^{-1}$ & $3.172\times 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.94\linewidth]{figs/fig2_s2_ylm_convergence.pdf}
-\caption{Spin-2 $1{,}024$-direction $Y_{\ell m}$ anisotropy spectrum and pulling-triangulation convergence (\texttt{8.1~m3}). (a) Harmonic amplitudes $A_2, A_4, A_6, A_8$ at $k_0 = 0.70$, showing $A_4$ suppression by $18.8\times$ on $E_8$ alongside the pulling-induced $A_2$ and intrinsic $A_6$ components. (b) Volume scaling from $R_{\mathrm{safe}} = 4.5$ ($303$ vertices, 8 seeds) to $R_{\mathrm{safe}} = 7.5$ ($1{,}727$ vertices, 4 seeds), demonstrating $3.7\times$ reduction in median $A_2(E_8)$ and convergence of $\sigma_{\mathrm{tot}}(\mathbb{Z}^3)/\sigma_{\mathrm{tot}}(E_8)$ to $17.2 \pm 1.7\times$.}
+\caption{Spin-2 $1{,}024$-direction $Y_{\ell m}$ anisotropy spectrum and five-volume pulling convergence (\texttt{8.1~m3}). (a) Harmonic amplitudes $A_2, A_4, A_6, A_8$ at $k_0 = 0.70$, showing $A_4$ suppression on $E_8$ and clean isolation of the intrinsic $A_6 = 1.001\times 10^{-4}$ floor under the four-seed pulling ensemble average. (b) Five-volume scaling across $N_{\mathrm{safe}} = 303\text{--}2{,}717$ ($R_{\mathrm{safe}} = 4.5\text{--}8.5$, including the non-monotonic $R_{\mathrm{safe}} = 5.5$ fluctuation), yielding $\alpha = 0.5342 \pm 0.2261$ and $A_4(\mathbb{Z}^3)/A_4(E_8)$ rising monotonically to $24.4\times$.}
 \label{fig:s2_ylm}
 \end{figure}
 
 % ============================================================================
-\section{Nonlinear Regge Dynamics and Gravitational-Wave Self-Gravity}
+\section{Nonlinear Regge Dynamics and Effective Self-Gravity Consistency Checks}
 \label{sec:nonlinear_regge}
 % ============================================================================
 
-\subsection{Finite-Amplitude Invariants, Isaacson Energy, and Strong-Field Ceiling}
+\subsection{Finite-Amplitude Invariants, Isaacson Energy, and Mesh-Stability Ceiling}
 
 Engine~\texttt{8.2~m1} replaces linearized edge derivatives with a purely intrinsic Cayley--Menger Cholesky tetrahedral solver and evaluates the full nonlinear Regge--Einstein action $S_{\mathrm{Regge}}[\ell] = \sum_e \ell_e \varepsilon_e(\ell)$ together with its curved tangent-space Hessian:
 \begin{itemize}
     \item \textbf{Finite-amplitude identities (Audit~1A)}: Up to $\varepsilon = 0.10$ ($\approx 10\%$ edge deformations, $V_{\min}/V_0 = 0.9197$ on $E_8$), the nonlinear Schlaefli identity holds to $\le 4.44\times 10^{-15}$, global Gibbons--Hawking--York variation matches finite differences to $\le 5.12\times 10^{-10}$, and finite diffeomorphism vertex shifts produce curved deficit angles $\le 4.44\times 10^{-15}$ ($|S| \le 1.03\times 10^{-13}$).
-    \item \textbf{Isaacson effective energy and honest $+3.46\%$ residual (Audit~1B)}: On the large complex ($T = 7{,}988$, $V_{\mathrm{gw}} = 1{,}005$), weak-field TT wavepackets ($k_0 = 0.70$, $A \in [0.005, 0.080]$) obey $E_{\mathrm{Regge}} \propto A^{2.00001}$ with a strong-field four-point $O(A^4)$ correction of $+0.024\%$ at $A = 0.08$, and five-direction Isaacson polarization splitting is $0.3879\%$ on $E_8$ versus $5.1518\%$ on $\mathbb{Z}^3$ ($13.3\times$ smaller). Candidly, at $k_0 = 0.70$ the ratio $E_{\mathrm{Regge}}/E_{\mathrm{GR}} = 0.91052$ ($-8.95\%$), and extrapolating $k_{\mathrm{eff}}^2 \to 0$ over $k_0 \in [0.25, 1.05]$ still leaves $1.03458$ ($+3.458\%$), which triggers the preserved \texttt{PARTIAL PASS} verdict and defines our $O(k^2 a^2)$ finite-mesh systematic error.
-    \item \textbf{Strong-field tangent-space Hessian ceiling (Audit~1C)}: Verified against central finite differences to $3.32\times 10^{-8}$ at $A = 0.10$, the $(1, 1)$ stabilized tangent-space Hessian remains strictly positive-definite through $A = 0.50$ ($\lambda_{\min} = +1.1963$ on $E_8$, $+1.4497$ on $\mathbb{Z}^3$). Bisection locates the conformal/strong-field ghost-revival ceiling at $h_{\mathrm{crit}} = \mathbf{1.7853}$ on $E_8 \to H_3$ versus $\mathbf{1.5996}$ on $\mathbb{Z}^3$.
+    \item \textbf{Isaacson effective energy and honest $+3.46\%$ residual (Audit~1B)}: On the large complex ($T = 7{,}988$, $V_{\mathrm{gw}} = 1{,}005$), weak-field TT wavepackets ($k_0 = 0.70$, $A \in [0.005, 0.080]$) obey $E_{\mathrm{Regge}} \propto A^{2.00001}$ with a strong-field four-point $O(A^4)$ correction of $+0.024\%$ at $A = 0.08$, and five-direction Isaacson polarization splitting is $0.3879\%$ on $E_8$ versus $5.1518\%$ on $\mathbb{Z}^3$ ($13.3\times$ smaller). At $k_0 = 0.70$, $E_{\mathrm{Regge}}/E_{\mathrm{GR}} = 0.91052$ ($-8.95\%$), and extrapolating $k_{\mathrm{eff}}^2 \to 0$ over $k_0 \in [0.25, 1.05]$ leaves $1.03458$ ($+3.458\%$), triggering the preserved \texttt{PARTIAL PASS} verdict and quantifying our $O(k^2 a^2)$ finite-mesh systematic error.
+    \item \textbf{Large-deformation mesh-stability ceiling (Audit~1C)}: Verified against central finite differences to $3.32\times 10^{-8}$ at $A = 0.10$, the $(1, 1)$ stabilized tangent-space Hessian remains strictly positive-definite through $A = 0.50$ ($\lambda_{\min} = +1.1963$ on $E_8$, $+1.4497$ on $\mathbb{Z}^3$). Bisection locates the conformal-mode sign-reversal ceiling at $h_{\mathrm{crit}} = \mathbf{1.7853}$ on $E_8 \to H_3$ versus $\mathbf{1.5996}$ on $\mathbb{Z}^3$. Because this threshold occurs in the strongly deformed simplicial regime ($V_{\min}/V_0 \approx 0.47$ prior to tetrahedral inversion), we interpret $h_{\mathrm{crit}}$ conservatively as a discrete mesh-quality stability metric rather than a continuum physical bound.
 \end{itemize}
 
-\subsection{Pure-Vacuum Gravitational-Wave Self-Gravity Loop}
+\subsection{Consistency Checks of Isaacson-Sourced Effective Self-Gravity and Two-Wave Scattering}
 
-Engine~\texttt{8.2~m2} tests whether pure vacuum gravitational waves ($T_{\mathrm{matter}} \equiv 0$) self-gravitate on the $E_8 \to H_3$ complex ($V_{\mathrm{int}} = 3{,}407$, $T = 17{,}104$, $E = 21{,}618$; Voronoi divergence $5.2\times 10^{-15}$, flat deficit $8.0\times 10^{-15}$) across three complementary audits (Figure~\ref{fig:self_gravity}):
+Engine~\texttt{8.2~m2} performs percentage-level ($1\%\text{--}4\%$) consistency checks of pure-vacuum ($T_{\mathrm{matter}} \equiv 0$) gravitational-wave self-gravity on the $E_8 \to H_3$ complex ($V_{\mathrm{int}} = 3{,}407$, $T = 17{,}104$, $E = 21{,}618$; Voronoi divergence $5.2\times 10^{-15}$, flat deficit $8.0\times 10^{-15}$; Figure~\ref{fig:self_gravity}). Because Audits~2A--2B couple a nonlinear Regge Isaacson source to discrete Poisson relaxation and linear photon propagation, their $A^2$ and $1/b$ scalings serve primarily as end-to-end dimensional and discretization consistency checks, while Audit~2C evolves full-order nonlinear Regge forces directly:
 \begin{enumerate}
-    \item \textbf{Self-generated $1/r^2$ gravitational well (Audit~2A)}: Solving the discrete Poisson relaxation sourced purely by the nonlinear Regge wave energy density (CG residual $1.0\times 10^{-13}$, no hand-imposed $1/r$ boundary) yields exact zero potential at $A_{\mathrm{GW}} = 0$ and scales as $M_{\mathrm{GW}} \propto A_{\mathrm{GW}}^{2.00311}$ and $|\Phi_{\min}| \propto A_{\mathrm{GW}}^{2.00666}$ across $A_{\mathrm{GW}} \in [0.05, 0.30]$. At $A_{\mathrm{GW}} = 0.30$ ($M_{\mathrm{GW}} = 0.099245$), the exterior radial field $g_{\mathrm{GW}}(r) = \mathrm{d}\Phi/\mathrm{d}r$ over $r \in [4.36, 6.60]$ obeys $g_{\mathrm{GW}}(r) \propto r^{-2.0381}$ ($R^2 = 0.99677$) with shell-by-shell ratio $g_{\mathrm{GW}}/(G M_{\mathrm{GW}}/r^2) = \mathbf{1.0092}$ (deviations $-1.31\%$ to $+3.67\%$).
-    \item \textbf{Time-domain pure-GW photon lensing (Audit~2B)}: Propagating a complex test-photon wavepacket along $z$ past a pure GW energy packet at $(-b, 0, 0)$ yields zero deflection at $A_{\mathrm{GW}} = 0$ ($\Delta\theta = -0.0000^\circ$, symplectic drift $2.71\times 10^{-3}$). At $b = 2.80$, deflection scales as $\Delta\theta \propto A_{\mathrm{GW}}^{1.9191}$ ($A \le 0.20$), reaching $+5.9328^\circ$ at $A_{\mathrm{GW}} = 0.30$ (measured/eikonal ratio $\mathbf{1.0423}$). Across $b \in [2.40, 3.60]$, $h_+$ and $h_\times$ packets agree to $0.87\%\text{--}3.51\%$ ($3.499\%$ after $M_{\mathrm{GW}}$ normalization).
-    \item \textbf{Full-order nonlinear Regge two-wave collision (Audit~2C)}: Colliding two strong gravitational wavepackets head-on ($T = 3{,}236$, $V_{\mathrm{gw}} = 283$; nonlinear gradient vs.~4th-order finite difference $3.31\times 10^{-9}$) isolates the pure interaction residual $\delta h_{\mathrm{NL}} = h_{(1+2)} - h_1 - h_2$. Across $(A_1, A_2) \in [0.02, 0.16]$, $\|\delta h_{\mathrm{NL}}\|_{L^2} \propto (A_1 A_2)$ with scaling exponent $2.0011$ (asymmetry error $0.04\%$) and symplectic drift $\le 7.73\times 10^{-5}$, cleanly distinguishing parallel $h_+ + h_+$ (core trace fraction $30.0\%$) from orthogonal $h_+ + h_\times$ ($5.2\%$). Pushing to strong fields confirms steady unitary scattering up to $A = 1.60$ ($V_{\min}/V_0 = 0.4695$, peak deficit $0.8521$, nonlinear fraction $6.45\%$) before first tetrahedral collapse at $A = 2.00$.
+    \item \textbf{Isaacson-sourced $1/r^2$ potential relaxation (Audit~2A)}: Solving discrete Poisson relaxation sourced purely by the nonlinear Regge wave energy density (CG residual $1.0\times 10^{-13}$, no hand-imposed $1/r$ boundary) yields exact zero potential at $A_{\mathrm{GW}} = 0$, with $M_{\mathrm{GW}} \propto A_{\mathrm{GW}}^{2.00311}$ and $|\Phi_{\min}| \propto A_{\mathrm{GW}}^{2.00666}$ over $A_{\mathrm{GW}} \in [0.05, 0.30]$. At $A_{\mathrm{GW}} = 0.30$ ($M_{\mathrm{GW}} = 0.099245$), the exterior radial field $g_{\mathrm{GW}}(r) = \mathrm{d}\Phi/\mathrm{d}r$ across five shells in $r \in [4.36, 6.60]$ obeys $g_{\mathrm{GW}}(r) \propto r^{-2.0381}$ ($R^2 = 0.99677$) with shell-by-shell ratio $g_{\mathrm{GW}}/(G M_{\mathrm{GW}}/r^2) = \mathbf{1.0092}$ (deviations $-1.31\%$ to $+3.67\%$).
+    \item \textbf{Time-domain test-photon deflection (Audit~2B)}: Propagating a complex test-photon wavepacket along $z$ past the pure-GW energy packet at $(-b, 0, 0)$ yields zero deflection at $A_{\mathrm{GW}} = 0$ ($\Delta\theta = -0.0000^\circ$, drift $2.71\times 10^{-3}$). At $b = 2.80$, $\Delta\theta \propto A_{\mathrm{GW}}^{1.9191}$ ($A \le 0.20$), reaching $+5.9328^\circ$ at $A_{\mathrm{GW}} = 0.30$ (measured/eikonal ratio $\mathbf{1.0423}$). Across $b \in [2.40, 3.60]$, $h_+$ and $h_\times$ packets agree to $0.87\%\text{--}3.51\%$ ($3.499\%$ after $M_{\mathrm{GW}}$ normalization).
+    \item \textbf{Full-order nonlinear Regge two-wave collision (Audit~2C)}: Colliding two strong gravitational wavepackets head-on ($T = 3{,}236$, $V_{\mathrm{gw}} = 283$; nonlinear gradient vs.~4th-order finite difference $3.31\times 10^{-9}$) isolates the pure interaction residual $\delta h_{\mathrm{NL}} = h_{(1+2)} - h_1 - h_2$. Across $(A_1, A_2) \in [0.02, 0.16]$, $\|\delta h_{\mathrm{NL}}\|_{L^2} \propto (A_1 A_2)$ with exponent $2.0011$ (asymmetry error $0.04\%$) and symplectic drift $\le 7.73\times 10^{-5}$, separating parallel $h_+ + h_+$ (core trace fraction $30.0\%$) from orthogonal $h_+ + h_\times$ ($5.2\%$). Strong-field scattering remains steady and unitary up to $A = 1.60$ ($V_{\min}/V_0 = 0.4695$, peak deficit $0.8521$, nonlinear fraction $6.45\%$) before first tetrahedral inversion at $A = 2.00$.
 \end{enumerate}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.94\linewidth]{figs/fig3_nonlinear_self_gravity.pdf}
-\caption{Pure-vacuum ($T_{\mathrm{matter}} \equiv 0$) gravitational-wave self-gravity on $E_8 \to H_3$ (\texttt{8.2~m2}). (a) Exterior radial field $g_{\mathrm{GW}}(r) \propto r^{-2.0381}$ generated by a pure $A_{\mathrm{GW}} = 0.30$ wavepacket versus $G M_{\mathrm{GW}}/r^2$ (mean ratio $1.0092$). (b) Test-photon lensing deflection $\Delta\theta$ versus $A_{\mathrm{GW}}^2$ at $b = 2.80$ (measured/eikonal $1.0423$) and full-order two-wave nonlinear residual $\|\delta h_{\mathrm{NL}}\|_{L^2} \propto A^{2.0011}$.}
+\caption{Effective self-gravity consistency checks and full-order nonlinear Regge scattering on $E_8 \to H_3$ (\texttt{8.2~m2}). (a) Shell-by-shell exterior radial field ratio $g_{\mathrm{GW}}(r)/(G M_{\mathrm{GW}}/r^2)$ over $r \in [4.36, 6.60]$ for $A_{\mathrm{GW}} = 0.30$ (mean $1.0092$, $g_{\mathrm{GW}} \propto r^{-2.0381}$). (b) Test-photon lensing deflection $\Delta\theta$ at $b = 2.80$ (measured/eikonal $1.0423$) and full-order two-wave nonlinear residual $\|\delta h_{\mathrm{NL}}\|_{L^2} \propto A^{2.0011}$.}
 \label{fig:self_gravity}
 \end{figure}
 
 % ============================================================================
-\section{Physical Horizon Cavity vs.~the GW250114 Reflectivity Bound}
+\section{Near-Horizon Echo Screening vs.~the GW250114 Reflectivity Bound}
 \label{sec:horizon_echoes}
 % ============================================================================
 
-\subsection{1+1D RW/Zerilli Baseline, Scattering Unitarity, and Impedance Wall Cross-Check}
+\subsection{RW/Zerilli Baseline, Scattering Unitarity, and Time-Domain Impedance Cross-Check}
 
-Engine~\texttt{9B-m2} evolves the 1+1D Schwarzschild perturbation equation $\partial_t^2\Psi = \partial_{r_*}^2\Psi - V(r_*)\Psi$ using 4th-order spatial differencing, RK4 time stepping, and a cancellation-free $u$-substitution tortoise map ($r/2 - 1 = e^u$, avoiding $r - 2$ subtraction):
+Engine~\texttt{9B-m2} evolves the 1+1D Schwarzschild perturbation equation $\partial_t^2\Psi = \partial_{r_*}^2\Psi - V(r_*)\Psi$ using 4th-order spatial differencing, RK4 time stepping, and a cancellation-free $u$-substitution tortoise map ($r/2 - 1 = e^u$)~\cite{ReggeWheeler1957,Zerilli1970,Cardoso2016,CardosoPani2019}:
 \begin{itemize}
-    \item \textbf{Pure-absorption null control and isospectrality (Audit~9B-2A)}: On $r_* \in [-320, 320]\,M$ ($\Delta r_* = 0.05$, $\Delta t = 0.02$), extracted fundamental $\ell = 2$ QNM frequencies match Leaver's exact $0.373672 - 0.088962i$ to $+0.032\% / +0.046\%$ (Regge--Wheeler: $0.373791 - 0.089003i$) and $+0.035\% / +0.042\%$ (Zerilli: $0.373804 - 0.089000i$), confirming isospectrality to $0.0035\%$ with zero late-time false echo bumps ($t \in [160, 220]\,M$).
-    \item \textbf{Numerical hard-wall cavity and diffraction delay (Audit~9B-2B)}: With fixed-width echo windows $[t_{\mathrm{pred}} - 15, t_{\mathrm{pred}} + 20]\,M$ and pure-absorption baseline subtraction (pre-echo residual $\sim 10^{-16}$), the barrier diffraction delay converges to $\delta t_{\mathrm{diff}} = \mathbf{6.343\,M}$ ($L = 60\,M$ vs.~$80\,M$ difference $0.0149\,M$), with first-echo energy ratio $\sqrt{E_1/E_0} = 124.234\%$ (an $L$-independent optimistic upper bound for an ideal Dirichlet wall, not a physical-cavity prediction).
-    \item \textbf{Exact stationary scattering matrix (\texttt{--physical-cavity} Module~A, Figure~\ref{fig:rw_impedance}(a))}: Integrating $\psi'' + [\omega^2 - V_{\mathrm{RW}}(r_*)]\psi = 0$ via complex RK4 from $r_* = -60\,M$ to $+300\,M$ across $116$ frequencies in $\omega \in [0.05, 1.20]/M$ achieves maximum unitarity residual $\max \big||\TBH|^2 + |\RBH|^2 - 1\big| = \mathbf{1.475\times 10^{-9}}$, transitioning smoothly from $|\TBH| = 0.02947$ ($\omega = 0.20/M$) through $0.68457$ ($0.3737/M$) and $0.99639$ ($0.5240/M$) to $1.00000$ ($\omega \ge 0.80/M$).
-    \item \textbf{Non-circular time-domain impedance ladder (\texttt{--physical-cavity} Module~A2, Figure~\ref{fig:rw_impedance}(b))}: To validate arbitrary partial reflectivity $\mathcal{R}_0 \in [-1, 0]$ directly in the time domain, we evolve the characteristic left-wall boundary condition $\partial_t\psi_0 = \alpha\,\partial_{r_*}\psi_0$ with $\alpha = (1 + \mathcal{R}_0)/(1 - \mathcal{R}_0) \in [0, 1]$ inside every RK4 substage (where $\alpha = 0$ with $\psi_0(0) = 0$ is exact Dirichlet and $\alpha = 1$ is outgoing Sommerfeld). Subtracting a distant non-returning absorbing baseline ($r_{*,\mathrm{lo}} = -300\,M$, $\alpha = 1$) at $L_{\mathrm{cav}} = 60\,M$ yields $\ReffTD \equiv \sqrt{E_1(\mathcal{R}_0)/E_1(-1)} = 1.0000, 0.4999, 0.1999, 0.0590, 0.0032$ for $|\mathcal{R}_0| = 1.000, 0.500, 0.200, 0.059, 0.000$, achieving $\max |\ReffTD - |\mathcal{R}_0|| = \mathbf{3.166\times 10^{-3}}$ ($< 1\%$ \texttt{PASS}, including a genuine non-circular check at $\mathcal{R}_0 = 0$).
+    \item \textbf{Pure-absorption null control and isospectrality (Audit~9B-2A)}: On $r_* \in [-320, 320]\,M$ ($\Delta r_* = 0.05$, $\Delta t = 0.02$), fundamental $\ell = 2$ QNM frequencies match Leaver's exact $0.373672 - 0.088962i$~\cite{Leaver1985} to $+0.032\% / +0.046\%$ (Regge--Wheeler: $0.373791 - 0.089003i$) and $+0.035\% / +0.042\%$ (Zerilli: $0.373804 - 0.089000i$), verifying isospectrality to $0.0035\%$ with zero late-time false echo bumps ($t \in [160, 220]\,M$).
+    \item \textbf{Numerical hard-wall cavity and diffraction delay (Audit~9B-2B)}: Using fixed-width windows $[t_{\mathrm{pred}} - 15, t_{\mathrm{pred}} + 20]\,M$ and pure-absorption baseline subtraction (pre-echo residual $\sim 10^{-16}$), the barrier diffraction delay converges to $\delta t_{\mathrm{diff}} = \mathbf{6.343\,M}$ ($L = 60\,M$ vs.~$80\,M$ difference $0.0149\,M$), with first-echo energy ratio $\sqrt{E_1/E_0} = 124.234\%$ (an $L$-independent Dirichlet upper bound for a numerical cavity, not a physical-cavity prediction).
+    \item \textbf{Exact stationary scattering matrix (\texttt{--physical-cavity} Module~A, Figure~\ref{fig:rw_impedance}(a))}: Integrating $\psi'' + [\omega^2 - V_{\mathrm{RW}}(r_*)]\psi = 0$ via complex RK4 from $r_* = -60\,M$ to $+300\,M$ across $116$ frequencies in $\omega \in [0.05, 1.20]/M$ achieves $\max \big||\TBH|^2 + |\RBH|^2 - 1\big| = \mathbf{1.475\times 10^{-9}}$, transitioning from $|\TBH| = 0.02947$ ($\omega = 0.20/M$) through $0.68457$ ($0.3737/M$) and $0.99639$ ($0.5240/M$) to $1.00000$ ($\omega \ge 0.80/M$).
+    \item \textbf{Non-circular time-domain impedance ladder (\texttt{--physical-cavity} Module~A2, Figure~\ref{fig:rw_impedance}(b))}: Evolving the characteristic left-wall condition $\partial_t\psi_0 = \alpha\,\partial_{r_*}\psi_0$ with $\alpha = (1 + \mathcal{R}_0)/(1 - \mathcal{R}_0) \in [0, 1]$ inside every RK4 substage (Appendix~\ref{app:impedance_cli}) and subtracting a distant non-returning absorbing baseline ($r_{*,\mathrm{lo}} = -300\,M$, $\alpha = 1$) at $L_{\mathrm{cav}} = 60\,M$ yields $\ReffTD = 1.0000, 0.4999, 0.1999, 0.0590, 0.0032$ for $|\mathcal{R}_0| = 1.000, 0.500, 0.200, 0.059, 0.000$, achieving $\max |\ReffTD - |\mathcal{R}_0|| = \mathbf{3.166\times 10^{-3}}$ ($< 1\%$ \texttt{PASS}).
 \end{itemize}
 
 \begin{figure}[t]
@@ -306,72 +357,109 @@ Engine~\texttt{9B-m2} evolves the 1+1D Schwarzschild perturbation equation $\par
 \label{fig:rw_impedance}
 \end{figure}
 
-\subsection{Four Microscopic Horizon Models vs.~GW250114 ($|\Rs| < 0.059$)}
+\subsection{Time-Domain Dispersive Painlev\'e--Gullstrand Scattering (Model 3)}
+\label{sec:pg_td}
 
-The high-SNR ringdown of GW250114 ($M_f^{\mathrm{src}} = 62.7\,M_\odot$, $\chi_f = 0.68$, $z = 0.090$~\cite{GW250114PRL}) has placed the tightest observational limit to date on constant near-horizon reflectivity, $|\Rs| < 0.059$ at $90\%$~CL~\cite{Prasad2026}. Module~B of \texttt{9B-m2 --physical-cavity} confronts four microscopic horizon hypotheses directly against this bound (Table~\ref{tab:horizon_models}, Figure~\ref{fig:gw250114_models}):
+To elevate Model~3 from a group-velocity sign argument to a genuine wavepacket scattering test, Module~B2 of \texttt{9B-m2 --physical-cavity} evolves the regular 1+1D Painlev\'e--Gullstrand (PG) first-order hyperbolic system~\cite{Unruh1995,Jacobson1999} across the horizon $r = 2M$ on $r \in [0.6, 110.0]\,M$ ($\Delta r = 0.05\,M$, $\Delta t = 0.004\,M$, infall velocity $v(r) = -\sqrt{2M/r}$):
+\begin{equation}
+\partial_t \phi = \pi - v(r)\,\partial_r \phi, \qquad
+\partial_t \pi = -\partial_r\!\left(v(r)\,\pi\right) + \mathcal{L}_{\mathrm{disp}}\,\phi - V_{\mathrm{RW}}^{\mathrm{PG}}(r)\,\phi,
+\label{eq:pg_pde}
+\end{equation}
+with $V_{\mathrm{RW}}^{\mathrm{PG}}(r) = 0$ for $r \le 2M$ and smooth damping sponges restricted strictly outside the physical domain ($r < 1.3\,M$ and $r > 82.0\,M$, ensuring zero right-boundary causal return within $t_{\mathrm{end}} = 135\,M$). We compare three strictly positive-definite dispersion operators with $c = |\eta_2| a^2$: (i) \textbf{subluminal $E_8$ Pad\'e} ($\eta_2 = -0.0815$), solving $(1 - c D_2)y = D_2\phi$ via a tridiagonal Thomas solver ($\omega^2 = k^2/(1 + c k^2)$, $v_g \le 1$); (ii) \textbf{superluminal Taylor reference} ($\eta_2 = +0.0815$), $\mathcal{L}_{\mathrm{super}}\phi = D_2\phi - c D_2^2\phi$ ($\omega^2 = k^2(1 + c k^2)$, $v_g = (1 + 2 c k^2)(1 + c k^2)^{-1/2} > 1$); and (iii) \textbf{pure GR} ($\eta_2 = 0$, $\mathcal{L}_{\mathrm{GR}} = D_2$).
+
+Two direct time-domain wavepacket experiments establish causal closure of the subluminal $E_8$ horizon:
+\begin{enumerate}
+    \item \textbf{Interior escape test (Module~B2-1)}: Launching an outward-directed dispersive Gaussian packet ($k_0 = 3.0$, $a = 1.0\,M$) \emph{inside} the horizon at $r_0 = 1.8\,M$ and measuring the escaped energy fraction outside the horizon ($r \ge 10\,M$) at $t = 18\,M$ yields:
+    \begin{equation}
+    \sqrt{\frac{E_{\mathrm{esc}}}{E_{\mathrm{init}}}} =
+    \begin{cases}
+    \mathbf{2.458\times 10^{-3}} & \text{subluminal $E_8$ Pad\'e } (\eta_2 = -0.0815), \\
+    2.863\times 10^{-3} & \text{pure GR } (\eta_2 = 0), \\
+    \mathbf{6.464\times 10^{-1}} & \text{superluminal reference } (\eta_2 = +0.0815).
+    \end{cases}
+    \label{eq:pg_escape}
+    \end{equation}
+    The superluminal operator leaks $64.6\%$ of the wavepacket amplitude across $r = 2M$ ($263\times$ larger than subluminal $E_8$), whereas subluminal $E_8$ traps the packet even more tightly than pure GR.
+    \item \textbf{Single-run infalling reflection test with positive hard-wall control (Module~B2-2)}: Launching an infalling Gaussian packet from $r_0 = 8\,M$ ($a = 0.25\,M$, observed at $r_{\mathrm{obs}} = 14\,M$, where the primary ringdown arrives near $t \approx 28\,M$) and integrating each run independently over the main ringdown window ($t \in [15, 50]\,M$) and late window ($t \in [75, 130]\,M$, avoiding any cross-operator dispersion phase subtraction) yields $\sqrt{E_{\mathrm{late}}/E_{\mathrm{main}}} = \mathbf{1.908\times 10^{-2}}$ (subluminal $E_8$ PG, $0$ late envelope bumps) and $2.166\times 10^{-2}$ (pure GR PG, $0$ bumps)---both well below $0.059$---versus $\mathbf{1.518\times 10^{-1}}$ for a positive Dirichlet hard-wall control placed at $r = 2.05\,M$ ($\mathbf{7.01\times}$ above GR and $\mathbf{7.96\times}$ above subluminal $E_8$).
+\end{enumerate}
+
+\subsection{Screening Four Microscopic Horizon Models Against GW250114 ($|\Rs| < 0.059$)}
+
+The high-SNR ringdown of GW250114 ($M_f^{\mathrm{src}} = 62.7\,M_\odot$, $\chi_f = 0.68$, $z = 0.090$~\cite{GW250114PRL}) places the tightest observational limit to date on constant near-horizon reflectivity, $|\Rs| < 0.059$ at $90\%$ credible level~\cite{Prasad2026} (see also earlier echo debates~\cite{Abedi2017,Mark2017,Westerweck2018}). Because Ref.~\cite{Prasad2026} defines $\Rs$ as a Teukolsky $s = \pm 2$ flux-normalized constant reflectivity for surfaces placed between $0.1\,M_f$ and a Planck proper distance, comparing our 1+1D Schwarzschild-barrier models against $0.059$ constitutes a \emph{quantitative screening audit} (Table~\ref{tab:horizon_models}, Figure~\ref{fig:gw250114_models}):
 
 \begin{table}[t]
 \centering
-\caption{Confrontation of four microscopic near-horizon models against the October~2026 GW250114 $90\%$~CL reflectivity bound $|\Rs| < 0.059$ (\texttt{arXiv:2610.12429}; stated for a constant $\Rs$).}
+\caption{Screening of four microscopic near-horizon models against the October~2026 GW250114 $90\%$ credible reflectivity limit $|\Rs| < 0.059$ (\texttt{arXiv:2610.12429}, stated for constant Teukolsky flux-normalized $\Rs$), comparing single-frequency QNM proxies with broadband RW-weighted $\ReffFD$ and time-domain dispersive PG scattering.}
 \label{tab:horizon_models}
 \vspace{4pt}
 \footnotesize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccc@{}}
 \toprule
-Model & Physical Mechanism & $|\mathcal{R}(\omega_{\mathrm{QNM}})|$ & Ratio vs.~$0.059$ & Verdict \\
+Model & Physical Mechanism & Single-Freq $|\mathcal{R}(\omega_{\mathrm{QNM}})|$ & Broadband $\ReffFD$ / TD & Screening Verdict \\
 \midrule
-\textbf{1A}   & Static Dirichlet hard wall & $1.0000$ & $16.9\times$ & \textbf{RULED OUT} \\
-\textbf{1B-U} & Static $E_8$ band-edge dispersion wall, unitary ($d_{\mathrm{tp}} = 1.036\,\lP$) & $1.0000$ & $16.9\times$ & \textbf{RULED OUT} \\
-\textbf{1B-D} & Dissipative static $E_8$ lattice (survival threshold) & $< 0.059$ & $< 1.00\times$ & Requires $>99.652\%$ absorption ($\gamma_{\mathrm{diss}} > 2.8302$) \\
-\textbf{2a}   & Boltzmann thermal membrane, Schwarzschild ($\chi = 0$, $\gamma_B = 1$) & $0.009134$ & $0.155\times$ & Survives \\
-\textbf{2b}   & Boltzmann thermal membrane, Kerr $\chi_f = 0.68$ ($\gamma_B = 1$)$^\dagger$ & $\mathbf{0.136012}$ & $\mathbf{2.31\times}$ & \textbf{EXCLUDED} if $\gamma_B = 1$ ($\gamma_B < 0.705$ required) \\
-\textbf{3}    & Free-falling Painlev\'e--Gullstrand subluminal $E_8$ ($\eta_2 = -0.0815$) & $\mathbf{0.000000}$ & $0.00\times$ & \textbf{Survives} (exact zero echo) \\
+\textbf{1A}   & Static Dirichlet hard wall & $1.0000$ ($16.9\times$) & $1.0000$ & \textbf{RULED OUT} \\
+\textbf{1B-U} & Static $E_8$ band-edge wall, unitary ($d_{\mathrm{tp}} = 1.036\,\lP$) & $1.0000$ ($16.9\times$) & $1.0000$ & \textbf{RULED OUT} \\
+\textbf{1B-D} & Dissipative static $E_8$ lattice (survival threshold) & $< 0.059$ & --- & Needs $>99.65\%$ absorption ($\gamma_{\mathrm{diss}} \gtrsim 2.8$) \\
+\textbf{2a}   & Boltzmann membrane, Schwarzschild ($\chi = 0$, $\gamma_B = 1$) & $0.00913$ ($0.155\times$) & $5.77\times 10^{-3}$ & Survives (all weightings) \\
+\textbf{2b}   & Boltzmann membrane, Kerr $\chi_f = 0.68$ ($\gamma_B = 1$)$^\dagger$ & $0.1360$ ($2.31\times$) & $0.054\text{--}0.073$ (Kerr band)$^\ddagger$ & \textbf{Disfavored} in const-$\Rs$ proxy; straddles $0.059$ \\
+\textbf{3}    & Free-falling PG subluminal $E_8$ ($\eta_2 = -0.0815$) & $0.0000$ & TD: $263\times$ blocked, $0$ echo & \textbf{Survives} (no horizon turning point) \\
 \bottomrule
 \end{tabular}
 }
 \vspace{2pt}
-\parbox{0.96\linewidth}{\scriptsize $^\dagger$Evaluated at Berti--Cardoso--Will $M\omega_{220}(0.68) = 0.5268$, $\Omega_H = 0.19617/M$, $T_H = 0.033664/M$, $\omega - 2\Omega_H = 0.13432/M$; applying the Kerr co-rotating Boltzmann factor to a Schwarzschild RW barrier is an effective approximation.}
+\parbox{0.96\linewidth}{\scriptsize $^\dagger$Berti--Cardoso--Will $M\omega_{220}(0.68) = 0.5268$, $\Omega_H = 0.19617/M$, $T_H = 0.033664/M$, $\omega - 2\Omega_H = 0.13432/M$; single-frequency const-$\Rs$ proxy gives $\gamma_B \lesssim 0.70$. $^\ddagger$Integrated over Kerr transparent band $M\omega \in [0.5268, 1.20]$ ($\sigma_\omega = 0.30$ gives $0.0544$; $\sigma_\omega = 0.15$ gives $0.0733$; $|\RBoltz(M\omega=0.80)| = 2.35\times 10^{-3}$); full-band Schwarzschild RW weighting ($0.452$) is artificially inflated by transmission at $2\Omega_H = 0.3924/M$.}
 \end{table}
 
 \begin{enumerate}
-    \item \textbf{Models 1A \& 1B-U (Static hard wall and unitary $E_8$ band-edge wall — RULED OUT)}: In a static Schwarzschild frame, gravitational blueshift drives an ingoing graviton against the measured $E_8$ spin-2 spectral ceiling $\omega_{\max} = \sqrt{\lambda_{\mathrm{GW},\max}}/\aeff = 4.92/(\kappaSM \lP)$ at the mass-independent proper distance
+    \item \textbf{Models 1A \& 1B-U (Static hard wall and unitary $E_8$ band-edge wall — RULED OUT)}: In companion entanglement area-law work (Paper~3B, calibrated across 16 off-origin observers and $E = 7{,}290$ sparse 3D Maxwell modes for $N_{\mathrm{eff}} = 118$ Standard Model degrees of freedom), the effective Planck lattice spacing is $\aeff = \kappaSM\lP$ with $\kappaSM = 2\sqrt{N_{\mathrm{eff}}\alpha_{E_8}} = 3.4092 \pm 0.0452$ (three-scheme envelope $[3.243, 3.507]$). In a static Schwarzschild frame, gravitational blueshift drives an ingoing graviton against the measured $E_8$ spin-2 spectral ceiling $\omega_{\max} = \sqrt{\lambda_{\mathrm{GW},\max}}/\aeff = 4.92/(\kappaSM \lP)$ at the mass-independent proper distance
     \begin{equation}
-    d_{\mathrm{tp}} = \frac{4\,(M\omega_{\mathrm{QNM}})\,\kappaSM}{\sqrt{\lambda_{\mathrm{GW},\max}}}\,\lP = \mathbf{1.036\,\lP}.
+    d_{\mathrm{tp}} = \frac{4\,(M\omega_{\mathrm{QNM}})\,\kappaSM}{\sqrt{\lambda_{\mathrm{GW},\max}}}\,\lP = \mathbf{1.036\,\lP},
     \label{eq:d_tp}
     \end{equation}
-    Without dissipation, evanescent decay inside the band gap enforces $|\mathcal{R}_{1\mathrm{B-U}}| \equiv 1$, exceeding the GW250114 bound by $16.9\times$. Surviving as a dissipative static lattice (Model~1B-D) requires absorbing $> 1 - 0.059^2 = \mathbf{99.652\%}$ of incident energy per reflection ($\gamma_{\mathrm{diss}} > 2.8302$).
-    \item \textbf{Model 2 (Oshita--Wang--Afshordi Boltzmann thermal membrane~\cite{Oshita2020})}: Under $|\RBoltz(\omega)| = \exp[-|\omega - m\Omega_H|/(2\gamma_B T_H)]$, a non-spinning Schwarzschild horizon ($\chi = 0$) gives $|\RBoltz(\omega_{220})| = 0.009134$ ($0.155\times$ the bound). However, for GW250114's spin $\chi_f = 0.68$ ($\ell = m = 2$, $M\omega_{220} = 0.5268$, $\Omega_H = 0.19617/M$, $T_H = 0.033664/M$), frame dragging lowers the co-rotating frequency to $\omega - 2\Omega_H = 0.13432/M$, amplifying Boltzmann reflectivity by $15\times$ to $\mathbf{0.136012}$ ($2.31\times$ above $0.059$)! Standard $\gamma_B = 1$ thermal membranes are thus excluded under this constant-$\Rs$ comparison, constraining $\gamma_B < \mathbf{0.705}$.
-    \item \textbf{Model 3 (Free-falling Painlev\'e--Gullstrand subluminal $E_8$ horizon — NATURAL SURVIVOR)}: In regular free-falling Painlev\'e--Gullstrand coordinates, an outgoing wavepacket has coordinate velocity $c_+(r, k) = -\sqrt{2M/r} + v_g(k)$. Because the $E_8 \to H_3$ lattice has strictly subluminal quadratic dispersion $\eta_2 = -0.0815 < 0$ ($v_g(k) = 1 + \eta_2 k^2 = 0.9949, 0.9601, 0.9185$ at $k = 0.25, 0.70, 1.00$), $c_+(r = 2M, k = 0.70) = -0.039935 \le 0$: modes experience no infinite horizon blueshift, never turn around, and yield $|\RPG| \equiv \mathbf{0}$. Conversely, a superluminal counter-example ($\eta_2 = +0.0815$) gives $c_+(2M, k = 0.70) = +0.039935 > 0$ and leaks across the horizon, proving that $\eta_2 < 0$ is both necessary and sufficient for zero-echo causal closure.
+    evaluated at Schwarzschild $M\omega_{220} = 0.373672$ (spanning $[0.985, 1.065]\,\lP$ across $\kappaSM \in [3.243, 3.507]$; using Kerr $M\omega_{220}(0.68) = 0.5268$ shifts $d_{\mathrm{tp}}$ to $1.46\,\lP$). Without dissipation, evanescent decay inside the band gap forces $|\mathcal{R}_{1\mathrm{B-U}}| \equiv 1$, exceeding $0.059$ by $16.9\times$ and firmly excluding unitary static walls. Surviving as a dissipative static lattice (Model~1B-D) requires absorbing $> 99.65\%$ of incident energy per reflection ($\gamma_{\mathrm{diss}} \gtrsim 2.8$).
+    \item \textbf{Model 2 (Boltzmann thermal membrane~\cite{Oshita2020} — bandwidth-sensitive screening)}: Under $|\RBoltz(\omega)| = \exp[-|\omega - m\Omega_H|/(2\gamma_B T_H)]$, Schwarzschild ($\chi = 0$) gives $0.00913$ single-frequency and $\ReffFD = 5.77\times 10^{-3}$ broadband, surviving under every weighting. At GW250114's spin $\chi_f = 0.68$ ($\omega - 2\Omega_H = 0.13432/M$), the single-frequency QNM proxy rises $14.9\times$ to $0.1360$ ($\gamma_B \lesssim 0.70$ under constant-$\Rs$ comparison). However, broadband Parseval weighting $\ReffFD = \sqrt{E_1(\mathrm{model})/E_1(\mathrm{hard\,wall})}$ reveals strong barrier and frequency-band sensitivity: integrating across the full Schwarzschild RW band $[0.05, 1.20]/M$ gives $0.4523$ because the Schwarzschild barrier transmits right across the super-radiant peak $2\Omega_H = 0.3924/M$, whereas restricting to the physically relevant Kerr transparent band $M\omega \in [0.5268, 1.20]$ (where $|\RBoltz(M\omega=0.80)| = 2.35\times 10^{-3}$) drops $\ReffFD$ to $\mathbf{0.0733}$ ($\sigma_\omega = 0.15$) and $\mathbf{0.0544}$ ($\sigma_\omega = 0.30$), straddling $0.059$. Model~2b is therefore disfavored only under the constant-$\Rs$ single-frequency proxy; a definitive verdict requires a full frequency-dependent Teukolsky analysis.
+    \item \textbf{Model 3 (Free-falling PG subluminal $E_8$ horizon — NATURAL SURVIVOR)}: Under the Pad\'e dispersion Eq.~\eqref{eq:pade_disp} with $\eta_2 = -0.0815$, $v_g(k) = 0.9924, 0.9430, 0.8891$ at $k = 0.25, 0.70, 1.00$, giving $c_+(2M, k = 0.70) = v_g - 1 = -0.05705 \le 0$ (no classical horizon turning point; conversely, the superluminal Taylor counter-example $\eta_2 = +0.0815$ gives $c_+(2M, k=0.70) = +0.05893 > 0$), confirmed directly by our $263\times$ escape suppression and $7.01\times$ zero-echo time-domain scattering tests in Section~\ref{sec:pg_td}.
 \end{enumerate}
 
 \begin{table}[t]
 \centering
-\caption{Unified PRL~2025 KS-2 echo delay table (\texttt{9B-m2 --physical-cavity} Module~C and \texttt{9B-2C}) with source-frame ($\Delta t_{\mathrm{src}}$) and detector-frame ($\Delta t_{\mathrm{det}} = (1 + z)\Delta t_{\mathrm{src}}$) delays separated, using $\kappaSM = 3.4092$ (envelope $[3.243, 3.507]$), Kerr surface-gravity factor $K(\chi) = (1 + \sqrt{1 - \chi^2})/(2\sqrt{1 - \chi^2})$, and $\delta t_{\mathrm{diff}} = 6.343\,M$.}
+\caption{Echo delay benchmarks for any surviving reflective near-horizon branch (e.g.~dissipative Model~1B-D or low-$\gamma_B$ Model~2b; Model~3 predicts zero echoes), separating source-frame $\Delta t_{\mathrm{src}}$ and detector-frame $\Delta t_{\mathrm{det}} = (1 + z)\Delta t_{\mathrm{src}}$ via Eq.~\eqref{eq:delay_formula} with $\kappaSM = 3.4092$ (ascending delay range shown from $\kappa_{\mathrm{hi}} = 3.507$ to $\kappa_{\mathrm{lo}} = 3.243$) and $\delta t_{\mathrm{diff}} = 6.343\,M$. GW231123 uses its published spin $\chi_f = 0.84^{+0.08}_{-0.16}$ with full parameter-uncertainty envelope.}
 \label{tab:ks2_delays}
 \vspace{4pt}
 \footnotesize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Event & $M_{\mathrm{src}}$ [$M_\odot$] & $\chi_f$ & $z$ & $\Delta t_{\mathrm{src}}$ [ms] ($\kappa_{\mathrm{lo}}\text{--}\kappa_{\mathrm{hi}}$) & $\Delta t_{\mathrm{det}}$ [ms] & $f_{\mathrm{echo}}^{\mathrm{det}}$ [Hz] & Cross-Check (\texttt{8.1~m4} full Kerr) \\
+Event & $M_{\mathrm{src}}$ [$M_\odot$] & $\chi_f$ & $z$ & $\Delta t_{\mathrm{src}}$ [ms] ($\kappa_{\mathrm{hi}}\text{--}\kappa_{\mathrm{lo}}$) & $\Delta t_{\mathrm{det}}$ [ms] & $f_{\mathrm{echo}}^{\mathrm{det}}$ [Hz] & Cross-Check (\texttt{8.1~m4} full Kerr) \\
 \midrule
 GW150914 & $62.2$  & $0.68$ & $0.090$ & $267.576$ ($267.49\text{--}267.72$) & $291.658$ & $3.4287$ & $284.85\,\mathrm{ms}$ ($\chi = 0.67$) \\
 \textbf{GW250114} & $\mathbf{62.7}$ & $\mathbf{0.68}$ & $\mathbf{0.090}$ & $\mathbf{269.751}$ ($269.67\text{--}269.90$) & $\mathbf{294.028}$ & $\mathbf{3.4010}$ & $289.17\,\mathrm{ms}$ ($+1.7\%$) \\
-GW231123 & $225.0$ & $0.70$ & $0.390$ & $996.405$ ($996.10\text{--}996.94$) & $1{,}385.003$ & $0.7220$ & $1{,}639.47\,\mathrm{ms}$ ($\chi = 0.85$)$^\dagger$ \\
+GW231123 & $225.0^{+26}_{-43}$ & $0.84^{+0.08}_{-0.16}$ & $0.390^{+0.27}_{-0.24}$ & $1{,}178.901$ [$792.0\text{--}1{,}642.9$]$^\dagger$ & $1{,}638.672$ [$910.9\text{--}2{,}727.1$]$^\dagger$ & $0.6103$ & $1{,}639.47\,\mathrm{ms}$ ($-0.05\%$) \\
 \bottomrule
 \end{tabular}
 }
 \vspace{2pt}
-\parbox{0.96\linewidth}{\scriptsize $^\dagger$The $-15.5\%$ difference on GW231123 reflects both the higher spin input ($\chi_f = 0.85$) in \texttt{8.1~m4} and the fact that \texttt{9B-m2} uses the Schwarzschild $K(\chi)$ approximation rather than the full Kerr tortoise integral.}
+\parbox{0.96\linewidth}{\scriptsize $^\dagger$Bracketed GW231123 intervals propagate the published astrophysical parameter uncertainties ($M_{\mathrm{src}} = 182\text{--}251\,M_\odot$, $\chi_f = 0.68\text{--}0.92$, $z = 0.15\text{--}0.66$), which dominate by three orders of magnitude over the $\pm 0.7\,\mathrm{ms}$ $\kappaSM$ envelope ($1{,}178.54\text{--}1{,}179.53\,\mathrm{ms}$).}
 \end{table}
 
-Table~\ref{tab:ks2_delays} unifies the KS-2 echo delay predictions across GW150914, GW250114, and GW231123 with source and detector frames cleanly separated; for GW250114, $\Delta t_{\mathrm{det}} = 294.028\,\mathrm{ms}$ ($f_{\mathrm{echo}} = 3.4010\,\mathrm{Hz}$) matches \texttt{8.1~m4}'s full-Kerr value ($289.17\,\mathrm{ms}$) within $1.7\%$.
+For any surviving reflective branch (such as dissipative Model~1B-D or a reduced-$\gamma_B$ Boltzmann membrane; Model~3 itself produces zero echoes), Table~\ref{tab:ks2_delays} tabulates the echo repetition times using the explicit Kerr-rescaled formula
+\begin{equation}
+\Delta t_{\mathrm{src}} = K(\chi_f)\,8 M_{\mathrm{src}} \ln\!\left(\frac{4 M_{\mathrm{src}}}{\kappaSM \lP}\right) + \delta t_{\mathrm{diff}}\,M_{\mathrm{src}},
+\qquad
+\begin{aligned}
+K(\chi) &= \frac{1 + \sqrt{1 - \chi^2}}{2\sqrt{1 - \chi^2}},\\
+\Delta t_{\mathrm{det}} &= (1 + z)\,\Delta t_{\mathrm{src}}.
+\end{aligned}
+\label{eq:delay_formula}
+\end{equation}
+For GW250114, $\Delta t_{\mathrm{det}} = 294.028\,\mathrm{ms}$ falls directly inside the $[12, 300]\,\mathrm{ms}$ search window of Ref.~\cite{Prasad2026} (matching its $\approx 292\,\mathrm{ms}$ Planck-surface delay and \texttt{8.1~m4}'s $289.17\,\mathrm{ms}$ within $1.7\%$). Updating GW231123 to its published spin $\chi_f = 0.84^{+0.08}_{-0.16}$ yields $\Delta t_{\mathrm{det}} = 1{,}638.672\,\mathrm{ms}$ (envelope $910.9\text{--}2{,}727.1\,\mathrm{ms}$), matching \texttt{8.1~m4}'s full-Kerr delay ($1{,}639.47\,\mathrm{ms}$) to $0.05\%$.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.94\linewidth]{figs/fig5_horizon_models_gw250114.pdf}
-\caption{Microscopic near-horizon models confronted with the October~2026 GW250114 reflectivity bound $|\Rs| < 0.059$ (\texttt{9B-m2 --physical-cavity}). (a) QNM reflectivity $|\mathcal{R}(\omega_{\mathrm{QNM}})|$ across Models~1A, 1B-U, 2a, 2b, and~3 relative to the $0.059$ exclusion line. (b) Kerr $\chi_f = 0.68$ Boltzmann reflectivity versus $\gamma_B$ (requiring $\gamma_B < 0.705$) and the PG horizon velocity $c_+(2M, k)$ comparing subluminal $E_8$ ($\eta_2 = -0.0815 \implies c_+ \le 0$, zero echo) against the superluminal counter-example ($\eta_2 = +0.0815 \implies c_+ > 0$, horizon leak).}
+\caption{Near-horizon model screening against the October~2026 GW250114 reflectivity limit $|\Rs| < 0.059$ (\texttt{9B-m2 --physical-cavity}). (a) Single-frequency QNM and Kerr-band broadband reflectivities across Models~1A, 1B-U, 2a, 2b, and~3 relative to the $0.059$ bound. (b) Kerr $\chi_f = 0.68$ Boltzmann curve versus $\gamma_B$ alongside the Pad\'e/Taylor PG horizon velocity $c_+(2M, k)$ and time-domain escape verification ($263\times$ subluminal trapping vs.~superluminal leakage).}
 \label{fig:gw250114_models}
 \end{figure}
 
@@ -380,13 +468,13 @@ Table~\ref{tab:ks2_delays} unifies the KS-2 echo delay predictions across GW1509
 \label{sec:boundaries}
 % ============================================================================
 
-Rather than relaxing native thresholds to mask finite-lattice effects, we consolidate five explicit boundaries revealed by our engines:
+We consolidate five explicit boundaries revealed by our engines without relaxing any native threshold:
 \begin{enumerate}
-    \item \textbf{Intrinsic $\ell = 6$ channel of the $\Ih$ $5$-design (\texttt{8.1~m1} \texttt{CHECK})}: Because $\Ih$ is a spherical $5$-design rather than a $7$-design, it annihilates $\ell = 4$ ($Y_4 \equiv 0$) while necessarily permitting $\ell = 6$ ($Y_6 \neq 0$). In \texttt{8.1~m1}, this appears as a $2.373\%$ polarization splitting along the $C_2$ $X$-axis (versus $0.000\%$ along the five-fold golden axis); in Section~\ref{sec:s2_ylm}, it sets the seed-stable floor $A_6 \approx 1.0\times 10^{-4}$. Eliminating $\ell = 6$ requires either a 4D $H_4$ $11$-design or a pure 2nd/4th-order factorized DEC operator.
-    \item \textbf{Pulling-triangulation quadrupole systematics (Paper~2 Limitation~6)}: Although vertices and polytopal DEC edges preserve $\Ih$ to $10^{-17}$, pulling subdivision of co-spherical $3$-cells injects a vertex-order-dependent quadrupole ($\|Q\|_F = 6.594\times 10^{-3}$) that decays only as $N_{\mathrm{poly}}^{-1/2}$. Constructing a fully $\Ih$-covariant circumcentric coning scheme without breaking Schlaefli accuracy remains an open geometric refinement.
-    \item \textbf{Finite-$k$ $P_1$ roll-off and nonlinear extrapolation residual (\texttt{8.1~m4} \& \texttt{8.2~m1} \texttt{PARTIAL PASS})}: The $12.93\%$ chiral rate roll-off across $k_0 \in [0.35, 0.70]$ in \texttt{8.1~m4} and the $+3.458\%$ $k_{\mathrm{eff}}^2 \to 0$ Isaacson extrapolation offset in \texttt{8.2~m1} ($E_{\mathrm{Regge}}/E_{\mathrm{GR}} = 0.91052$ at $k_0 = 0.70$) reflect $O(k^2 a^2)$ finite-mesh discretization corrections; continuum claims are therefore restricted to the infrared regime $k_0 \lesssim 0.5$.
-    \item \textbf{Linearized decoupling and non-BSSN self-gravity}: Three-messenger light-cone coincidence is verified in decoupled linear sectors, and \texttt{8.2~m2} tests Isaacson-sourced relaxation plus time-domain photon/two-wave scattering rather than full 3+1D vacuum binary merger evolution with dynamical constraint damping.
-    \item \textbf{Effective Kerr/constant-$\Rs$ horizon approximation}: The GW250114 bound $|\Rs| < 0.059$~\cite{Prasad2026} assumes constant reflectivity, and Model~2b applies the Kerr co-rotating Boltzmann factor to a Schwarzschild Regge--Wheeler barrier. Full 2+1D Teukolsky Bayesian testing of frequency-dependent reflective membranes is left to future observational work.
+    \item \textbf{Intrinsic $\ell = 6$ channel of the $\Ih$ $5$-design (\texttt{8.1~m1} \texttt{CHECK})}: Because $\Ih$ is a spherical $5$-design rather than a $7$-design, it annihilates $\ell = 4$ ($Y_4 \equiv 0$) while permitting $\ell = 6$ ($Y_6 \neq 0$), producing $2.373\%$ $C_2$ $X$-axis splitting in \texttt{8.1~m1} ($0.000\%$ along the five-fold axis) and the isolated ensemble floor $A_6 = 1.001\times 10^{-4}$ in Section~\ref{sec:s2_ylm}.
+    \item \textbf{Pulling-triangulation systematics (Paper~2 Limitation~6)}: Although vertices and polytopal DEC edges preserve $\Ih$ to $10^{-17}$, single-order pulling injects a $N_{\mathrm{safe}}^{-0.534\pm 0.226}$ quadrupole with non-monotonic four-seed scatter (e.g.~$R_{\mathrm{safe}} = 5.5$). Pulling-ensemble averaging reduces $A_2$ by $4.6\times$; constructing a single $\Ih$-covariant circumcentric coning scheme without breaking Schlaefli accuracy remains open.
+    \item \textbf{Finite-$k$ $P_1$ roll-off, $+3.46\%$ nonlinear offset, and regulator vs.~physical-spacetime bounds (\texttt{8.1~m4} \& \texttt{8.2~m1} \texttt{PARTIAL PASS})}: The $12.93\%$ chiral rate roll-off across $k_0 \in [0.35, 0.70]$ and $+3.458\%$ Isaacson extrapolation offset reflect $O(k^2 a^2)$ finite-mesh corrections (limiting continuum claims to $k_0 \lesssim 0.5$). If interpreted as a physical Planck spacetime rather than a numerical regulator, surviving extragalactic gravitational Cherenkov bounds~\cite{MooreNelson2001} and GW170817 requires exact infinite-volume light-cone coincidence and universal subluminal dispersion across matter and gravity.
+    \item \textbf{Linearized decoupling and non-BSSN self-gravity}: Three-messenger light-cone agreement is audited in decoupled linear sectors, and \texttt{8.2~m2} provides percentage-level consistency checks of Isaacson-sourced relaxation plus time-domain photon/two-wave scattering rather than full 3+1D vacuum binary merger evolution.
+    \item \textbf{Effective Schwarzschild-barrier screening}: Ref.~\cite{Prasad2026} constrains constant Teukolsky flux-normalized reflectivity; our broadband Kerr-band check shows Model~2b straddling $0.059$ ($0.054\text{--}0.073$), confirming that full 2+1D frequency-dependent Teukolsky Bayesian inference is required beyond constant-$\Rs$ screening.
 \end{enumerate}
 
 % ============================================================================
@@ -394,16 +482,16 @@ Rather than relaxing native thresholds to mask finite-lattice effects, we consol
 \label{sec:conclusion}
 % ============================================================================
 
-We have demonstrated a coherent, zero-dependency computational framework for discrete Regge gravity and near-horizon phenomenology on a 3D $E_8 \to H_3$ icosahedral quasicrystal:
+We have presented and audited a zero-dependency computational framework for conforming Regge gravity, spin-2 isotropy, and near-horizon echo screening on a 3D $E_8 \to H_3$ icosahedral quasicrystal:
 \begin{enumerate}
-    \item \textbf{Ghost-free conforming Regge gravity and common light cone}: Conforming $P_1 \to \text{Schlaefli Regge}$ preserves exact $93/93$ diffeomorphism cohomology, exposes and removes all Gibbons--Hawking conformal ghosts ($41 \to 0$) at continuum-exact $(1, 1)$ coefficients with $0.0000\%$ TT trace mixing, and achieves a three-messenger infrared light cone ($v_{\mathrm{GW}}/v_{\mathrm{EM}} = 1.00124$), $45^\circ$ quadrupole helicity ($2.40\times 10^{-3}$), $12.8\times$ sharper five-direction graviton roundness, and a $2.01519$ chiral $\mathrm{GW}/\mathrm{EM}$ spin ratio.
-    \item \textbf{Spin-2 $Y_{\ell m}$ isotropy and pulling-triangulation convergence}: Quantifying Paper~2's open limitation, we separate the $\Ih$-exact polytopal geometry ($\|Q\|_F \sim 10^{-17}$) from the $N_{\mathrm{poly}}^{-1/2}$ pulling quadrupole, showing that $5.7\times$ volume growth reduces $A_2(E_8)$ by $3.7\times$ and raises total anisotropy suppression to $\sigma_{\mathrm{tot}}(\mathbb{Z}^3)/\sigma_{\mathrm{tot}}(E_8) = 17.2 \pm 1.7\times$ above the intrinsic $\ell = 6$ floor.
-    \item \textbf{Nonlinear Regge self-gravity}: Finite-amplitude Schlaefli and diffeomorphism identities hold to $\le 4.44\times 10^{-15}$, $E_8$ extends strong-field stability ($h_{\mathrm{crit}} = 1.7853$ vs.~$1.5996$), and pure-vacuum gravitational waves self-generate a $1/r^2$ well ($g \propto r^{-2.0381}$, ratio $1.0092$), deflect photons ($\Delta\theta \propto A^2/b$, eikonal ratio $1.0423$), and scatter nonlinearly ($A^{2.0011}$).
-    \item \textbf{GW250114 near-horizon pruning}: Verified against an exact stationary Regge--Wheeler solver ($1.475\times 10^{-9}$ unitarity) and a non-circular time-domain impedance boundary ($3.166\times 10^{-3}$), the $|\Rs| < 0.059$ bound rules out static hard walls and unitary $E_8$ band-edge walls ($16.9\times$), constrains Kerr $\chi_f = 0.68$ Boltzmann membranes to $\gamma_B < 0.705$, and leaves the free-falling Painlev\'e--Gullstrand horizon ($|\RPG| \equiv 0$) as the natural zero-echo survivor directly protected by subluminal $E_8$ dispersion ($\eta_2 = -0.0815 < 0$).
+    \item \textbf{Diffeomorphism-exact Regge gravity and unique harmonic-gauge stabilization}: Conforming $P_1 \to \text{Schlaefli Regge}$ preserves exact $93/93$ diffeomorphism cohomology (zero spurious soft modes vs.~$24$ on $\mathbb{Z}^3$), stabilizes all conformal negative modes ($41 \to 0$) at the unique continuum-exact coefficients $(1, 1)$ under $\bar{h}_{ij} = h_{ij} - \frac{1}{2}(\mathrm{Tr}\,h)\delta_{ij}$, and achieves three-messenger infrared agreement within $\approx 1.0\%$ ($v_2(0)$ converging from $0.9898$ to $0.9971$ with core size), $45^\circ$ quadrupole helicity ($2.40\times 10^{-3}$), $12.8\times$ sharper five-direction graviton roundness, and $2.020\text{--}2.027$ extrapolated chiral helicity ratio.
+    \item \textbf{Five-volume diagnosis and ensemble mitigation of spin-2 pulling systematics}: Separating $\Ih$-exact polytopal geometry ($\|Q\|_F \sim 10^{-17}$) from the pulling quadrupole ($6.594\times 10^{-3}$), a five-volume scan ($N_{\mathrm{safe}} = 303 \to 2{,}717$) measures $A_2 \propto N_{\mathrm{safe}}^{-0.534\pm 0.226}$ and $A_4(\mathbb{Z}^3)/A_4(E_8)$ climbing to $24.4\times$, while a four-seed pulling ensemble average at $R_{\mathrm{safe}} = 7.5$ reduces $A_2$ by $4.6\times$ ($\sigma_{\mathrm{tot}}$ suppression $36.3\times$) and cleanly isolates the intrinsic $\Ih$ $\ell = 6$ floor ($A_6 = 1.001\times 10^{-4}$).
+    \item \textbf{Nonlinear Regge invariants and effective self-gravity}: Finite-amplitude Schlaefli and diffeomorphism identities hold to $\le 4.44\times 10^{-15}$, $E_8$ extends the mesh-stability ceiling ($h_{\mathrm{crit}} = 1.7853$ vs.~$1.5996$), and pure-vacuum wavepackets pass percentage-level consistency checks of Isaacson-sourced $1/r^2$ relaxation ($1.0092$), photon lensing ($1.0423$), and full-order two-wave nonlinear Regge scattering ($A^{2.0011}$).
+    \item \textbf{GW250114 near-horizon screening and dispersive PG time-domain scattering}: Cross-checked via exact stationary Regge--Wheeler scattering ($1.475\times 10^{-9}$ unitarity) and a time-domain impedance wall ($3.166\times 10^{-3}$), the $|\Rs| < 0.059$ limit firmly excludes static hard walls and unitary $E_8$ band-edge walls ($16.9\times$), leaves Kerr $\chi_f = 0.68$ Boltzmann membranes straddling $0.059$ over the Kerr transparent band ($0.054\text{--}0.073$), and is satisfied naturally by the subluminal $E_8$ PG horizon ($\eta_2 = -0.0815$), demonstrated directly in 1+1D time-domain scattering ($263\times$ escape suppression vs.~a superluminal reference; zero late echo, $7.01\times$ below a hard-wall control).
 \end{enumerate}
 
 \paragraph{Reproducibility Statement.}
-All seven engines are single-file, zero-external-dependency Rust programs compiling cleanly with \texttt{rustc -O} ($0$ errors, $0$ warnings; total default runtime $\approx 40\,\mathrm{s}$). All six deterministic 3D engines reproduce $2{,}480$ baseline numerical tokens bit-for-bit across runs; \texttt{8.1~m3 --s2-ylm-probe} and \texttt{9B-m2 --physical-cavity} reproduce Tables~\ref{tab:s2_ylm}--\ref{tab:ks2_delays} in $< 20\,\mathrm{s}$ each. Complete source code, unmodified English execution logs, pure-\LaTeX{} figure scripts, and automated CI checks are archived publicly at \texttt{https://github.com/kqalea/e8-quasicrystal-regge-gravity} (Zenodo archival DOI: \texttt{[INSERT-ZENODO-DOI-ON-v1.0.0-TAG]}).
+All seven engines are single-file, zero-external-dependency Rust programs compiling cleanly with \texttt{rustc -O} ($0$ errors, $0$ warnings; total default runtime $42.68\,\mathrm{s}$). All six deterministic 3D engines reproduce their archived baseline numerical tokens bit-for-bit; \texttt{8.1~m3 --s2-ylm-probe}, \texttt{--s2-vol-scan}, and \texttt{9B-m2 --physical-cavity} reproduce Tables~\ref{tab:s2_ylm}--\ref{tab:ks2_delays} directly. Complete source code, unmodified English execution logs, pure-\LaTeX{} figure scripts, and automated CI checks are archived publicly at \url{https://github.com/kqalea/e8-quasicrystal-regge-gravity} (Zenodo Concept DOI: \texttt{[INSERT-ZENODO-DOI-ON-v1.0.0-TAG]}).
 
 % ============================================================================
 \appendix
@@ -411,7 +499,7 @@ All seven engines are single-file, zero-external-dependency Rust programs compil
 \label{app:regge_deriv}
 % ============================================================================
 
-For any non-degenerate Euclidean tetrahedron $t = (\mathbf{p}_0, \mathbf{p}_1, \mathbf{p}_2, \mathbf{p}_3)$ of volume $V_t > 0$, face areas $A_f$, and outward unit face normals $\hat{\mathbf{n}}_f$, the $P_1$ barycentric gradients are $\nabla\lambda_f = -(A_f / 3 V_t)\,\hat{\mathbf{n}}_f$, verified on every tetrahedron to satisfy $\sum_{a=0}^3 \nabla\lambda_a = \mathbf{0}$ and $\sum_{a=0}^3 \mathbf{p}_a \otimes \nabla\lambda_a = I_3$ to $\le 1.3\times 10^{-15}$. Letting $J_{\ell} \in \mathbb{R}^{6\times 12}$ and $J_{\theta} \in \mathbb{R}^{6\times 12}$ denote the exact Jacobians of edge lengths $\ell_a$ and dihedral angles $\theta_a = \arccos(-\hat{\mathbf{n}}_{f_0}\cdot\hat{\mathbf{n}}_{f_1})$ with respect to the $12$ vertex coordinates, the symmetric Regge stiffness derivative is obtained directly via the $6\times 6$ normal equations
+For any non-degenerate Euclidean tetrahedron $t = (\mathbf{p}_0, \mathbf{p}_1, \mathbf{p}_2, \mathbf{p}_3)$ of volume $V_t > 0$, face areas $A_f$, and outward unit face normals $\hat{\mathbf{n}}_f$, the $P_1$ barycentric gradients are $\nabla\lambda_f = -(A_f / 3 V_t)\,\hat{\mathbf{n}}_f$, verified on every tetrahedron to satisfy $\sum_{a=0}^3 \nabla\lambda_a = \mathbf{0}$ and $\sum_{a=0}^3 \mathbf{p}_a \otimes \nabla\lambda_a = I_3$ to $\le 1.3\times 10^{-15}$. Letting $J_{\ell} \in \mathbb{R}^{6\times 12}$ and $J_{\theta} \in \mathbb{R}^{6\times 12}$ denote the exact Jacobians of edge lengths $\ell_a$ and dihedral angles $\theta_a = \arccos(-\hat{\mathbf{n}}_{f_0}\cdot\hat{\mathbf{n}}_{f_1})$ with respect to the $12$ vertex coordinates, the symmetric Regge stiffness derivative is obtained via the $6\times 6$ normal equations
 \begin{equation}
 \frac{\partial\theta}{\partial\ell} = \left(J_\theta J_\ell^{\mathsf{T}}\right)\left(J_\ell J_\ell^{\mathsf{T}}\right)^{-1},
 \label{eq:dtheta_dl}
@@ -432,11 +520,8 @@ Near the left boundary $r_* = r_{*0}$ where $V_{\mathrm{RW}}(r_{*0}) \to 0$, the
 Evolving $\dot{\psi}_0 = \alpha\,(-3\psi_0 + 4\psi_1 - \psi_2)/(2\Delta r_*)$ inside each RK4 substage ensures exact time-level synchronization for all $\mathcal{R}_0 \in [-1, 0]$; at $\mathcal{R}_0 = -1$ ($\alpha = 0$) with $\psi_0(0) = 0$, $\psi_0(t) \equiv 0$ reproduces the exact Dirichlet hard wall, while $\mathcal{R}_0 = 0$ ($\alpha = 1$) gives pure outgoing Sommerfeld absorption.
 
 \begin{itemize}\raggedright
-    \item \texttt{e8\_phase8\_m3\_\allowbreak three\_\allowbreak messenger} \texttt{--s2-ylm-probe} \texttt{[--s2-shuffle SEED]}
-    \texttt{[--s2-large-vol]}: Reproduces Table~\ref{tab:s2_ylm} and Figure~\ref{fig:s2_ylm}.
-    \item \texttt{e8\_phase9b\_m2\_\allowbreak planck\_\allowbreak horizon\_\allowbreak echoes} \texttt{--physical-cavity}: Reproduces
-    Modules~A, A2, B, and~C (Tables~\ref{tab:horizon_models}--\ref{tab:ks2_delays} and
-    Figures~\ref{fig:rw_impedance}--\ref{fig:gw250114_models}).
+    \item \path{e8_phase8_m3_three_messenger} \texttt{--s2-ylm-probe [--s2-shuffle SEED] [--s2-vol-scan]}: Reproduces Table~\ref{tab:s2_ylm}, Eq.~\eqref{eq:v2_vol_conv}, and Figure~\ref{fig:s2_ylm}.
+    \item \path{e8_phase9b_m2_planck_horizon_echoes} \texttt{--physical-cavity}: Reproduces Modules~A, A2, B2, B, broadband Boltzmann, and~C (Tables~\ref{tab:horizon_models}--\ref{tab:ks2_delays} and Figures~\ref{fig:rw_impedance}--\ref{fig:gw250114_models}).
 \end{itemize}
 
 \section*{Acknowledgments}
@@ -465,10 +550,45 @@ R.~Friedberg and T.~D.~Lee,
 \textit{Derivation of Regge's action from Einstein's theory of general relativity},
 Nucl.\ Phys.\ B \textbf{242}, 145 (1984).
 
+\bibitem{BrewinGentle2001}
+L.~C.~Brewin and A.~P.~Gentle,
+\textit{On the convergence of Regge calculus to general relativity},
+Class.\ Quantum Grav.\ \textbf{18}, 517 (2001), \texttt{arXiv:gr-qc/0006017}.
+
+\bibitem{BahrDittrich2009}
+B.~Bahr and B.~Dittrich,
+\textit{Improved and perfect actions in discrete gravity},
+Phys.\ Rev.\ D \textbf{80}, 124030 (2009), \texttt{arXiv:0907.4323}.
+
+\bibitem{Christiansen2011}
+S.~H.~Christiansen,
+\textit{On the linearization of Regge calculus},
+Numer.\ Math.\ \textbf{119}, 613 (2011).
+
+\bibitem{DittrichSteinhaus2014}
+B.~Dittrich and S.~Steinhaus,
+\textit{Time evolution as refining, coarse graining and entangling},
+New J.\ Phys.\ \textbf{16}, 123041 (2014), \texttt{arXiv:1311.7565}.
+
 \bibitem{Paper2}
 Y.-F.~Chen,
 \textit{Lattice field theory on three-dimensional $E_8 \to H_3$ icosahedral quasicrystals: real-time gauge--Higgs--fermion dynamics, $\ell = 4$ isotropy audits, and non-periodic regulator trade-offs},
 Zenodo Concept DOI \texttt{10.5281/zenodo.24734895} (2026).
+
+\bibitem{MooreNelson2001}
+G.~D.~Moore and A.~E.~Nelson,
+\textit{Lower bound on the propagation speed of gravity from gravitational Cherenkov radiation},
+JHEP \textbf{09}, 023 (2001), \texttt{arXiv:hep-ph/0106220}.
+
+\bibitem{GW170817}
+B.~P.~Abbott et al.\ (LIGO Scientific and Virgo Collaborations),
+\textit{Gravitational waves and gamma-rays from a binary neutron star merger: GW170817 and GRB 170817A},
+Astrophys.\ J.\ Lett.\ \textbf{848}, L13 (2017), \texttt{arXiv:1710.05834}.
+
+\bibitem{Oost2018}
+J.~Oost, S.~Mukohyama, and A.~Wang,
+\textit{Constraints on Einstein-aether theory after GW170817},
+Phys.\ Rev.\ D \textbf{97}, 124023 (2018), \texttt{arXiv:1802.04303}.
 
 \bibitem{GW250114PRL}
 A.~G.~Abac et al.\ (LIGO Scientific, Virgo, and KAGRA Collaborations),
@@ -479,11 +599,6 @@ Phys.\ Rev.\ Lett.\ \textbf{135}, 111403 (2025), \texttt{arXiv:2509.08054}.
 R.~Prasad, S.~Sarkar, and S.~Sarkar,
 \textit{Listening to the horizon: Probing near-horizon reflectivity with GW250114},
 \texttt{arXiv:2610.12429} (2026).
-
-\bibitem{GW170817}
-B.~P.~Abbott et al.\ (LIGO Scientific and Virgo Collaborations),
-\textit{Gravitational waves and gamma-rays from a binary neutron star merger: GW170817 and GRB 170817A},
-Astrophys.\ J.\ Lett.\ \textbf{848}, L13 (2017), \texttt{arXiv:1710.05834}.
 
 \bibitem{Elser1985}
 V.~Elser,
@@ -499,11 +614,6 @@ J.\ Phys.\ (Paris) \textbf{47}, 181 (1986).
 A.~N.~Hirani,
 \textit{Discrete Exterior Calculus},
 Ph.D.\ thesis, California Institute of Technology (2003).
-
-\bibitem{Christiansen2011}
-S.~H.~Christiansen,
-\textit{On the linearization of Regge calculus},
-Numer.\ Math.\ \textbf{119}, 613 (2011).
 
 \bibitem{GibbonsHawking1978}
 G.~W.~Gibbons, S.~W.~Hawking, and M.~J.~Perry,
@@ -545,6 +655,11 @@ V.~Cardoso, E.~Franzin, and P.~Pani,
 \textit{Is the gravitational-wave ringdown a probe of the event horizon?},
 Phys.\ Rev.\ Lett.\ \textbf{116}, 171101 (2016), \texttt{arXiv:1602.07309}.
 
+\bibitem{CardosoPani2019}
+V.~Cardoso and P.~Pani,
+\textit{Testing the nature of dark compact objects: a status report},
+Living Rev.\ Rel.\ \textbf{22}, 4 (2019), \texttt{arXiv:1904.05363}.
+
 \bibitem{Abedi2017}
 J.~Abedi, H.~Dykaar, and N.~Afshordi,
 \textit{Echoes from the abyss: Tentative evidence for Planck-scale structure at black hole horizons},
@@ -554,6 +669,11 @@ Phys.\ Rev.\ D \textbf{96}, 082004 (2017), \texttt{arXiv:1612.00266}.
 Z.~Mark, A.~Zimmerman, S.~M.~Du, and Y.~Chen,
 \textit{A recipe for echoes from exotic compact objects},
 Phys.\ Rev.\ D \textbf{96}, 084002 (2017), \texttt{arXiv:1706.06155}.
+
+\bibitem{Westerweck2018}
+J.~Westerweck, A.~B.~Nielsen, O.~Fischer-Birnholtz, M.~Cabero, C.~Capano, T.~Dent, B.~Krishnan, G.~Meadors, and A.~H.~Nitz,
+\textit{Low significance of evidence for black hole echoes in gravitational wave data},
+Phys.\ Rev.\ D \textbf{97}, 124037 (2018), \texttt{arXiv:1712.09966}.
 
 \bibitem{Oshita2020}
 N.~Oshita, Q.~Wang, and N.~Afshordi,

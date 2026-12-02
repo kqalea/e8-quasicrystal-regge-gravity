@@ -15,7 +15,7 @@
 \nextgroupplot[
   title={(a) QNM reflectivity vs the bound},
   xlabel={model}, ylabel={$|\mathcal{R}(\omega_{\rm QNM})|$},
-  ymode=log, ymin=5e-4, ymax=12,
+  ymode=log, ymin=5e-4, ymax=20,
   xtick={1,2,3,4,5},
   xticklabels={{1A},{1B-U},{2a},{2b},{3}},
   xmin=0.5, xmax=5.5,
@@ -24,30 +24,30 @@
 \addplot[red, thick, dashed] coordinates {(0.5,0.059) (5.5,0.059)};
 \addlegendentry{bound $|\mathcal{R}_s|<0.059$}
 \addplot[only marks, mark=*, mark size=3pt, blue] coordinates {
- (1,1.0000) (2,1.0000) (3,0.009134) (4,0.136012) (5,1.2e-4)
+ (1,1.0000) (2,1.0000) (3,5.77e-3) (4,4.52e-1) (5,1.2e-4)
 };
-\addlegendentry{model}
+\addlegendentry{single frequency}
+% Kerr transparent-band broadband values for 2b
+\addplot[only marks, mark=square*, mark size=3pt, orange] coordinates {
+ (4.15,7.33e-2) (4.30,5.44e-2)
+};
+\addlegendentry{2b Kerr band, $\sigma_w=0.15/0.30$}
 \node[font=\scriptsize, anchor=south] at (axis cs:1,1.35) {out};
 \node[font=\scriptsize, anchor=south] at (axis cs:2,1.35) {out};
-\node[font=\scriptsize, anchor=south] at (axis cs:4,0.20) {out at $\gamma_B{=}1$};
-\node[font=\scriptsize, anchor=north] at (axis cs:3,0.006) {survives};
+\node[font=\scriptsize, anchor=north] at (axis cs:3,4e-3) {2a survives};
 \node[font=\scriptsize, anchor=north] at (axis cs:5,7e-5) {$|\mathcal{R}_{\rm PG}|\equiv 0$};
 
 \nextgroupplot[
-  title={(b) Boltzmann ceiling \& PG $c_+(2M)$},
-  xlabel={$\gamma_B$ \ / \ $k$}, ylabel={$|\mathcal{R}_{\rm Boltz}|$ \ / \ $c_+(2M,k)$},
-  xmin=0, xmax=1.4, ymin=-0.16, ymax=0.52,
-  legend style={font=\scriptsize, at={(0.98,0.02)}, anchor=south east, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+  title={(b) exact dispersive PG velocities},
+  xlabel={$k\,a$}, ylabel={$c_+(2M,k)$},
+  xmin=0, xmax=1.45, ymin=-0.20, ymax=0.30,
+  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.9, text opacity=1, font=\tiny},
 ]
-\addplot[red, thick, dashed] coordinates {(0,0.059) (1.4,0.059)};
-\addlegendentry{bound}
-\addplot[blue, thick, domain=0.15:1.4, samples=90] {exp(-0.13432/(2*x*0.033664))};
-\addlegendentry{Kerr $\chi=0.68$}
-\addplot[black, thick, domain=0:1.4, samples=60] {-0.0815*x*x};
-\addlegendentry{$c_+^{\rm sub}$ ($\eta_2=-0.0815$)}
-\addplot[gray, thick, dashed, domain=0:1.4, samples=60] {+0.0815*x*x};
-\addlegendentry{$c_+^{\rm super}$ ($\eta_2=+0.0815$)}
-\node[font=\scriptsize, anchor=south east] at (axis cs:1.38,0.135) {$\gamma_B^{\max}=0.705$};
+\addplot[black, thick, domain=0:1.45, samples=80] {(1+0.0815*x*x)^(-1.5) - 1};
+\addlegendentry{$c_+^{\rm sub}=(1+|\eta_2|k^2)^{-3/2}-1$}
+\addplot[gray, thick, dashed, domain=0:1.45, samples=80] {(1+2*0.0815*x*x)/sqrt(1+0.0815*x*x) - 1};
+\addlegendentry{$c_+^{\rm super}=(1+2|\eta_2|k^2)/\sqrt{1+|\eta_2|k^2}-1$}
+\draw[dotted, gray] (axis cs:0,0) -- (axis cs:1.45,0);
 \end{groupplot}
 \end{tikzpicture}
 \end{document}
