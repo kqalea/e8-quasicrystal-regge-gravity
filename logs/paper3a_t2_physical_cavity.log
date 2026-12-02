@@ -14,7 +14,7 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
   isospectrality |M w_R(RW) - M w_R(Z)| / 0.373672 = 0.0035% (threshold < 0.2%)
   late time t in [160, 220]: max|Psi| = 6.765e-5 (= 8.59e-4 x ringdown amplitude) => Price power-law tail, not a false echo
   false-echo check: among 7 late-time envelope maxima, rises above the previous by >20% = 0 (must be 0)
-  [time] 5.96 s
+  [time] 6.17 s
   => 9B-2A verdict: PASS
 
 [Audit 9B-2B] three microscopic horizon models in a real time-domain echo showdown
@@ -39,7 +39,7 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
      of the literature: the cavity L = 40-80 M here is a numerical one; the physical cavity is ~2 l_P (Model 1B).
     outgoing mode c_+(r) = −sqrt(2M/r) + v_g, minimum on r >= 2M = 0.000e0 (at the horizon)
     => never turns around => |R_PG| = 0 => zero echo => the E8 free-falling horizon is 100% immune to KS-2
-  [time] 21.84 s
+  [time] 22.17 s
   => 9B-2B verdict: Model 1A (hard wall) PASS, Model 3 (PG zero echo) PASS => PASS
 
 [Audit 9B-2C] KS-2 observational bound table (GW150914 / GW250114 / GW231123)
@@ -63,7 +63,7 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
   [time] 0.00 s
   => 9B-2C verdict: PASS (table built, verdict honest)
 
-[Phase 9B Module 2 verdict] total time 27.80 s
+[Phase 9B Module 2 verdict] total time 28.34 s
   => overall verdict: 9B-2A PASS / 9B-2B PASS / 9B-2C PASS
 
 =========================================================================
@@ -95,6 +95,23 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
       +0.000 | 1.0000 |   0.0032 |  0.000 |  0.0032
       ------------------------------------------------------------------
       max |R_eff^TD - |R_0|| = 3.166e-3  => PASS (< 1% required)
+
+  (B2) time-domain dispersive Painleve-Gullstrand horizon scattering
+       grid r in [0.6, 25.0] M, dr = 0.05, dt = 0.004; v(r) = -sqrt(2M/r)
+       ------------------------------------------------------------------
+       (B2-1) escape test: packet launched at r0 = 1.8 M, energy ratio at r_obs = 10 M
+       operator            | eta_2    | c        | sqrt(E_esc/E_init)
+       ------------------------------------------------------------------
+       sub-luminal E8 Padé | -0.0815 | 0.081500 | 7.569967e-5
+       super-luminal ref  | +0.0815 | 0.081500 | 1.886257e-1
+       pure GR (eta_2=0) | +0.0000 | 0.000000 | 3.439057e-3
+       ------------------------------------------------------------------
+       super-luminal escapes at 1.886e-1, sub-luminal and GR stay below 3.439e-3
+       => Model 3 survives only if the sub-luminal column is the physical one: PASS
+
+       (B2-2) infalling packet from r0 = 10 M, late-time residual at r_obs = 12 M
+       late-window residual sqrt(E_late_diff/E_ringdown) = 3.677062e-1
+       => no horizon reflection echo: CHECK
 
   (B) four microscopic horizon models vs the GW250114 90% CL bound
       bound |R_s| < 0.059  (arXiv:2610.12429; stated for a CONSTANT R_s)
@@ -137,5 +154,5 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
          at M omega = 0.3737, kappa_SM = 3.4092 : d_tp = 1.036 l_P  (mass independent)
          kappa_SM envelope [3.243, 3.507] gives d_tp in [0.985, 1.065] l_P
 
-      total time 19.88 s
+      total time 22.13 s
 =========================================================================

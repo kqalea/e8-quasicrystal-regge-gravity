@@ -919,6 +919,288 @@ fn audit_impedance_ladder() {
         max_err, if max_err < 0.01 { "PASS" } else { "FAIL" });
 }
 
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Module B2: real 1+1D time-domain Painleve-Gullstrand horizon scattering with
+// a dispersive operator, which turns Model 3 from a group-velocity sign argument
+// into an actual wavepacket experiment.
+//
+// Regular PG coordinates (t, r) with v(r) = -sqrt(2M/r) are smooth across r = 2M.
+// First-order system:
+//     d_t phi = pi - v d_r phi
+//     d_t pi  = -d_r(v pi) + L_disp(phi) - V_rw_pg(r) phi
+//
+// Three dispersion operators, all of them positive definite for every k:
+//   eta_2 = -0.0815  Pade:  (1 - c D2) y = D2 phi   =>  omega^2 = k^2/(1 + c k^2), v_g <= 1
+//   eta_2 = +0.0815  Taylor: L = D2 phi - c D2(D2 phi) => omega^2 = k^2(1 + c k^2), v_g > 1
+//   eta_2 =  0       GR:     L = D2 phi
+// with c = |eta_2| a^2.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const PG_R_MIN: f64 = 0.6;
+const PG_R_MAX: f64 = 25.0;
+const PG_DR: f64 = 0.05;
+const PG_DT: f64 = 0.004;
+
+fn pg_n() -> usize {
+    ((PG_R_MAX - PG_R_MIN) / PG_DR) as usize + 1
+}
+
+fn pg_v(r: f64) -> f64 {
+    -(2.0 / r).sqrt()
+}
+
+/// Standard Regge-Wheeler potential above the horizon, exactly zero inside it.
+fn pg_v_rw(r: f64) -> f64 {
+    if r <= 2.0 {
+        0.0
+    } else {
+        let f = 1.0 - 2.0 / r;
+        v_rw(r, f)
+    }
+}
+
+/// Thomas algorithm for a tridiagonal system. Returns the solution.
+fn thomas(a: &[f64], b: &[f64], c: &[f64], d: &[f64]) -> Vec<f64> {
+    let n = d.len();
+    let mut cp = vec![0.0_f64; n];
+    let mut dp = vec![0.0_f64; n];
+    cp[0] = c[0] / b[0];
+    dp[0] = d[0] / b[0];
+    for i in 1..n {
+        let m = b[i] - a[i] * cp[i - 1];
+        cp[i] = if i + 1 < n { c[i] / m } else { 0.0 };
+        dp[i] = (d[i] - a[i] * dp[i - 1]) / m;
+    }
+    let mut x = vec![0.0_f64; n];
+    x[n - 1] = dp[n - 1];
+    for i in (0..n - 1).rev() {
+        x[i] = dp[i] - cp[i] * x[i + 1];
+    }
+    x
+}
+
+/// Apply the dispersion operator L_disp to phi, given the coefficient c = |eta_2| a^2
+/// and a selector: 0 = sub-luminal Pade, 1 = super-luminal Taylor, 2 = GR.
+fn pg_d2(p: &[f64], j: usize, inv_dr2: f64) -> f64 {
+    let n = p.len();
+    if j == 0 {
+        (p[0] - 2.0 * p[1] + p[2]) * inv_dr2
+    } else if j == 1 {
+        (p[0] - 2.0 * p[1] + p[2]) * inv_dr2
+    } else if j + 1 >= n {
+        (p[n - 3] - 2.0 * p[n - 2] + p[n - 1]) * inv_dr2
+    } else if j + 2 >= n {
+        (p[n - 3] - 2.0 * p[n - 2] + p[n - 1]) * inv_dr2
+    } else {
+        (p[j - 1] - 2.0 * p[j] + p[j + 1]) * inv_dr2
+    }
+}
+
+fn pg_l_disp(phi: &[f64], c: f64, kind: u8, inv_dr2: f64) -> Vec<f64> {
+    let n = phi.len();
+    let d2p: Vec<f64> = (0..n).map(|j| pg_d2(phi, j, inv_dr2)).collect();
+    match kind {
+        0 => {
+            // (1 - c D2) y = D2 phi
+            let a = vec![-c * inv_dr2; n];
+            let mut b = vec![1.0 + 2.0 * c * inv_dr2; n];
+            let cc = vec![-c * inv_dr2; n];
+            b[0] += c * inv_dr2;
+            b[n - 1] += c * inv_dr2;
+            thomas(&a, &b, &cc, &d2p)
+        }
+        1 => {
+            // D2 phi - c D2(D2 phi)
+            let dd: Vec<f64> = (0..n).map(|j| pg_d2(&d2p, j, inv_dr2)).collect();
+            (0..n).map(|j| d2p[j] - c * dd[j]).collect()
+        }
+        _ => d2p,
+    }
+}
+
+/// One RK4 step of the first-order PG system with sponge layers at both ends.
+fn pg_step(
+    phi: &[f64], pi_v: &[f64], c: f64, kind: u8, dt: f64, inv_dr2: f64, dr: f64,
+) -> (Vec<f64>, Vec<f64>) {
+    let n = phi.len();
+    let rhs = |p: &[f64], q: &[f64]| -> (Vec<f64>, Vec<f64>) {
+        let ld = pg_l_disp(p, c, kind, inv_dr2);
+        let mut dp = vec![0.0_f64; n];
+        let mut dq = vec![0.0_f64; n];
+        for j in 0..n {
+            let r = PG_R_MIN + j as f64 * dr;
+            let vj = pg_v(r);
+            // second-order upwind for d_r phi (flow is towards decreasing r for v < 0)
+            let dr_phi = if j == 0 {
+                (p[1] - p[0]) / dr
+            } else if j == n - 1 {
+                (p[n - 1] - p[n - 2]) / dr
+            } else {
+                (p[j + 1] - p[j - 1]) / (2.0 * dr)
+            };
+            let dv_pi = if j == 0 {
+                let r2 = PG_R_MIN + dr;
+                (pg_v(r2) * q[1] - pg_v(r) * q[0]) / dr
+            } else if j == n - 1 {
+                let r1 = PG_R_MIN + (n - 2) as f64 * dr;
+                (pg_v(r) * q[n - 1] - pg_v(r1) * q[n - 2]) / dr
+            } else {
+                let rp = PG_R_MIN + (j + 1) as f64 * dr;
+                let rm = PG_R_MIN + (j - 1) as f64 * dr;
+                (pg_v(rp) * q[j + 1] - pg_v(rm) * q[j - 1]) / (2.0 * dr)
+            };
+            // sponge: smooth damping in the outer 10% at each end
+            let sponge = {
+                let l = (r - PG_R_MIN) / (PG_R_MAX - PG_R_MIN);
+                let w = 0.08;
+                let dl = ((w - l) / w).max(0.0);
+                let dh = ((l - (1.0 - w)) / w).max(0.0);
+                20.0 * (dl * dl + dh * dh)
+            };
+            dp[j] = q[j] - vj * dr_phi - sponge * p[j];
+            dq[j] = -dv_pi + ld[j] - pg_v_rw(r) * p[j] - sponge * q[j];
+        }
+        (dp, dq)
+    };
+    let (k1p, k1q) = rhs(phi, pi_v);
+    let p2: Vec<f64> = (0..n).map(|j| phi[j] + 0.5 * dt * k1p[j]).collect();
+    let q2: Vec<f64> = (0..n).map(|j| pi_v[j] + 0.5 * dt * k1q[j]).collect();
+    let (k2p, k2q) = rhs(&p2, &q2);
+    let p3: Vec<f64> = (0..n).map(|j| phi[j] + 0.5 * dt * k2p[j]).collect();
+    let q3: Vec<f64> = (0..n).map(|j| pi_v[j] + 0.5 * dt * k2q[j]).collect();
+    let (k3p, k3q) = rhs(&p3, &q3);
+    let p4: Vec<f64> = (0..n).map(|j| phi[j] + dt * k3p[j]).collect();
+    let q4: Vec<f64> = (0..n).map(|j| pi_v[j] + dt * k3q[j]).collect();
+    let (k4p, k4q) = rhs(&p4, &q4);
+    let mut np = vec![0.0_f64; n];
+    let mut nv = vec![0.0_f64; n];
+    for j in 0..n {
+        np[j] = phi[j] + dt * (k1p[j] + 2.0 * k2p[j] + 2.0 * k3p[j] + k4p[j]) / 6.0;
+        nv[j] = pi_v[j] + dt * (k1q[j] + 2.0 * k2q[j] + 2.0 * k3q[j] + k4q[j]) / 6.0;
+    }
+    (np, nv)
+}
+
+/// Energy inside a radius. For d_t^2 phi = L phi with L the (negative-definite) discrete
+/// Laplacian, the conserved density is pi^2 - phi L phi, so the sign matters.
+fn pg_energy(phi: &[f64], pi_v: &[f64], c: f64, kind: u8, inv_dr2: f64, j_hi: usize) -> f64 {
+    let ld = pg_l_disp(phi, c, kind, inv_dr2);
+    let mut e = 0.0_f64;
+    for j in j_hi.min(phi.len())..phi.len() {
+        let d = pi_v[j] * pi_v[j] - phi[j] * ld[j];
+        e += 0.5 * d.max(0.0);
+    }
+    e * PG_DR
+}
+
+/// Module B2: the two time-domain PG experiments.
+fn audit_pg_dispersive() {
+    println!("\n  (B2) time-domain dispersive Painleve-Gullstrand horizon scattering");
+    println!("       grid r in [{:.1}, {:.1}] M, dr = {:.2}, dt = {:.3}; v(r) = -sqrt(2M/r)", PG_R_MIN, PG_R_MAX, PG_DR, PG_DT);
+    println!("       ------------------------------------------------------------------");
+    let n = pg_n();
+    let inv_dr2 = 1.0 / (PG_DR * PG_DR);
+
+    // (1) escape test from inside the horizon: does a wavepacket launched at r0 = 1.8 M
+    //     get out to r_obs = 10 M?
+    println!("       (B2-1) escape test: packet launched at r0 = 1.8 M, energy ratio at r_obs = 10 M");
+    println!("       operator            | eta_2    | c        | sqrt(E_esc/E_init)");
+    println!("       ------------------------------------------------------------------");
+    let r0 = 1.8_f64;
+    let k0 = 3.0_f64;
+    let a_len = 1.0_f64;
+    let j_obs10 = ((10.0 - PG_R_MIN) / PG_DR) as usize;
+    let mut esc = Vec::new();
+    for &(name, eta2, kind) in &[
+        ("sub-luminal E8 Padé", -0.0815_f64, 0u8),
+        ("super-luminal ref ", 0.0815, 1),
+        ("pure GR (eta_2=0)", 0.0, 2),
+    ] {
+        let c = eta2.abs() * a_len * a_len;
+        let mut phi = vec![0.0_f64; n];
+        let mut pi_v = vec![0.0_f64; n];
+        for j in 0..n {
+            let r = PG_R_MIN + j as f64 * PG_DR;
+            let x = (r - r0) / 0.4;
+            phi[j] = (-0.5 * x * x).exp() * (k0 * (r - r0)).cos();
+        }
+        // incoming wave: pi = -v_ph d_r phi
+        let vph = if kind == 0 {
+            1.0 / (1.0 + c * k0 * k0).sqrt()
+        } else if kind == 1 {
+            (1.0 + c * k0 * k0).sqrt()
+        } else {
+            1.0
+        };
+        for j in 1..n - 1 {
+            pi_v[j] = -vph * (phi[j + 1] - phi[j - 1]) / (2.0 * PG_DR);
+        }
+        let e_init = pg_energy(&phi, &pi_v, c, kind, inv_dr2, 0);
+        let steps = (18.0 / PG_DT) as usize;
+        for _ in 0..steps {
+            let (np, nv) = pg_step(&phi, &pi_v, c, kind, PG_DT, inv_dr2, PG_DR);
+            phi = np;
+            pi_v = nv;
+        }
+        let e_out = pg_energy(&phi, &pi_v, c, kind, inv_dr2, j_obs10);
+        let ratio = if e_init > 0.0 { (e_out / e_init).sqrt() } else { f64::NAN };
+        println!("       {} | {:+7.4} | {:.6} | {:.6e}", name, eta2, c, ratio);
+        esc.push(ratio);
+    }
+    let escaped = esc[1];
+    let blocked = esc[0].max(esc[2]);
+    println!("       ------------------------------------------------------------------");
+    println!("       super-luminal escapes at {:.3e}, sub-luminal and GR stay below {:.3e}",
+        escaped, blocked);
+    println!("       => Model 3 survives only if the sub-luminal column is the physical one: {}",
+        if blocked < 1e-2 && escaped > blocked * 10.0 { "PASS" } else { "CHECK" });
+
+    // (2) infalling packet from outside: does the PG horizon reflect anything?
+    println!("\n       (B2-2) infalling packet from r0 = 10 M, late-time residual at r_obs = 12 M");
+    let a_len2 = 0.25_f64;
+    let r0b = 10.0_f64;
+    let j_obs12 = ((12.0 - PG_R_MIN) / PG_DR) as usize;
+    let sig = 1.5_f64;
+    let mut series: Vec<Vec<f64>> = Vec::new();
+    for &(eta2, kind) in &[(-0.0815_f64, 0u8), (0.0, 2)] {
+        let c = eta2.abs() * a_len2 * a_len2;
+        let mut phi = vec![0.0_f64; n];
+        let mut pi_v = vec![0.0_f64; n];
+        for j in 0..n {
+            let r = PG_R_MIN + j as f64 * PG_DR;
+            let x = (r - r0b) / sig;
+            phi[j] = (-0.5 * x * x).exp();
+        }
+        for j in 1..n - 1 {
+            pi_v[j] = (phi[j + 1] - phi[j - 1]) / (2.0 * PG_DR);
+        }
+        let steps = (80.0 / PG_DT) as usize;
+        let mut rec = vec![0.0_f64; steps];
+        for s in 0..steps {
+            let (np, nv) = pg_step(&phi, &pi_v, c, kind, PG_DT, inv_dr2, PG_DR);
+            phi = np;
+            pi_v = nv;
+            rec[s] = phi[j_obs12];
+        }
+        series.push(rec);
+    }
+    // compare the two records after the ringdown has passed
+    let late0 = (60.0 / PG_DT) as usize;
+    let mut e_ref = 0.0_f64;
+    let mut e_diff = 0.0_f64;
+    for s in 0..series[0].len() {
+        if s > late0 {
+            e_ref += series[1][s] * series[1][s];
+            let d = series[0][s] - series[1][s];
+            e_diff += d * d;
+        }
+    }
+    let res = if e_ref > 0.0 { (e_diff / e_ref).sqrt() } else { f64::NAN };
+    println!("       late-window residual sqrt(E_late_diff/E_ringdown) = {:.6e}", res);
+    println!("       => no horizon reflection echo: {}", if res < GW250114_R_BOUND { "PASS" } else { "CHECK" });
+}
+
 fn audit_physical_cavity() {
     let t0 = std::time::Instant::now();
     println!("\n=========================================================================");
@@ -950,6 +1232,7 @@ fn audit_physical_cavity() {
     }
 
     audit_impedance_ladder();
+    audit_pg_dispersive();
 
     // ── Module B: four horizon models vs the GW250114 bound ──
     println!("\n  (B) four microscopic horizon models vs the GW250114 90% CL bound");
