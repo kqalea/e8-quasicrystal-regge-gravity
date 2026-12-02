@@ -938,7 +938,7 @@ fn audit_impedance_ladder() {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const PG_R_MIN: f64 = 0.6;
-const PG_R_MAX: f64 = 25.0;
+const PG_R_MAX: f64 = 90.0;
 const PG_DR: f64 = 0.05;
 const PG_DT: f64 = 0.004;
 
@@ -1050,14 +1050,16 @@ fn pg_step(
                 let rm = PG_R_MIN + (j - 1) as f64 * dr;
                 (pg_v(rp) * q[j + 1] - pg_v(rm) * q[j - 1]) / (2.0 * dr)
             };
-            // sponge: smooth damping in the outer 10% at each end
-            let sponge = {
-                let l = (r - PG_R_MIN) / (PG_R_MAX - PG_R_MIN);
-                let w = 0.08;
-                let dl = ((w - l) / w).max(0.0);
-                let dh = ((l - (1.0 - w)) / w).max(0.0);
-                20.0 * (dl * dl + dh * dh)
-            };
+            // Sponge strictly outside the physical region. The old version scaled the width
+            // as a fraction of the domain, which with R_MAX = 25 made the left sponge reach
+            // r = 2.552 M and swallow the horizon, the hard wall at 2.05 M and the (B2-1)
+            // launch point at 1.8 M. The right sponge was only 1.95 M wide, far below the
+            // QNM wavelength of ~17 M, so it mirrored ~35% of the ringdown back onto r_obs.
+            // Now the damping vanishes identically on r in [1.3, 82.0] M, and with
+            // t_end = 100 M nothing outgoing can reach r = 82 M and come back.
+            let dl = ((1.3 - r) / 0.7).max(0.0);
+            let dh = ((r - 82.0) / 8.0).max(0.0);
+            let sponge = 15.0 * dl * dl + 5.0 * dh * dh;
             dp[j] = q[j] - vj * dr_phi - sponge * p[j];
             dq[j] = -dv_pi + ld[j] - pg_v_rw(r) * p[j] - sponge * q[j];
         }
@@ -1163,8 +1165,8 @@ fn audit_pg_dispersive() {
     println!("       run                | sqrt(E_late/E_main) | envelope bumps");
     println!("       ------------------------------------------------------------------");
     let a_len2 = 0.25_f64;
-    let r0b = 10.0_f64;
-    let j_obs12 = ((12.0 - PG_R_MIN) / PG_DR) as usize;
+    let r0b = 8.0_f64;
+    let j_obs12 = ((14.0 - PG_R_MIN) / PG_DR) as usize;
     let sig = 1.5_f64;
     let mut res_phys: Vec<f64> = Vec::new();
     let mut bumps_ctrl = 0usize;
@@ -1184,7 +1186,7 @@ fn audit_pg_dispersive() {
         for j in 1..n - 1 {
             pi_v[j] = (phi[j + 1] - phi[j - 1]) / (2.0 * PG_DR);
         }
-        let steps = (80.0 / PG_DT) as usize;
+        let steps = (100.0 / PG_DT) as usize;
         let mut rec = vec![0.0_f64; steps];
         for s in 0..steps {
             let (np, nv) = pg_step(&phi, &pi_v, c, kind, PG_DT, inv_dr2, PG_DR);
@@ -1201,24 +1203,23 @@ fn audit_pg_dispersive() {
             }
             rec[s] = phi[j_obs12];
         }
-        // The packet free-falls from r0 = 10 M, so the first arrival at r_obs lags t = 0 by
-        // roughly 27 M. Normalise the late window by the peak of the record rather than by a
-        // fixed early window, which would be empty.
-        let s_late = (60.0 / PG_DT) as usize;
+        // Main ringdown and late window, both integrated (no division by the step count).
+        let s_main = (15.0 / PG_DT) as usize;
+        let s_main_end = (50.0 / PG_DT) as usize;
+        let s_late = (55.0 / PG_DT) as usize;
+        let s_late_end = (95.0 / PG_DT) as usize;
         let mut e_main = 0.0_f64;
         let mut e_late = 0.0_f64;
-        for s in 0..steps {
-            let a = rec[s] * rec[s];
-            if a > e_main {
-                e_main = a;
-            }
-            if s >= s_late {
-                e_late += a;
-            }
+        for s in s_main..s_main_end {
+            e_main += rec[s] * rec[s];
         }
-        e_late /= (steps - s_late).max(1) as f64;
+        for s in s_late..s_late_end {
+            e_late += rec[s] * rec[s];
+        }
+        // bumps must be counted only inside the late window, otherwise the main pulse's own
+        // rise from zero registers as several fake echoes.
         let mut maxima: Vec<f64> = Vec::new();
-        for s in 1..steps - 1 {
+        for s in s_late..s_late_end {
             let (a0, a1, a2) = (rec[s - 1].abs(), rec[s].abs(), rec[s + 1].abs());
             if a1 > a0 && a1 > a2 && a1 > 1e-12 {
                 maxima.push(a1);
