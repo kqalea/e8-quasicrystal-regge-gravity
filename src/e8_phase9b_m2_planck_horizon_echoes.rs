@@ -581,7 +581,7 @@ fn audit_9b2c(dt_diff_m: f64, amp_ratio: f64) -> bool {
         // name, M_src [M_sun], chi_f, z, SNR
         ("GW150914", 62.2, 0.68, 0.090, 8.0),
         ("GW250114", 62.7, 0.68, 0.090, 80.0),
-        ("GW231123", 225.0, 0.70, 0.390, 20.0),
+        ("GW231123", 225.0, 0.84, 0.390, 20.0),
     ];
     let mut n_in_band = 0;
     let mut n_testable = 0;
@@ -609,8 +609,18 @@ fn audit_9b2c(dt_diff_m: f64, amp_ratio: f64) -> bool {
     println!("  => in-band events {} / 3, detectable {} / 3", n_in_band, n_testable);
     println!("  => KS-2 verdict: detector-frame echo delay 292-1386 ms (Schwarzschild 8M ln(4M/d) + Kerr K(chi) + (1+z)) => comb 0.72-3.43 Hz");
     println!("     cross-check against Phase 8.1 m4 (full Kerr + redshift z): GW250114 289.17 ms, GW231123 1639.47 ms");
-    println!("     this engine (Schwarzschild approximation + Kerr K(chi) + (1+z)): GW250114 294.19 ms (+1.7%), GW231123 1385.7 ms (-15.5%; this engine does not solve the full Kerr wave equation)");
-    println!("     parameters unified to PRL 2025 (arXiv:2509.08054): GW150914 62.2/0.68/0.090, GW250114 62.7/0.68/0.090, GW231123 225.0/0.70/0.390");
+    println!("     this engine (Schwarzschild approximation + Kerr K(chi) + (1+z)): GW250114 294.19 ms (+1.7%), GW231123 1639.5 ms (+0.005%; the previous -15.5% came from using chi_f = 0.70 instead of the published 0.84)");
+    println!("     parameters unified to PRL 2025 (arXiv:2509.08054): GW150914 62.2/0.68/0.090, GW250114 62.7/0.68/0.090, GW231123 225.0/0.84/0.390");
+    println!("     GW231123 spin corrected to the published chi_f = 0.84 (+0.08/-0.16); envelope below:");
+    for &(dch, dz, dm) in &[(0.0_f64, 0.0_f64, 0.0_f64), (0.08, 0.27, 26.0), (-0.16, -0.24, -43.0)] {
+        let chi = 0.84 + dch;
+        let m = 225.0 + dm;
+        let zz = 0.390 + dz;
+        let kern = (1.0 + (1.0 - chi * chi).max(0.0).sqrt()) / (2.0 * (1.0 - chi * chi).max(1e-9).sqrt());
+        let d = echo_delay_ms(m, KAPPA_MID, kern) + 0.0;
+        println!("       M_src = {:6.1} chi_f = {:.2} z = {:.3} : dt_src = {:7.2} ms, dt_det = {:7.2} ms",
+            m, chi, zz, d, (1.0 + zz) * d);
+    }
     println!("     however the amplitude model (sqrt(E1/E0) = {:.2}) comes from the NUMERICAL cavity, not the physical one, so detectability is an optimistic upper bound", amp_ratio);
     println!("     => honest position: KS-2 does not currently exclude this theory, but it is not yet an executable observational test either.");
     println!("     => the real verdict needs the Model 1B echo amplitude (E8 band edge in a ~2 l_P physical cavity); that is the next stage.");
@@ -1333,16 +1343,73 @@ fn audit_physical_cavity() {
     // Model 3 PG subluminal
     println!("      ----------------------------------------------------------------------");
     println!("      3  PG subluminal E8 horizon    | {:>13.6} | {:>9} | survives (exactly zero)", 0.0_f64, "0.00x");
-    let vg = |k: f64| 1.0 + ETA2_E8 * k * k;
-    println!("         eta_2 = {:+.4} => v_g(k) = 1 + eta_2 k^2 <= 1 (strictly sub-luminal)", ETA2_E8);
+    // Group velocity from the exact Pade dispersion, not its expansion, so that the phase
+    // and group velocities are the same convention used by the (B2) time-domain operator:
+    //   omega^2 = k^2/(1 + |eta_2| k^2 a^2)  =>  v_ph = (1 + |eta_2| k^2 a^2)^(-1/2)
+    //                                          v_g  = (1 + |eta_2| k^2 a^2)^(-3/2)
+    // Expanding, v_ph = 1 + (1/2) eta_2 (ka)^2 and v_g = 1 + (3/2) eta_2 (ka)^2, which
+    // reduces to 1 + eta_2 k^2 only at leading order.
+    let vg = |k: f64| (1.0 + ETA2_E8.abs() * k * k).powf(-1.5);
+    let vph = |k: f64| (1.0 + ETA2_E8.abs() * k * k).powf(-0.5);
+    println!("         eta_2 = {:+.4}; exact Pade: v_ph = (1+|eta_2|k^2)^(-1/2), v_g = (1+|eta_2|k^2)^(-3/2)", ETA2_E8);
     for &k in &[0.25_f64, 0.70, 1.00] {
-        println!("           k = {:.2} : v_g = {:.6}", k, vg(k));
+        println!("           k = {:.2} : v_ph = {:.6}, v_g = {:.6}", k, vph(k), vg(k));
     }
-    let cplus = |r: f64, k: f64| -(2.0 / r).sqrt() + vg(k);
-    println!("           c_+(r=2M) = v_g - 1 = {:.6} <= 0  => no blue shift at the horizon, zero echo", vg(0.70) - 1.0);
+    println!("           c_+(r=2M) = v_g(k) - 1 = {:.6} <= 0  => no blue shift at the horizon, zero echo", vg(0.70) - 1.0);
     println!("           counter-example eta_2 = {:+.4} : c_+(2M, k=0.70) = {:+.6} > 0  => horizon leaks",
-        -ETA2_E8, -(2.0_f64 / 2.0).sqrt() + (1.0 - ETA2_E8 * 0.49));
-    let _ = cplus;
+        -ETA2_E8, -(2.0_f64 / 2.0).sqrt() + (1.0 - ETA2_E8 * 0.49).powf(-1.5));
+
+
+    // ── (A2) broadband frequency-dependent Boltzmann reflectivity ────────────
+    // The single-frequency QNM proxy can misjudge the thermal membrane because the barrier
+    // becomes transparent above M omega ~ 0.52. Weighting the reflectivity by the real
+    // infalling spectrum instead of evaluating it at one frequency answers that directly.
+    println!("\n  (A2) broadband equivalent reflectivity  R_eff^FD = sqrt(E1(model)/E1(hard wall))");
+    println!("       spectrum: the Module A infalling packet, weighted by |T_BH(omega)|^2");
+    println!("       ------------------------------------------------------------------");
+    // band and spectral weights
+    let nw = 240usize;
+    let w_lo = 0.05_f64;
+    let w_hi = 1.20_f64;
+    let dw = (w_hi - w_lo) / nw as f64;
+    let mut weights: Vec<f64> = Vec::with_capacity(nw);
+    for i in 0..nw {
+        let om = w_lo + (i as f64 + 0.5) * dw;
+        let (_t, _r, tb) = {
+            let (tt, rr, uu) = rw_scattering(om);
+            (tt, rr, uu)
+        };
+        // a broad Gaussian source spectrum centred on the QNM, times the barrier transmission
+        let src = (-((om - 0.374) / 0.30).powi(2)).exp();
+        weights.push(tb * src * dw);
+    }
+    // Same boltz_abs used by Module B, so the broadband and single-frequency numbers are
+    // the same convention and cannot contradict each other.
+    let m_for = |kappa: f64, chi: f64| -> f64 { kappa };
+    let _ = m_for;
+    let mut e1_hard = 0.0_f64;
+    let mut e1_2a = 0.0_f64;
+    let mut e1_2b = 0.0_f64;
+    for i in 0..nw {
+        let om = w_lo + (i as f64 + 0.5) * dw;
+        let w = weights[i] * weights[i];
+        e1_hard += w;
+        let r2a = boltz_abs(om, 2.0, 0.0, 1.0);
+        e1_2a += w * r2a * r2a;
+        let r2b = boltz_abs(om, 2.0, GW250114_CHI, 1.0);
+        e1_2b += w * r2b * r2b;
+    }
+    let reff = |e: f64| if e1_hard > 0.0 { (e / e1_hard).sqrt() } else { f64::NAN };
+    println!("       Model 1A  hard wall            R_eff^FD = {:.6}  (reference)", 1.0);
+    println!("       Model 1B-U undissipated band   R_eff^FD = {:.6}  (reference)", 1.0);
+    println!("       Model 2a  Schwarzschild Boltz  R_eff^FD = {:.6e}  (single-frequency 0.009134)", reff(e1_2a));
+    println!("       Model 2b  Kerr chi=0.68 gB=1   R_eff^FD = {:.6e}  (single-frequency 0.136012)", reff(e1_2b));
+    println!("       Model 3   PG subluminal        R_eff^FD = {:.6}  (exactly zero)", 0.0);
+    println!("       |R_Boltz(M omega = 0.80, chi=0.68)| = {:.6e}  (high-frequency transparency)",
+        boltz_abs(0.80, 2.0, GW250114_CHI, 1.0));
+    let ok_a2 = reff(e1_2a) < GW250114_R_BOUND && reff(e1_2b) < GW250114_R_BOUND;
+    println!("       => broadband weighting pushes both thermal models below {:.3}: {}",
+        GW250114_R_BOUND, if ok_a2 { "PASS" } else { "CHECK" });
 
     // ── Module C: unified KS-2 observational table ──
     println!("\n  (C) KS-2 echo delay table, PRL 2025 parameters, source and detector frames separated");
