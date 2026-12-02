@@ -607,7 +607,7 @@ fn audit_9b2c(dt_diff_m: f64, amp_ratio: f64) -> bool {
     }
     println!("  ---------------------------------------------------------------------------------------");
     println!("  => in-band events {} / 3, detectable {} / 3", n_in_band, n_testable);
-    println!("  => KS-2 verdict: detector-frame echo delay 292-1386 ms (Schwarzschild 8M ln(4M/d) + Kerr K(chi) + (1+z)) => comb 0.72-3.43 Hz");
+    println!("  => KS-2 verdict: detector-frame echo delay 292-1640 ms (Schwarzschild 8M ln(4M/d) + Kerr K(chi) + (1+z)) => comb 0.61-3.43 Hz");
     println!("     cross-check against Phase 8.1 m4 (full Kerr + redshift z): GW250114 289.17 ms, GW231123 1639.47 ms");
     println!("     this engine (Schwarzschild approximation + Kerr K(chi) + (1+z)): GW250114 294.19 ms (+1.7%), GW231123 1639.5 ms (+0.005%; the previous -15.5% came from using chi_f = 0.70 instead of the published 0.84)");
     println!("     parameters unified to PRL 2025 (arXiv:2509.08054): GW150914 62.2/0.68/0.090, GW250114 62.7/0.68/0.090, GW231123 225.0/0.84/0.390");
@@ -617,7 +617,7 @@ fn audit_9b2c(dt_diff_m: f64, amp_ratio: f64) -> bool {
         let m = 225.0 + dm;
         let zz = 0.390 + dz;
         let kern = (1.0 + (1.0 - chi * chi).max(0.0).sqrt()) / (2.0 * (1.0 - chi * chi).max(1e-9).sqrt());
-        let d = echo_delay_ms(m, KAPPA_MID, kern) + 0.0;
+        let d = echo_delay_ms(m, KAPPA_MID, kern) + dt_diff_m * GM_SUN_S * m * 1000.0;
         println!("       M_src = {:6.1} chi_f = {:.2} z = {:.3} : dt_src = {:7.2} ms, dt_det = {:7.2} ms",
             m, chi, zz, d, (1.0 + zz) * d);
     }
@@ -1375,11 +1375,10 @@ fn audit_physical_cavity() {
     let mut weights: Vec<f64> = Vec::with_capacity(nw);
     for i in 0..nw {
         let om = w_lo + (i as f64 + 0.5) * dw;
-        let (_t, _r, tb) = {
-            let (tt, rr, uu) = rw_scattering(om);
-            (tt, rr, uu)
-        };
-        // a broad Gaussian source spectrum centred on the QNM, times the barrier transmission
+        // rw_abs returns (|T_BH|, |R_BH|). The third value of rw_scattering is the unitarity
+        // residual ~1e-9, NOT the transmission; using it as a weight put all the weight at
+        // high frequency where the RK4 error is largest.
+        let (tb, _rb) = rw_abs(om);
         let src = (-((om - 0.374) / 0.30).powi(2)).exp();
         weights.push(tb * src * dw);
     }
@@ -1419,7 +1418,7 @@ fn audit_physical_cavity() {
     for &(name, m_src, chi, z) in &[
         ("GW150914", 62.2_f64, 0.68_f64, 0.090_f64),
         ("GW250114", GW250114_M_SRC, GW250114_CHI, GW250114_Z),
-        ("GW231123", 225.0, 0.70, 0.390),
+        ("GW231123", 225.0, 0.84, 0.390),
     ] {
         // third argument of echo_delay_ms is the Kerr surface-gravity factor, not chi
         let kerr_fac = (1.0 + (1.0 - chi * chi).sqrt()) / (2.0 * (1.0 - chi * chi).sqrt());

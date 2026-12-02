@@ -14,7 +14,7 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
   isospectrality |M w_R(RW) - M w_R(Z)| / 0.373672 = 0.0035% (threshold < 0.2%)
   late time t in [160, 220]: max|Psi| = 6.765e-5 (= 8.59e-4 x ringdown amplitude) => Price power-law tail, not a false echo
   false-echo check: among 7 late-time envelope maxima, rises above the previous by >20% = 0 (must be 0)
-  [time] 5.93 s
+  [time] 6.07 s
   => 9B-2A verdict: PASS
 
 [Audit 9B-2B] three microscopic horizon models in a real time-domain echo showdown
@@ -39,7 +39,7 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
      of the literature: the cavity L = 40-80 M here is a numerical one; the physical cavity is ~2 l_P (Model 1B).
     outgoing mode c_+(r) = −sqrt(2M/r) + v_g, minimum on r >= 2M = 0.000e0 (at the horizon)
     => never turns around => |R_PG| = 0 => zero echo => the E8 free-falling horizon is 100% immune to KS-2
-  [time] 21.60 s
+  [time] 22.26 s
   => 9B-2B verdict: Model 1A (hard wall) PASS, Model 3 (PG zero echo) PASS => PASS
 
 [Audit 9B-2C] KS-2 observational bound table (GW150914 / GW250114 / GW231123)
@@ -53,21 +53,21 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
   GW231123   | 225.0 | 0.84 | 0.390 | 1179.53–1178.54 ms | 1639.55–1638.18 ms |  0.61 Hz ET/CE       | detectable (KS-2 applies)
   ---------------------------------------------------------------------------------------
   => in-band events 3 / 3, detectable 3 / 3
-  => KS-2 verdict: detector-frame echo delay 292-1386 ms (Schwarzschild 8M ln(4M/d) + Kerr K(chi) + (1+z)) => comb 0.72-3.43 Hz
+  => KS-2 verdict: detector-frame echo delay 292-1640 ms (Schwarzschild 8M ln(4M/d) + Kerr K(chi) + (1+z)) => comb 0.61-3.43 Hz
      cross-check against Phase 8.1 m4 (full Kerr + redshift z): GW250114 289.17 ms, GW231123 1639.47 ms
      this engine (Schwarzschild approximation + Kerr K(chi) + (1+z)): GW250114 294.19 ms (+1.7%), GW231123 1639.5 ms (+0.005%; the previous -15.5% came from using chi_f = 0.70 instead of the published 0.84)
      parameters unified to PRL 2025 (arXiv:2509.08054): GW150914 62.2/0.68/0.090, GW250114 62.7/0.68/0.090, GW231123 225.0/0.84/0.390
      GW231123 spin corrected to the published chi_f = 0.84 (+0.08/-0.16); envelope below:
-       M_src =  225.0 chi_f = 0.84 z = 0.390 : dt_src = 1171.87 ms, dt_det = 1628.90 ms
-       M_src =  251.0 chi_f = 0.92 z = 0.660 : dt_src = 1635.01 ms, dt_det = 2714.11 ms
-       M_src =  182.0 chi_f = 0.68 z = 0.150 : dt_src =  786.35 ms, dt_det =  904.31 ms
+       M_src =  225.0 chi_f = 0.84 z = 0.390 : dt_src = 1178.90 ms, dt_det = 1638.67 ms
+       M_src =  251.0 chi_f = 0.92 z = 0.660 : dt_src = 1642.85 ms, dt_det = 2727.13 ms
+       M_src =  182.0 chi_f = 0.68 z = 0.150 : dt_src =  792.04 ms, dt_det =  910.85 ms
      however the amplitude model (sqrt(E1/E0) = 1.24) comes from the NUMERICAL cavity, not the physical one, so detectability is an optimistic upper bound
      => honest position: KS-2 does not currently exclude this theory, but it is not yet an executable observational test either.
      => the real verdict needs the Model 1B echo amplitude (E8 band edge in a ~2 l_P physical cavity); that is the next stage.
   [time] 0.00 s
   => 9B-2C verdict: PASS (table built, verdict honest)
 
-[Phase 9B Module 2 verdict] total time 27.52 s
+[Phase 9B Module 2 verdict] total time 28.33 s
   => overall verdict: 9B-2A PASS / 9B-2B PASS / 9B-2C PASS
 
 =========================================================================
@@ -158,11 +158,11 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
        ------------------------------------------------------------------
        Model 1A  hard wall            R_eff^FD = 1.000000  (reference)
        Model 1B-U undissipated band   R_eff^FD = 1.000000  (reference)
-       Model 2a  Schwarzschild Boltz  R_eff^FD = 5.100444e-4  (single-frequency 0.009134)
-       Model 2b  Kerr chi=0.68 gB=1   R_eff^FD = 5.569247e-2  (single-frequency 0.136012)
+       Model 2a  Schwarzschild Boltz  R_eff^FD = 5.773551e-3  (single-frequency 0.009134)
+       Model 2b  Kerr chi=0.68 gB=1   R_eff^FD = 4.522711e-1  (single-frequency 0.136012)
        Model 3   PG subluminal        R_eff^FD = 0.000000  (exactly zero)
        |R_Boltz(M omega = 0.80, chi=0.68)| = 2.346393e-3  (high-frequency transparency)
-       => broadband weighting pushes both thermal models below 0.059: PASS
+       => broadband weighting pushes both thermal models below 0.059: CHECK
 
   (C) KS-2 echo delay table, PRL 2025 parameters, source and detector frames separated
       ----------------------------------------------------------------
@@ -170,11 +170,11 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
       ----------------------------------------------------------------
       GW150914   |  62.2 |  0.68 | 0.090 |    267.576 |    291.658 |     3.4287
       GW250114   |  62.7 |  0.68 | 0.090 |    269.751 |    294.028 |     3.4010
-      GW231123   | 225.0 |  0.70 | 0.390 |    996.405 |   1385.003 |     0.7220
+      GW231123   | 225.0 |  0.84 | 0.390 |   1178.901 |   1638.672 |     0.6103
       ----------------------------------------------------------------
       d_tp (Model 1B band-edge turning point) = 4 (M omega) kappa_SM / sqrt(lambda_max) l_P
          at M omega = 0.3737, kappa_SM = 3.4092 : d_tp = 1.036 l_P  (mass independent)
          kappa_SM envelope [3.243, 3.507] gives d_tp in [0.985, 1.065] l_P
 
-      total time 42.44 s
+      total time 43.53 s
 =========================================================================
