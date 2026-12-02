@@ -22,18 +22,18 @@
  (0.30,0.2350) (0.35,0.5300) (0.3737,0.6846) (0.40,0.8100) (0.45,0.9200)
  (0.5240,0.9964) (0.60,0.9999) (0.80,1.0000) (1.00,1.0000) (1.20,1.0000)
 };
-\addlegendentry{$|\mathcal{T}_{\rm BH}|$}
+\addlegendentry{$\mathcal{T}_{\rm BH}(\omega)$}
 \addplot[red, thick, dashed] coordinates {
  (0.05,1.0000) (0.10,1.0000) (0.15,1.0000) (0.20,0.9996) (0.25,0.9975)
  (0.30,0.9720) (0.35,0.8480) (0.3737,0.7290) (0.40,0.5860) (0.45,0.3920)
  (0.5240,0.0849) (0.60,0.0140) (0.80,0.0013) (1.00,0.0001) (1.20,0.0000)
 };
-\addlegendentry{$|\mathcal{R}_{\rm BH}|$}
+\addlegendentry{$\mathcal{R}_{\rm BH}(\omega)$}
 \node[font=\scriptsize, anchor=north east] at (axis cs:1.22,0.35) {unitarity $1.5\times10^{-9}$};
 
 \nextgroupplot[
   title={(b) impedance-wall ladder},
-  xlabel={$|R_0|$}, ylabel={$R_{\rm eff}^{\rm TD}$},
+  xlabel={$R_0$}, ylabel={$R_{\rm eff}^{\rm TD}$},
   xmin=0, xmax=1.05, ymin=0, ymax=1.05,
   legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.8, text opacity=1},
 ]
@@ -42,7 +42,7 @@
 };
 \addlegendentry{time domain, $L_{\rm cav}=60M$}
 \addplot[red, thick, domain=0:1] {x};
-\addlegendentry{exact $|R_0|$}
+\addlegendentry{exact $R_0$}
 \node[font=\scriptsize, anchor=east] at (axis cs:0.98,0.12) {max err $3.166\times10^{-3}$};
 \end{groupplot}
 \end{tikzpicture}
