@@ -14,29 +14,28 @@
 \nextgroupplot[
   title={(a) harmonic amplitudes at $k_0=0.70$},
   xlabel={$\ell$}, ylabel={$A_\ell$},
-  ymode=log, ymin=5e-6, ymax=3e-2,
+  ymode=log, ymin=5e-7, ymax=8e-2,
   xtick={2,4,6,8},
-  legend style={font=\scriptsize, at={(0.98,0.02)}, anchor=south east, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+  legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east, draw=none, fill=white, fill opacity=0.9, text opacity=1},
 ]
-\addplot[only marks, mark=*, mark size=2.6pt, blue] coordinates {
- (2,4.8499e-4) (4,1.9221e-3) (6,8.203e-4) (8,9.973e-6)
+\addplot[only marks, mark=*, mark size=2.8pt, blue] coordinates {
+ (2,9.802e-7) (4,3.361e-3) (6,8.203e-4) (8,9.973e-6)
 };
 \addlegendentry{$\mathbb{Z}^3$}
-\addplot[only marks, mark=square*, mark size=2.6pt, red] coordinates {
- (2,1.9195e-4) (4,1.9221e-3) (6,1.001e-4) (8,1.335e-5)
+\addplot[only marks, mark=square*, mark size=2.8pt, red] coordinates {
+ (2,3.783e-4) (4,1.786e-4) (6,1.996e-4) (8,1.335e-5)
 };
 \addlegendentry{$E_8$ single seed}
-\addplot[only marks, mark=triangle*, mark size=3.0pt, black] coordinates {
- (2,4.1546e-5) (4,9.7645e-5) (6,1.0009e-4) (8,1.2e-5)
+\addplot[only marks, mark=triangle*, mark size=3.2pt, black] coordinates {
+ (2,4.155e-5) (4,9.765e-5) (6,1.001e-4)
 };
 \addlegendentry{$E_8$ 4-seed ensemble}
-\node[font=\scriptsize, anchor=north] at (axis cs:4,1.5e-5) {$A_4$: $19.7\times$};
 
 \nextgroupplot[
   title={(b) five-volume convergence},
   xlabel={safe-core radius $R_{\rm safe}$}, ylabel={ratio},
   xmin=4.0, xmax=9.0, ymin=0, ymax=28,
-  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.9, text opacity=1},
 ]
 \addplot[red, thick, mark=*, mark size=2.4pt] coordinates {
  (4.5,8.64) (5.5,6.92) (6.5,10.18) (7.5,17.04) (8.5,17.16)
@@ -46,7 +45,7 @@
  (4.5,17.4) (5.5,17.2) (6.5,19.9) (7.5,22.1) (8.5,24.4)
 };
 \addlegendentry{$A_4(\mathbb{Z}^3)/A_4(E_8)$}
-\node[font=\scriptsize, anchor=north west, align=left] at (axis cs:4.05,13.2)
+\node[font=\scriptsize, anchor=east, align=right] at (axis cs:8.6,5.5)
   {$\alpha = 0.534 \pm 0.226$\\ vs $N^{-1/2} = 0.5$};
 \end{groupplot}
 \end{tikzpicture}

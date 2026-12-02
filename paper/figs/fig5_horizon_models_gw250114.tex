@@ -15,38 +15,37 @@
 \nextgroupplot[
   title={(a) QNM reflectivity vs the bound},
   xlabel={model}, ylabel={$|\mathcal{R}(\omega_{\rm QNM})|$},
-  ymode=log, ymin=5e-4, ymax=20,
+  ymode=log, ymin=1e-3, ymax=15,
   xtick={1,2,3,4,5},
   xticklabels={{1A},{1B-U},{2a},{2b},{3}},
   xmin=0.5, xmax=5.5,
-  legend style={font=\scriptsize, at={(0.98,0.02)}, anchor=south east, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+  legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east, draw=none, fill=white, fill opacity=0.9, text opacity=1},
 ]
 \addplot[red, thick, dashed] coordinates {(0.5,0.059) (5.5,0.059)};
 \addlegendentry{bound $|\mathcal{R}_s|<0.059$}
 \addplot[only marks, mark=*, mark size=3pt, blue] coordinates {
- (1,1.0000) (2,1.0000) (3,5.77e-3) (4,4.52e-1) (5,1.2e-4)
+ (1,1.0000) (2,1.0000) (3,0.009134) (4,0.136012) (5,1.2e-4)
 };
 \addlegendentry{single frequency}
-% Kerr transparent-band broadband values for 2b
 \addplot[only marks, mark=square*, mark size=3pt, orange] coordinates {
- (4.15,7.33e-2) (4.30,5.44e-2)
+ (4.20,7.33e-2) (4.38,5.44e-2)
 };
 \addlegendentry{2b Kerr band, $\sigma_w=0.15/0.30$}
-\node[font=\scriptsize, anchor=south] at (axis cs:1,1.35) {out};
-\node[font=\scriptsize, anchor=south] at (axis cs:2,1.35) {out};
-\node[font=\scriptsize, anchor=north] at (axis cs:3,4e-3) {2a survives};
-\node[font=\scriptsize, anchor=north] at (axis cs:5,7e-5) {$|\mathcal{R}_{\rm PG}|\equiv 0$};
+\node[font=\scriptsize, anchor=south] at (axis cs:1,1.10) {out};
+\node[font=\scriptsize, anchor=south] at (axis cs:2,1.10) {out};
+\node[font=\scriptsize, anchor=north] at (axis cs:3,7e-3) {2a survives};
+\node[font=\scriptsize, anchor=north] at (axis cs:5,8e-5) {$|\mathcal{R}_{\rm PG}|\equiv 0$};
 
 \nextgroupplot[
   title={(b) exact dispersive PG velocities},
   xlabel={$k\,a$}, ylabel={$c_+(2M,k)$},
   xmin=0, xmax=1.45, ymin=-0.20, ymax=0.30,
-  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.9, text opacity=1, font=\tiny},
+  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.9, text opacity=1},
 ]
 \addplot[black, thick, domain=0:1.45, samples=80] {(1+0.0815*x*x)^(-1.5) - 1};
-\addlegendentry{$c_+^{\rm sub}=(1+|\eta_2|k^2)^{-3/2}-1$}
+\addlegendentry{$c_+^{\rm sub}\,(\eta_2=-0.0815)$}
 \addplot[gray, thick, dashed, domain=0:1.45, samples=80] {(1+2*0.0815*x*x)/sqrt(1+0.0815*x*x) - 1};
-\addlegendentry{$c_+^{\rm super}=(1+2|\eta_2|k^2)/\sqrt{1+|\eta_2|k^2}-1$}
+\addlegendentry{$c_+^{\rm super}\,(\eta_2=+0.0815)$}
 \draw[dotted, gray] (axis cs:0,0) -- (axis cs:1.45,0);
 \end{groupplot}
 \end{tikzpicture}
