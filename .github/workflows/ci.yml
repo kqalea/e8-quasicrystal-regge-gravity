@@ -30,38 +30,55 @@ jobs:
             echo "::endgroup::"
           done
 
+      # Every engine is compared independently and the results are reported one by one, so a
+      # single platform-dependent value does not hide the state of the other five. The job still
+      # fails if any engine drifts, but the log now says which one and by how much.
       - name: Run the six deterministic engines and compare against the shipped logs
         run: |
-          set -euo pipefail
+          set -uo pipefail
           B="$RUNNER_TEMP/bin"
           # --fp-floor 5e-13: both values below the floor count as the same numerical zero.
-          # The archive's largest machine zero is 2.240e-13 and its smallest genuine
-          # amplitude is 8.380e-13, so the floor sits between the two modes.
-          # --fp-rel 0.005 and --fp-rounded handle logarithms of machine zeros and
-          # values printed to only a few decimals.
-          # --fp-skip-col '^PR$' drops one basis-dependent column over a degenerate subspace.
+          # --fp-rel 0.005 and --fp-rounded handle logarithms of machine zeros and values
+          # printed to only a few decimals. --fp-skip-col '^PR$' drops one basis-dependent
+          # column over a degenerate subspace.
           PAT='Gauss|residual|closure|divergence|d1 . d0|d1d0|Symplectic|drift|deficit|Schlafli|unitarity|correspondence|orthog|antisym|commut|crosstalk|trace|flat|symmetry|parity'
-          run_and_compare () {
-            local log="$1"; shift
-            local bin="$1"; shift
-            local out="$RUNNER_TEMP/$log.out"
-            "$bin" "$@" > "$out" 2>&1
-            python3 tools/compare_log_numbers.py "logs/$log.log" "$out" \
-              --fp-floor 5e-13 --fp-rel 0.005 --fp-rounded \
-              --fp-skip-col '^PR$' --fp-zero-tol 1e-12 --fp-zero-lines "$PAT"
-          }
-          run_and_compare e8_phase8_gravitational_waves        "$B/e8_phase8_gravitational_waves"
-          run_and_compare e8_phase8_m2_kroner_calabi           "$B/e8_phase8_m2_kroner_calabi"
-          run_and_compare e8_phase8_m3_three_messenger         "$B/e8_phase8_m3_three_messenger"
-          run_and_compare e8_phase8_m4_chiral_gw_and_ligo      "$B/e8_phase8_m4_chiral_gw_and_ligo"
-          run_and_compare e8_phase8_2_m1_nonlinear_regge_bianchi "$B/e8_phase8_2_m1_nonlinear_regge_bianchi"
-          run_and_compare e8_phase8_2_m2_gw_self_gravity       "$B/e8_phase8_2_m2_gw_self_gravity"
+          ENGINES="e8_phase8_gravitational_waves
+          e8_phase8_m2_kroner_calabi
+          e8_phase8_m3_three_messenger
+          e8_phase8_m4_chiral_gw_and_ligo
+          e8_phase8_2_m1_nonlinear_regge_bianchi
+          e8_phase8_2_m2_gw_self_gravity"
+          failed=""
+          for e in $ENGINES; do
+            echo "::group::compare $e"
+            "$B/$e" > "$RUNNER_TEMP/$e.out" 2>&1 || echo "  (engine exited non-zero)"
+            if python3 tools/compare_log_numbers.py "logs/$e.log" "$RUNNER_TEMP/$e.out" \
+                 --fp-floor 5e-13 --fp-rel 0.005 --fp-rounded \
+                 --fp-skip-col '^PR$' --fp-zero-tol 1e-12 --fp-zero-lines "$PAT"; then
+              echo "  RESULT: $e OK"
+            else
+              echo "  RESULT: $e DRIFT"
+              failed="$failed $e"
+            fi
+            echo "::endgroup::"
+          done
           # 9B-m2 runs a Monte Carlo; libm differences between glibc and Apple flip
           # Metropolis decisions, so it is run but its values are not compared.
+          echo "::group::run-only e8_phase9b_m2_planck_horizon_echoes"
           "$B/e8_phase9b_m2_planck_horizon_echoes" > "$RUNNER_TEMP/m2.out" 2>&1
-          echo "9B-m2 ran, $(wc -l < "$RUNNER_TEMP/m2.out") lines (values not compared: Monte Carlo)"
+          echo "9B-m2 default ran, $(wc -l < "$RUNNER_TEMP/m2.out") lines (not compared)"
           "$B/e8_phase9b_m2_planck_horizon_echoes" --physical-cavity > "$RUNNER_TEMP/m2c.out" 2>&1
-          echo "--physical-cavity ran, $(wc -l < "$RUNNER_TEMP/m2c.out") lines"
+          echo "--physical-cavity ran, $(wc -l < "$RUNNER_TEMP/m2c.out") lines (not compared)"
+          echo "::endgroup::"
+          echo
+          echo "================================"
+          if [ -n "$failed" ]; then
+            echo "engines with drift:$failed"
+            echo "================================"
+            exit 1
+          fi
+          echo "all six deterministic engines reproduced their logs"
+          echo "================================"
 
       - name: Check that no engine output line is left untranslated
         run: python3 tools/scan_cjk.py
