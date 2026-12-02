@@ -39,7 +39,7 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
      of the literature: the cavity L = 40-80 M here is a numerical one; the physical cavity is ~2 l_P (Model 1B).
     outgoing mode c_+(r) = −sqrt(2M/r) + v_g, minimum on r >= 2M = 0.000e0 (at the horizon)
     => never turns around => |R_PG| = 0 => zero echo => the E8 free-falling horizon is 100% immune to KS-2
-  [time] 22.42 s
+  [time] 22.37 s
   => 9B-2B verdict: Model 1A (hard wall) PASS, Model 3 (PG zero echo) PASS => PASS
 
 [Audit 9B-2C] KS-2 observational bound table (GW150914 / GW250114 / GW231123)
@@ -67,7 +67,7 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
   [time] 0.00 s
   => 9B-2C verdict: PASS (table built, verdict honest)
 
-[Phase 9B Module 2 verdict] total time 28.66 s
+[Phase 9B Module 2 verdict] total time 28.61 s
   => overall verdict: 9B-2A PASS / 9B-2B PASS / 9B-2C PASS
 
 =========================================================================
@@ -152,7 +152,7 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
            k = 0.70 : v_ph = 0.980611, v_g = 0.942954
            k = 1.00 : v_ph = 0.961583, v_g = 0.889120
            c_+(r=2M) = v_g(k) - 1 = -0.057046 <= 0  => no blue shift at the horizon, zero echo
-           counter-example eta_2 = +0.0815 : c_+(2M, k=0.70) = -0.057046 > 0  => horizon leaks
+           counter-example eta_2 = +0.0815 : c_+(2M, k=0.70) = +0.058933 > 0  => horizon leaks
 
   (A2) broadband equivalent reflectivity  R_eff^FD = sqrt(E1(model)/E1(hard wall))
        spectrum: the Module A infalling packet, weighted by |T_BH(omega)|^2
@@ -184,5 +184,5 @@ E8 Planck lattice: Phase 9B Module 2 -- real time-domain Planck horizon echoes
          at M omega = 0.3737, kappa_SM = 3.4092 : d_tp = 1.036 l_P  (mass independent)
          kappa_SM envelope [3.243, 3.507] gives d_tp in [0.985, 1.065] l_P
 
-      total time 67.85 s
+      total time 65.84 s
 =========================================================================

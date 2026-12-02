@@ -1361,8 +1361,13 @@ fn audit_physical_cavity() {
         println!("           k = {:.2} : v_ph = {:.6}, v_g = {:.6}", k, vph(k), vg(k));
     }
     println!("           c_+(r=2M) = v_g(k) - 1 = {:.6} <= 0  => no blue shift at the horizon, zero echo", vg(0.70) - 1.0);
+    // The super-luminal counter-example uses the Taylor dispersion omega^2 = k^2(1 + c k^2),
+    // not the Pade form, so its group velocity is v_g = (1 + 2 c k^2)/sqrt(1 + c k^2).
+    let c_super = ETA2_E8.abs() * 1.0 * 1.0;
+    let k2 = 0.49_f64;
+    let vg_super = (1.0 + 2.0 * c_super * k2) / (1.0 + c_super * k2).sqrt();
     println!("           counter-example eta_2 = {:+.4} : c_+(2M, k=0.70) = {:+.6} > 0  => horizon leaks",
-        -ETA2_E8, -(2.0_f64 / 2.0).sqrt() + (1.0 - ETA2_E8 * 0.49).powf(-1.5));
+        -ETA2_E8, -(2.0_f64 / 2.0).sqrt() + vg_super);
 
 
     // ── (A2) broadband frequency-dependent Boltzmann reflectivity ────────────
