@@ -1385,8 +1385,6 @@ fn audit_physical_cavity() {
     }
     // Same boltz_abs used by Module B, so the broadband and single-frequency numbers are
     // the same convention and cannot contradict each other.
-    let m_for = |kappa: f64, chi: f64| -> f64 { kappa };
-    let _ = m_for;
     let mut e1_hard = 0.0_f64;
     let mut e1_2a = 0.0_f64;
     let mut e1_2b = 0.0_f64;
