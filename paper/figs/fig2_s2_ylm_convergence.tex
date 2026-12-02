@@ -1,0 +1,51 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=2.2cm},
+  width=6.4cm, height=5.2cm,
+  tick label style={font=\scriptsize}, label style={font=\small},
+]
+\nextgroupplot[
+  title={(a) harmonic amplitudes at $k_0=0.70$},
+  xlabel={$\ell$}, ylabel={$A_\ell$},
+  ymode=log, ymin=1e-5, ymax=2e-2,
+  xtick={2,4,6,8},
+  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.8, text opacity=1},
+]
+\addplot[only marks, mark=*, mark size=2.8pt, blue] coordinates {
+ (2,1.912e-4) (4,3.361e-3) (6,8.203e-4) (8,9.973e-6)
+};
+\addlegendentry{$\mathbb{Z}^3$}
+\addplot[only marks, mark=square*, mark size=2.8pt, red] coordinates {
+ (2,1.786e-4) (4,1.786e-4) (6,1.996e-4) (8,1.335e-5)
+};
+\addlegendentry{$E_8 \rightarrow H_3$}
+\node[font=\scriptsize, anchor=north] at (axis cs:4,3e-5) {$A_4$: $18.8\times$ suppression};
+
+\nextgroupplot[
+  title={(b) pulling-order convergence},
+  xlabel={core radius $R_{\rm safe}$ [lattice units]}, ylabel={ratio},
+  xmin=4.0, xmax=8.0, ymin=0, ymax=22,
+  ylabel style={at={(axis description cs:-0.22,0.5)}},
+  legend style={font=\scriptsize, at={(0.98,0.02)}, anchor=south east, draw=none, fill=white, fill opacity=0.8, text opacity=1},
+]
+\addplot[red, mark=*, mark size=2.4pt, error bars/.cd, y dir=both, y explicit] coordinates {
+ (4.5,7.45) +- (0,2.42)
+ (7.5,17.16) +- (0,1.94)
+};
+\addlegendentry{$\sigma_{\rm tot}(\mathbb{Z}^3)/\sigma_{\rm tot}(E_8)$}
+\addplot[blue, mark=square*, mark size=2.4pt, dashed] coordinates {
+ (4.5,2.01) (7.5,1.26)
+};
+\addlegendentry{seed spread [$\times$]}
+\node[font=\scriptsize, anchor=west] at (axis cs:4.6,20) {$303 \to 1727$ vertices};
+\node[font=\scriptsize, anchor=west] at (axis cs:4.6,18.2) {$A_2$ median down $3.7\times$};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
