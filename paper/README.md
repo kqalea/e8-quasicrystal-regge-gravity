@@ -1,6 +1,6 @@
 # Manuscript
 
-The Paper 3A manuscript is in preparation. When it lands, this directory will hold:
+The Paper 3A manuscript is archived as v1.0.0 (Zenodo concept DOI 10.5281/zenodo.24750508). This directory holds:
 
     paper_3a.tex      manuscript source
     paper_3a.pdf      compiled PDF

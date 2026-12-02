@@ -5,7 +5,8 @@
 
 Seven dependency-free Rust engines that build a 3D **E8 → H3 icosahedral quasicrystal** Regge
 complex and test discrete gravity on it: linear and nonlinear Regge curvature, DeWitt
-conformal-ghost removal, a 1,024-direction spherically-averaged spin-2 anisotropy spectrum,
+harmonic-gauge stabilization of the conformal and longitudinal sectors, a
+1,024-direction spherically-averaged spin-2 anisotropy spectrum,
 and four microscopic horizon models confronted with the GW250114 echo bound.
 
 Reproducibility artifact for *Conforming Regge Gravity, Spin-2 Isotropy, and Near-Horizon Echo
@@ -37,7 +38,7 @@ paper/    manuscript PDF and five pure-pgfplots figures
 | engine | what it does | wall clock |
 | --- | --- | --- |
 | `8.1 m1` | linear Regge polarisation degeneracy on I_h vs O_h point sets, Y_6 diagnostics | ~1.5 s |
-| `8.1 m2` | discrete Regge-Kroner-Calabi Bianchi identity and DeWitt ghost removal | ~2.6 s |
+| `8.1 m2` | discrete Regge-Kroner-Calabi Bianchi identity and harmonic-gauge stabilization | ~2.6 s |
 | `8.1 m3` | conforming P1->Regge three-messenger light cone, 1024-direction spin-2 probe | ~5 s |
 | `8.1 m4` | chiral gravitational waves, Faraday fidelity, LIGO/LISA/ET predictions | ~2.2 s |
 | `8.2 m1` | nonlinear Schlaefli identity, finite-amplitude diffeomorphism, strong-field ceiling | ~0.8 s |
@@ -65,8 +66,8 @@ All seven build at **0 error / 0 warning**.
 | static hard wall vs the 0.059 bound | `1.0000` (16.9x above) -> **excluded** | same |
 | undissipated E8 band edge | `1.0000` (16.9x above) -> **excluded** | same |
 | Boltzmann thermal membrane, Schwarzschild | `0.009134` -> survives | same |
-| Boltzmann thermal membrane, Kerr chi=0.68 | `0.136012` -> excluded at gamma_B = 1 | same |
-| free-falling PG E8 horizon | exactly zero -> **survives** | same |
+| Boltzmann thermal membrane, Kerr chi=0.68 | `0.136012` single-frequency; `0.452` full band; `0.0733` / `0.0544` Kerr transparent band | same |
+| free-falling PG E8 horizon | no turning point; rescaled analogue, TD `< 0.019` upper bound | same |
 | dispersive PG escape test | `2.46e-3` sub-luminal vs `6.46e-1` super-luminal (263x) | same |
 | finfall late-time reflection | `1.91e-2` / `2.17e-2` vs hard-wall control `1.52e-1` (7.01x) | same |
 | GW250114 echo delay, detector frame | `294.19-293.94 ms` (f = 3.40 Hz) | same |
@@ -96,6 +97,8 @@ large part of the residual rather than a fixed geometric property.
 
 None of these thresholds was relaxed. All three are disclosed in their own section of the paper,
 which is more persuasive than hiding them.
+
+**On the ghost language.** The engine removes the negative modes by fixing the conformal and longitudinal sectors at the continuum-exact coefficients (c_dD, c_tr) = (1, 1), which is harmonic-gauge stabilization of the hyperbolic evolution operator. It does not cure the Gibbons-Hawking conformal factor problem of the Euclidean path integral; that indeterminacy is exposed rather than removed.
 
 **On the horizon models.** The single-frequency QNM proxy and the broadband weighting disagree
 for Model 2b: the full-band integral gives 0.452, restricted to the Kerr transparent band it
