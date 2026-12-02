@@ -1156,14 +1156,23 @@ fn audit_pg_dispersive() {
     println!("       => Model 3 survives only if the sub-luminal column is the physical one: {}",
         if blocked < 1e-2 && escaped > blocked * 10.0 { "PASS" } else { "CHECK" });
 
-    // (2) infalling packet from outside: does the PG horizon reflect anything?
-    println!("\n       (B2-2) infalling packet from r0 = 10 M, late-time residual at r_obs = 12 M");
+    // (2) infalling packet from outside. Each evolution is judged on its own record, so no
+    //     dispersion phase difference can masquerade as a reflection. A Dirichlet wall at
+    //     r = 2.05 M is the positive control: it must show echoes, or the detector is blind.
+    println!("\n       (B2-2) infalling packet from r0 = 10 M: single-run echo test at r_obs = 12 M");
+    println!("       run                | sqrt(E_late/E_main) | envelope bumps");
+    println!("       ------------------------------------------------------------------");
     let a_len2 = 0.25_f64;
     let r0b = 10.0_f64;
     let j_obs12 = ((12.0 - PG_R_MIN) / PG_DR) as usize;
     let sig = 1.5_f64;
-    let mut series: Vec<Vec<f64>> = Vec::new();
-    for &(eta2, kind) in &[(-0.0815_f64, 0u8), (0.0, 2)] {
+    let mut res_phys: Vec<f64> = Vec::new();
+    let mut bumps_ctrl = 0usize;
+    for &(name, eta2, kind, wall) in &[
+        ("sub-luminal E8 PG", -0.0815_f64, 0u8, false),
+        ("pure GR PG       ", 0.0, 2, false),
+        ("hard wall control", 0.0, 2, true),
+    ] {
         let c = eta2.abs() * a_len2 * a_len2;
         let mut phi = vec![0.0_f64; n];
         let mut pi_v = vec![0.0_f64; n];
@@ -1181,24 +1190,60 @@ fn audit_pg_dispersive() {
             let (np, nv) = pg_step(&phi, &pi_v, c, kind, PG_DT, inv_dr2, PG_DR);
             phi = np;
             pi_v = nv;
+            if wall {
+                for j in 0..n {
+                    let r = PG_R_MIN + j as f64 * PG_DR;
+                    if r <= 2.05 {
+                        phi[j] = 0.0;
+                        pi_v[j] = 0.0;
+                    }
+                }
+            }
             rec[s] = phi[j_obs12];
         }
-        series.push(rec);
-    }
-    // compare the two records after the ringdown has passed
-    let late0 = (60.0 / PG_DT) as usize;
-    let mut e_ref = 0.0_f64;
-    let mut e_diff = 0.0_f64;
-    for s in 0..series[0].len() {
-        if s > late0 {
-            e_ref += series[1][s] * series[1][s];
-            let d = series[0][s] - series[1][s];
-            e_diff += d * d;
+        // The packet free-falls from r0 = 10 M, so the first arrival at r_obs lags t = 0 by
+        // roughly 27 M. Normalise the late window by the peak of the record rather than by a
+        // fixed early window, which would be empty.
+        let s_late = (60.0 / PG_DT) as usize;
+        let mut e_main = 0.0_f64;
+        let mut e_late = 0.0_f64;
+        for s in 0..steps {
+            let a = rec[s] * rec[s];
+            if a > e_main {
+                e_main = a;
+            }
+            if s >= s_late {
+                e_late += a;
+            }
+        }
+        e_late /= (steps - s_late).max(1) as f64;
+        let mut maxima: Vec<f64> = Vec::new();
+        for s in 1..steps - 1 {
+            let (a0, a1, a2) = (rec[s - 1].abs(), rec[s].abs(), rec[s + 1].abs());
+            if a1 > a0 && a1 > a2 && a1 > 1e-12 {
+                maxima.push(a1);
+            }
+        }
+        let mut bumps = 0usize;
+        for w in maxima.windows(2) {
+            if w[1] > 1.2 * w[0] {
+                bumps += 1;
+            }
+        }
+        let ratio = if e_main > 0.0 { (e_late / e_main).sqrt() } else { f64::NAN };
+        println!("       {} | {:>19.6e} | {}", name, ratio, bumps);
+        if wall {
+            bumps_ctrl = bumps;
+        } else {
+            res_phys.push(ratio);
         }
     }
-    let res = if e_ref > 0.0 { (e_diff / e_ref).sqrt() } else { f64::NAN };
-    println!("       late-window residual sqrt(E_late_diff/E_ringdown) = {:.6e}", res);
-    println!("       => no horizon reflection echo: {}", if res < GW250114_R_BOUND { "PASS" } else { "CHECK" });
+    println!("       ------------------------------------------------------------------");
+    let phys_ok = res_phys.iter().all(|r| r.is_finite() && *r < GW250114_R_BOUND);
+    println!("       both physical runs stay below the {:.3} bound: {}", GW250114_R_BOUND, phys_ok);
+    println!("       positive control sees {} echo bump(s): {}", bumps_ctrl, bumps_ctrl > 0);
+    println!("       => no horizon reflection echo: {}",
+        if phys_ok && bumps_ctrl > 0 { "PASS" } else { "CHECK" });
 }
 
 fn audit_physical_cavity() {
