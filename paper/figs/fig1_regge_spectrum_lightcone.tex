@@ -8,45 +8,46 @@
 \begin{tikzpicture}
 \begin{groupplot}[
   group style={group size=2 by 1, horizontal sep=2.2cm},
-  width=6.4cm, height=5.2cm,
+  width=6.4cm, height=5.4cm,
   tick label style={font=\scriptsize}, label style={font=\small},
 ]
 \nextgroupplot[
   title={(a) ghost elimination},
   xlabel={eigenvalue $\lambda$}, ylabel={count},
-  ymode=log, ymin=0.7, ymax=60, xmin=-10, xmax=16,
-  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.8, text opacity=1},
+  ymode=log, ymin=0.7, ymax=45, xmin=-10, xmax=16,
+  legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east, draw=none, fill=white, fill opacity=0.85, text opacity=1},
 ]
 \addplot[only marks, mark=*, mark size=2.2pt, blue] coordinates {
  (-8.150,1) (-6.9,2) (-5.8,3) (-4.7,4) (-3.6,5) (-2.5,6) (-1.4,7) (-0.5,13)
 };
-\addlegendentry{bare Regge $(0,0)$: 41 neg, $\lambda_{\min}=-8.150$}
+\addlegendentry{bare $(0,0)$: 41 neg, $\lambda_{\min}=-8.150$}
 \addplot[only marks, mark=square*, mark size=2.2pt, red] coordinates {
  (1.374,1) (2.4,2) (3.5,3) (4.6,4) (5.7,5) (7.0,6) (9.2,7) (14.49,1)
 };
 \addlegendentry{exact $(1,1)$: 0 neg, $\lambda_{\min}=+1.3740$}
-\draw[dashed, gray] (axis cs:0,0.7) -- (axis cs:0,60);
-\node[font=\scriptsize, anchor=south, gray] at (axis cs:0,45) {$\lambda=0$};
+\draw[dashed, gray] (axis cs:0,0.7) -- (axis cs:0,30);
+\node[font=\scriptsize, anchor=south, gray] at (axis cs:0,30) {$\lambda=0$};
 
 \nextgroupplot[
   title={(b) three-messenger light cone},
   xlabel={$k_0\,a$}, ylabel={$v(k_0)$},
-  xmin=0.2, xmax=1.0, ymin=0.975, ymax=1.005,
-  legend style={font=\scriptsize, at={(0.02,0.02)}, anchor=south west, draw=none, fill=white, fill opacity=0.8, text opacity=1},
+  xmin=-0.05, xmax=1.22, ymin=0.89, ymax=1.015,
+  legend style={font=\scriptsize, at={(0.02,0.02)}, anchor=south west, draw=none, fill=white, fill opacity=0.85, text opacity=1},
 ]
-\addplot[blue, mark=*, mark size=1.6pt] coordinates {
- (0.25,1.0000) (0.35,1.0001) (0.50,1.0002) (0.70,1.0003) (0.90,1.0002)
+\addplot[blue, thick, mark=*, mark size=1.5pt] coordinates {
+ (0.0,1.00030) (0.45,0.99332) (0.70,0.98341) (0.90,0.97081) (1.15,0.94466)
 };
 \addlegendentry{$v_s$ scalar}
-\addplot[red, mark=square*, mark size=1.6pt] coordinates {
- (0.25,0.99077) (0.35,0.99085) (0.50,0.99102) (0.70,0.99120) (0.90,0.99110)
+\addplot[red, thick, mark=square*, mark size=1.5pt] coordinates {
+ (0.0,0.99077) (0.45,0.99129) (0.70,0.99202) (0.90,0.97616) (1.15,0.94998)
 };
 \addlegendentry{$v_{\rm EM}$}
-\addplot[black, mark=triangle*, mark size=1.8pt] coordinates {
- (0.25,0.99200) (0.35,0.99208) (0.50,0.99220) (0.70,0.99235) (0.90,0.99225)
+\addplot[black, thick, mark=triangle*, mark size=1.7pt] coordinates {
+ (0.0,0.99200) (0.45,0.98109) (0.70,0.96560) (0.90,0.94103) (1.15,0.90412)
 };
 \addlegendentry{$v_{\rm GW}$}
-\node[font=\scriptsize, anchor=north east] at (axis cs:0.98,0.9775) {CV: $0.0655\%$ ($E_8$) vs $0.8401\%$ ($\mathbb{Z}^3$)};
+\node[font=\scriptsize, anchor=south east, align=right, font=\tiny] at (axis cs:1.08,0.893)
+  {CV: $0.0655\%$ ($E_8$)\\ vs $0.8401\%$ ($\mathbb{Z}^3$)};
 \end{groupplot}
 \end{tikzpicture}
 \end{document}

@@ -177,13 +177,13 @@ On the unified large complex ($R_{\mathrm{box}} = 11.4$, $R_{\mathrm{int}} = 8.8
 
 Engine~\texttt{8.1~m4} introduces a coordinate-free 3D self-adjoint chiral curl operator on the same conforming $P_1 \to \text{Regge}$ complex (self-adjoint error $1.5\times 10^{-15}$ for spin-1 and $3.8\times 10^{-16}$ for spin-2; finite-difference gradient residuals $2.6\times 10^{-9}$ and $5.4\times 10^{-11}$). At $\tau_0 = 0$, the null-control Stokes rotation is $+0.0018^\circ$ (drift $1.50\times 10^{-4}$); reversing chirality $\pm\tau_0$ ($\tau_0 = 0.025$, $k_0 = 0.55$) yields exact mirror parity ($\mathrm{d}\Phi/\mathrm{d}t = -0.047970$ vs.~$+0.047971$, net mirror residual $2.13\times 10^{-4}$). Across $k_0 \in \{0.35, 0.50, 0.70\}$ ($k^2$ spanning $4.0\times$), the same-grid dynamic rotation ratio measures
 \begin{equation}
-\frac{|\mathrm{d}\Phi_{\mathrm{GW}}/\mathrm{d}t|}{|\mathrm{d}\Phi_{\mathrm{EM}}/\mathrm{d}t|} = 2.01977\;(k_0=0.35),\quad 2.01958\;(0.50),\quad 2.00622\;(0.70) \quad (\text{mean } \mathbf{2.01519},\; +0.76\%),
+\frac{|\mathrm{d}\Phi_{\mathrm{GW}}/\mathrm{d}t|}{|\mathrm{d}\Phi_{\mathrm{EM}}/\mathrm{d}t|} = 2.01977\;(k_0=0.35),\quad 2.01958\;(0.50),\quad 2.00622\;(0.70),
 \label{eq:gw_em_ratio}
 \end{equation}
 while the $12.93\%$ rate roll-off across $k_0 \in [0.35, 0.70]$ is the expected $P_1$ high-momentum UV attenuation (triggering the preserved \texttt{PARTIAL PASS} verdict; continuum achromaticity claims are restricted to the infrared $k_0 \lesssim 0.5$). In a weak-chirality polarimeter test ($k_0 = 0.85$, $\tau_0 = 0.015$), $E_8$ limits spurious Faraday ellipticity to $0.02214$ versus $0.11854$ on $\mathbb{Z}^3$ ($5.4\times$ higher fidelity). Using $\kappaSM = 3.4092\,\lP$ and $\eta_2 = -0.0815$, the GW170817 dispersion shift at $f = 100\,\mathrm{Hz}$ ($d = 40\,\mathrm{Mpc}$) is $|\delta c_{\mathrm{GW}}/c| = 5.43\times 10^{-82}$ ($1.8\times 10^{66}\times$ below the $10^{-15}$ observational bound).
 
 % ============================================================================
-\section{Spin-2 Spherical-Harmonic Anisotropy and Pulling-Triangulation Systematics}
+\section[Spin-2 Anisotropy and Pulling Systematics]{Spin-2 Anisotropy and Pulling Systematics}
 \label{sec:s2_ylm}
 % ============================================================================
 
@@ -214,7 +214,7 @@ To probe the pulling artifact genuinely without relying on an inversion symmetry
     \item \textbf{Small volume ($303$ vertices, 8 seeds)}: On $\mathbb{Z}^3$, seed~0 (radial $r^2$ order) is an $O_h$-symmetric radial pulling ($\sigma_{\mathrm{tot}} = 0.3459\%$), while generic shuffled pullings (seeds~1--7) cluster tightly at $0.606\% \pm 0.018\%$ ($\pm 3.0\%$). Across all eight seeds, $E_8$ outperforms $\mathbb{Z}^3$ by $4.79\times\text{--}9.63\times$ (mean $7.45\times$, spread $2.01\times$), with $E_8$ $A_2 \in [3.36\times 10^{-4}, 1.18\times 10^{-3}]$.
     \item \textbf{Large volume ($1{,}727$ vertices, $5.7\times$ volume, 4 seeds; Table~\ref{tab:s2_ylm}, Figure~\ref{fig:s2_ylm})}: If each randomly pulled co-spherical polyhedron contributes an independent quadrupole, the finite-volume residual must self-average as $N_{\mathrm{poly}}^{-1/2} \propto V_{\mathrm{core}}^{-1/2}$ (predicting a $\sqrt{5.7} = 2.4\times$ drop). Empirically, median $A_2(E_8)$ drops by $\mathbf{3.7\times}$ to $(0.59\text{--}2.11)\times 10^{-4}$, the ratio spread narrows from $2.01\times$ to $\mathbf{1.26\times}$, and total anisotropy suppression rises to
     \begin{equation}
-    \frac{\sigma_{\mathrm{tot}}(\mathbb{Z}^3)}{\sigma_{\mathrm{tot}}(E_8)} = \mathbf{17.2 \pm 1.7} \quad (\text{range } 14.82\text{--}18.69\times,\; \mathrm{Parseval} = 1.0000,\; \mathrm{mean}\,v_2 = 0.983\text{--}0.984),
+    \frac{\sigma_{\mathrm{tot}}(\mathbb{Z}^3)}{\sigma_{\mathrm{tot}}(E_8)} = \mathbf{17.2 \pm 1.7},
     \label{eq:s2_largevol}
     \end{equation}
     while exposing a seed-stable intrinsic $\Ih$ $\ell = 6$ floor $A_6(E_8) = (0.96\text{--}1.08)\times 10^{-4}$. (In the companion linear stiffness audit \texttt{8.1~m1}, this exact $\Ih$ $Y_6 \neq 0$ channel accounts for the $2.373\%$ splitting along the $C_2$ $X$-axis versus $0.000\%$ along the five-fold golden axis, whereas pure 4th-order DEC transverse waves are protected to $0.099\%$ vs.~$24.99\%$ on FCC.)
@@ -337,7 +337,7 @@ Model & Physical Mechanism & $|\mathcal{R}(\omega_{\mathrm{QNM}})|$ & Ratio vs.~
 \begin{enumerate}
     \item \textbf{Models 1A \& 1B-U (Static hard wall and unitary $E_8$ band-edge wall — RULED OUT)}: In a static Schwarzschild frame, gravitational blueshift drives an ingoing graviton against the measured $E_8$ spin-2 spectral ceiling $\omega_{\max} = \sqrt{\lambda_{\mathrm{GW},\max}}/\aeff = 4.92/(\kappaSM \lP)$ at the mass-independent proper distance
     \begin{equation}
-    d_{\mathrm{tp}} = \frac{4\,(M\omega_{\mathrm{QNM}})\,\kappaSM}{\sqrt{\lambda_{\mathrm{GW},\max}}}\,\lP = \mathbf{1.036\,\lP} \qquad (\text{envelope } [0.985, 1.065]\,\lP \text{ for } \kappaSM \in [3.243, 3.507]).
+    d_{\mathrm{tp}} = \frac{4\,(M\omega_{\mathrm{QNM}})\,\kappaSM}{\sqrt{\lambda_{\mathrm{GW},\max}}}\,\lP = \mathbf{1.036\,\lP}.
     \label{eq:d_tp}
     \end{equation}
     Without dissipation, evanescent decay inside the band gap enforces $|\mathcal{R}_{1\mathrm{B-U}}| \equiv 1$, exceeding the GW250114 bound by $16.9\times$. Surviving as a dissipative static lattice (Model~1B-D) requires absorbing $> 1 - 0.059^2 = \mathbf{99.652\%}$ of incident energy per reflection ($\gamma_{\mathrm{diss}} > 2.8302$).
@@ -431,9 +431,12 @@ Near the left boundary $r_* = r_{*0}$ where $V_{\mathrm{RW}}(r_{*0}) \to 0$, the
 \end{equation}
 Evolving $\dot{\psi}_0 = \alpha\,(-3\psi_0 + 4\psi_1 - \psi_2)/(2\Delta r_*)$ inside each RK4 substage ensures exact time-level synchronization for all $\mathcal{R}_0 \in [-1, 0]$; at $\mathcal{R}_0 = -1$ ($\alpha = 0$) with $\psi_0(0) = 0$, $\psi_0(t) \equiv 0$ reproduces the exact Dirichlet hard wall, while $\mathcal{R}_0 = 0$ ($\alpha = 1$) gives pure outgoing Sommerfeld absorption.
 
-\begin{itemize}
-    \item \texttt{e8\_phase8\_m3\_three\_messenger --s2-ylm-probe [--s2-shuffle SEED] [--s2-large-vol]}: Reproduces Table~\ref{tab:s2_ylm} and Figure~\ref{fig:s2_ylm}.
-    \item \texttt{e8\_phase9b\_m2\_planck\_horizon\_echoes --physical-cavity}: Reproduces Modules~A, A2, B, and~C (Tables~\ref{tab:horizon_models}--\ref{tab:ks2_delays} and Figures~\ref{fig:rw_impedance}--\ref{fig:gw250114_models}).
+\begin{itemize}\raggedright
+    \item \texttt{e8\_phase8\_m3\_\allowbreak three\_\allowbreak messenger} \texttt{--s2-ylm-probe} \texttt{[--s2-shuffle SEED]}
+    \texttt{[--s2-large-vol]}: Reproduces Table~\ref{tab:s2_ylm} and Figure~\ref{fig:s2_ylm}.
+    \item \texttt{e8\_phase9b\_m2\_\allowbreak planck\_\allowbreak horizon\_\allowbreak echoes} \texttt{--physical-cavity}: Reproduces
+    Modules~A, A2, B, and~C (Tables~\ref{tab:horizon_models}--\ref{tab:ks2_delays} and
+    Figures~\ref{fig:rw_impedance}--\ref{fig:gw250114_models}).
 \end{itemize}
 
 \section*{Acknowledgments}
