@@ -15,7 +15,7 @@
 \nextgroupplot[
   title={(a) QNM reflectivity vs the bound},
   xlabel={model}, ylabel={$|\mathcal{R}(\omega_{\rm QNM})|$},
-  ymode=log, ymin=1e-3, ymax=15,
+  ymode=log, ymin=1e-3, ymax=120,
   xtick={1,2,3,4,5},
   xticklabels={{1A},{1B-U},{2a},{2b},{3}},
   xmin=0.5, xmax=5.5,
@@ -35,6 +35,8 @@
 \node[font=\scriptsize, anchor=south] at (axis cs:2,1.10) {out};
 \node[font=\scriptsize, anchor=north] at (axis cs:3,7e-3) {2a survives};
 \node[font=\scriptsize, anchor=north] at (axis cs:5,8e-5) {$|\mathcal{R}_{\rm PG}|\equiv 0$};
+\draw[->, thick, gray] (axis cs:3,2e-2) -- (axis cs:3,1.5e-3);
+\node[font=\scriptsize, anchor=south] at (axis cs:3,2e-2) {TD $<0.019$};
 
 \nextgroupplot[
   title={(b) exact dispersive PG velocities},
