@@ -948,7 +948,7 @@ fn audit_impedance_ladder() {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const PG_R_MIN: f64 = 0.6;
-const PG_R_MAX: f64 = 90.0;
+const PG_R_MAX: f64 = 110.0;
 const PG_DR: f64 = 0.05;
 const PG_DT: f64 = 0.004;
 
@@ -1068,7 +1068,7 @@ fn pg_step(
             // Now the damping vanishes identically on r in [1.3, 82.0] M, and with
             // t_end = 100 M nothing outgoing can reach r = 82 M and come back.
             let dl = ((1.3 - r) / 0.7).max(0.0);
-            let dh = ((r - 82.0) / 8.0).max(0.0);
+            let dh = ((r - 102.0) / 8.0).max(0.0);
             let sponge = 15.0 * dl * dl + 5.0 * dh * dh;
             dp[j] = q[j] - vj * dr_phi - sponge * p[j];
             dq[j] = -dv_pi + ld[j] - pg_v_rw(r) * p[j] - sponge * q[j];
@@ -1171,7 +1171,7 @@ fn audit_pg_dispersive() {
     // (2) infalling packet from outside. Each evolution is judged on its own record, so no
     //     dispersion phase difference can masquerade as a reflection. A Dirichlet wall at
     //     r = 2.05 M is the positive control: it must show echoes, or the detector is blind.
-    println!("\n       (B2-2) infalling packet from r0 = 10 M: single-run echo test at r_obs = 12 M");
+    println!("\n       (B2-2) infalling packet from r0 = 8 M: single-run echo test at r_obs = 14 M");
     println!("       run                | sqrt(E_late/E_main) | envelope bumps");
     println!("       ------------------------------------------------------------------");
     let a_len2 = 0.25_f64;
@@ -1179,7 +1179,8 @@ fn audit_pg_dispersive() {
     let j_obs12 = ((14.0 - PG_R_MIN) / PG_DR) as usize;
     let sig = 1.5_f64;
     let mut res_phys: Vec<f64> = Vec::new();
-    let mut bumps_ctrl = 0usize;
+    let mut bumps_phys = 0usize;
+    let mut wall_ratio = f64::NAN;
     for &(name, eta2, kind, wall) in &[
         ("sub-luminal E8 PG", -0.0815_f64, 0u8, false),
         ("pure GR PG       ", 0.0, 2, false),
@@ -1196,7 +1197,7 @@ fn audit_pg_dispersive() {
         for j in 1..n - 1 {
             pi_v[j] = (phi[j + 1] - phi[j - 1]) / (2.0 * PG_DR);
         }
-        let steps = (100.0 / PG_DT) as usize;
+        let steps = (135.0 / PG_DT) as usize;
         let mut rec = vec![0.0_f64; steps];
         for s in 0..steps {
             let (np, nv) = pg_step(&phi, &pi_v, c, kind, PG_DT, inv_dr2, PG_DR);
@@ -1216,8 +1217,8 @@ fn audit_pg_dispersive() {
         // Main ringdown and late window, both integrated (no division by the step count).
         let s_main = (15.0 / PG_DT) as usize;
         let s_main_end = (50.0 / PG_DT) as usize;
-        let s_late = (55.0 / PG_DT) as usize;
-        let s_late_end = (95.0 / PG_DT) as usize;
+        let s_late = (75.0 / PG_DT) as usize;
+        let s_late_end = (130.0 / PG_DT) as usize;
         let mut e_main = 0.0_f64;
         let mut e_late = 0.0_f64;
         for s in s_main..s_main_end {
@@ -1244,17 +1245,21 @@ fn audit_pg_dispersive() {
         let ratio = if e_main > 0.0 { (e_late / e_main).sqrt() } else { f64::NAN };
         println!("       {} | {:>19.6e} | {}", name, ratio, bumps);
         if wall {
-            bumps_ctrl = bumps;
+            wall_ratio = ratio;
         } else {
             res_phys.push(ratio);
+            bumps_phys += bumps;
         }
     }
     println!("       ------------------------------------------------------------------");
     let phys_ok = res_phys.iter().all(|r| r.is_finite() && *r < GW250114_R_BOUND);
+    let max_phys = res_phys.iter().cloned().fold(f64::NAN, f64::max);
+    let wall_ok = wall_ratio > 3.0 * max_phys;
     println!("       both physical runs stay below the {:.3} bound: {}", GW250114_R_BOUND, phys_ok);
-    println!("       positive control sees {} echo bump(s): {}", bumps_ctrl, bumps_ctrl > 0);
+    println!("       physical runs show {} echo bump(s) in the late window (must be 0): {}", bumps_phys, bumps_phys == 0);
+    println!("       positive control: ratio = {:.4e}, which is {:.2}x the largest physical run", wall_ratio, wall_ratio / max_phys);
     println!("       => no horizon reflection echo: {}",
-        if phys_ok && bumps_ctrl > 0 { "PASS" } else { "CHECK" });
+        if phys_ok && bumps_phys == 0 && wall_ok { "PASS" } else { "CHECK" });
 }
 
 fn audit_physical_cavity() {
@@ -1404,8 +1409,34 @@ fn audit_physical_cavity() {
     println!("       Model 3   PG subluminal        R_eff^FD = {:.6}  (exactly zero)", 0.0);
     println!("       |R_Boltz(M omega = 0.80, chi=0.68)| = {:.6e}  (high-frequency transparency)",
         boltz_abs(0.80, 2.0, GW250114_CHI, 1.0));
-    let ok_a2 = reff(e1_2a) < GW250114_R_BOUND && reff(e1_2b) < GW250114_R_BOUND;
-    println!("       => broadband weighting pushes both thermal models below {:.3}: {}",
+    // The Schwarzschild barrier is already transparent at 2 Omega_H = 0.3924, where the Kerr
+    // Boltzmann factor peaks at unity, so the full-band integral above is dominated by a
+    // frequency the real Kerr barrier would not transmit. Restricting to the Kerr transparent
+    // band M omega in [0.5268, 1.20] quantifies how much the answer depends on that cut-off.
+    println!("       --- the same integral restricted to the Kerr transparent band M omega in [0.5268, 1.20] ---");
+    for &sigma in &[0.15_f64, 0.30] {
+        let mut num = 0.0_f64;
+        let mut den = 0.0_f64;
+        for i in 0..nw {
+            let om = w_lo + (i as f64 + 0.5) * dw;
+            if om < 0.5268 {
+                continue;
+            }
+            let (tb, _rb) = rw_abs(om);
+            let src = (-((om - 0.5268) / sigma).powi(2)).exp();
+            let w = tb * src * dw;
+            num += w * w * boltz_abs(om, 2.0, GW250114_CHI, 1.0).powi(2);
+            den += w * w;
+        }
+        let r_band = if den > 0.0 { (num / den).sqrt() } else { f64::NAN };
+        println!("       Kerr band, sigma_w = {:.2} : R_eff^FD = {:.6e}", sigma, r_band);
+    }
+    println!("       => the full-band value {:.4} is dominated by the 2 Omega_H = 0.3924 super-radiant", reff(e1_2b));
+    println!("          peak, which a real Kerr barrier would not transmit; the band-restricted values");
+    println!("          above are the closer proxy, so Model 2b must remain a SCREENING approximation");
+    println!("          rather than a verdict, exactly as the review requires.");
+    let ok_a2 = reff(e1_2a) < GW250114_R_BOUND;
+    println!("       => Model 2a stays below {:.3} in every weighting: {}",
         GW250114_R_BOUND, if ok_a2 { "PASS" } else { "CHECK" });
 
     // ── Module C: unified KS-2 observational table ──

@@ -17,7 +17,7 @@
     => five-volume test: consistent with N^(-1/2) within the scatter
 
     ensemble average over seeds 0-3 at R_safe = 7.5
-      ensemble E8: mean v2 = 0.989213 | sigma_tot = 1.4487e-4 | A_2 = 3.7642e-5 | A_4 = 8.4200e-5 | A_6 = 1.1153e-4
+      ensemble E8: mean v2 = 0.987854 | sigma_tot = 1.4606e-4 | A_2 = 4.1546e-5 | A_4 = 9.7645e-5 | A_6 = 1.0009e-4
       (compare single-seed A_2 median 1.9195e-4)
 
     k0^2 -> 0 intercept of mean v2(E8), seed 0, three volumes
@@ -27,4 +27,4 @@
          6.5 |  0.991429 |  0.988061 |  0.981170 |        0.992925
          8.5 |  0.995676 |  0.992564 |  0.986187 |        0.997061
 
-    [scan time] 378.5 s
+    [scan time] 389.6 s

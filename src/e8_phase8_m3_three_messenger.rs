@@ -2296,6 +2296,8 @@ fn s2_vol_scan_report() {
 
     // ensemble average of omega^2 over the four pulling seeds at R_safe = 7.5
     println!("\n    ensemble average over seeds 0-3 at R_safe = 7.5");
+    // the scan loop above leaves the global at the last radius (8.5), so reset it here
+    S2_R_SAFE_BITS.store(7.5f64.to_bits(), std::sync::atomic::Ordering::Relaxed);
     let r_int = 12.0_f64;
     let r_box = 15.0_f64;
     let mut acc = vec![0.0_f64; n];
@@ -2648,7 +2650,7 @@ fn main() {
     assert_eq!(e8_n_neg, 0, "the E8 conforming P1->Regge operator must remove every negative mode!");
     assert_eq!(z3_n_neg, 0, "the Z^3 conforming P1->Regge operator must remove every negative mode!");
     println!(
-        "  [Audit 3A time] {:.2} s | minimal zero-ghost coefficients locked (c_dd={:.1}, c_tr={:.1}); both spectra have zero negative modes (0 / 0)!\n",
+        "  [Audit 3A time] [{:.2}s] | minimal zero-ghost coefficients locked (c_dd={:.1}, c_tr={:.1}); both spectra have zero negative modes (0 / 0)!\n",
         t_3a.elapsed().as_secs_f64(), c_dd_use, c_tr_use
     );
 
@@ -2844,7 +2846,7 @@ fn main() {
         "  5-dir light-cone CV | E8: scalar {:.4}% / EM {:.4}% / GW {:.4}% | Z^3: scalar {:.4}% / EM {:.4}% / GW {:.4}%",
         cv_e8_s, cv_e8_e, cv_e8_g, cv_z3_s, cv_z3_e, cv_z3_g
     );
-    println!("  [Audit 3C time] {:.2} s\n", t_3c.elapsed().as_secs_f64());
+    println!("  [Audit 3C time] [{:.2}s]\n", t_3c.elapsed().as_secs_f64());
 
     // -------------------------------------------------------------------------
     // [Audit 3D] 時域自旋-2 四極偏振 45° 螺旋度轉換律 (全波形駐波振幅讀取，無過零節點偏誤！)
@@ -2895,7 +2897,7 @@ fn main() {
     let stable_ok = e8_n_neg == 0 && z3_n_neg == 0 && max_gw_drift < 1e-2 && max_em_gauss < 1e-13;
 
     println!("\n=================================================================================================");
-    println!("[Phase 8.1 -- Module 3 dynamic data verdict] Audit 3D {:.2} s | total {:.2} s", t_3d.elapsed().as_secs_f64(), t_start.elapsed().as_secs_f64());
+    println!("[Phase 8.1 -- Module 3 dynamic data verdict] Audit 3D [{:.2}s] | total [{:.2}s]", t_3d.elapsed().as_secs_f64(), t_start.elapsed().as_secs_f64());
     println!("  1) ghost-free and conservation laws: negative modes E8={} / Z3={} (coeffs {:.1}/{:.1}) | EM Gauss divergence={:.2e} | GW symplectic drift={:.2e} | core trace leak={:.4}%",
              e8_n_neg, z3_n_neg, c_dd_use, c_tr_use, max_em_gauss, max_gw_drift, max_trace_leak);
     println!("  2) anti-self-delusion TT curvature purity: smooth TT packet true Regge potential = {:.2}% | de Donder = {:.2}% | trace term = {:.4}% (conformal ratio = {:+.3})",
