@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain versions
+        run: |
+          rustc --version
+          python3 --version
+
+      - name: Compile all seven engines (zero crates, zero errors, zero warnings)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bin"
+          for f in src/*.rs; do
+            name=$(basename "$f" .rs)
+            echo "::group::rustc $name"
+            rustc -O "$f" -o "$RUNNER_TEMP/bin/$name" 2>&1 | tee "$RUNNER_TEMP/$name.build"
+            if grep -q "^warning" "$RUNNER_TEMP/$name.build"; then
+              echo "::error::$name produced compiler warnings"
+              exit 1
+            fi
+            echo "::endgroup::"
+          done
+
+      - name: Run the six deterministic engines and compare against the shipped logs
+        run: |
+          set -euo pipefail
+          B="$RUNNER_TEMP/bin"
+          # --fp-floor 5e-13: both values below the floor count as the same numerical zero.
+          # The archive's largest machine zero is 2.240e-13 and its smallest genuine
+          # amplitude is 8.380e-13, so the floor sits between the two modes.
+          # --fp-rel 0.005 and --fp-rounded handle logarithms of machine zeros and
+          # values printed to only a few decimals.
+          # --fp-skip-col '^PR$' drops one basis-dependent column over a degenerate subspace.
+          PAT='Gauss|residual|closure|divergence|d1 . d0|d1d0|Symplectic|drift|deficit|Schlafli|unitarity|correspondence|orthog|antisym|commut|crosstalk|trace|flat|symmetry|parity'
+          run_and_compare () {
+            local log="$1"; shift
+            local bin="$1"; shift
+            local out="$RUNNER_TEMP/$log.out"
+            "$bin" "$@" > "$out" 2>&1
+            python3 tools/compare_log_numbers.py "logs/$log.log" "$out" \
+              --fp-floor 5e-13 --fp-rel 0.005 --fp-rounded \
+              --fp-skip-col '^PR$' --fp-zero-tol 1e-12 --fp-zero-lines "$PAT"
+          }
+          run_and_compare e8_phase8_gravitational_waves        "$B/e8_phase8_gravitational_waves"
+          run_and_compare e8_phase8_m2_kroner_calabi           "$B/e8_phase8_m2_kroner_calabi"
+          run_and_compare e8_phase8_m3_three_messenger         "$B/e8_phase8_m3_three_messenger"
+          run_and_compare e8_phase8_m4_chiral_gw_and_ligo      "$B/e8_phase8_m4_chiral_gw_and_ligo"
+          run_and_compare e8_phase8_2_m1_nonlinear_regge_bianchi "$B/e8_phase8_2_m1_nonlinear_regge_bianchi"
+          run_and_compare e8_phase8_2_m2_gw_self_gravity       "$B/e8_phase8_2_m2_gw_self_gravity"
+          # 9B-m2 runs a Monte Carlo; libm differences between glibc and Apple flip
+          # Metropolis decisions, so it is run but its values are not compared.
+          "$B/e8_phase9b_m2_planck_horizon_echoes" > "$RUNNER_TEMP/m2.out" 2>&1
+          echo "9B-m2 ran, $(wc -l < "$RUNNER_TEMP/m2.out") lines (values not compared: Monte Carlo)"
+          "$B/e8_phase9b_m2_planck_horizon_echoes" --physical-cavity > "$RUNNER_TEMP/m2c.out" 2>&1
+          echo "--physical-cavity ran, $(wc -l < "$RUNNER_TEMP/m2c.out") lines"
+
+      - name: Check that no engine output line is left untranslated
+        run: python3 tools/scan_cjk.py

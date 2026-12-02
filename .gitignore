@@ -1,0 +1,23 @@
+# Rust
+*.rs.bk
+target/
+
+# logs are deliverables -- do NOT ignore *.log here
+
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX intermediates
+*.aux
+*.out
+*.toc
+*.synctex.gz
+!paper/*.tex
+
+# OS
+.DS_Store
+
+# Lean build artefacts
+formal/.lake/
+formal/build/

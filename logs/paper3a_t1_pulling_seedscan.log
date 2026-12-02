@@ -1,0 +1,24 @@
+# ============================================================================
+# P3A-T1 supplementary: pulling-order seed scan (Artifact systematic)
+# ============================================================================
+# The pulling triangulation selects anchors by vertex index, which is not
+# I_h covariant. Reversing the (x,y,z) tie-break cannot probe this (for a
+# centrosymmetric cloud it is exactly p -> -p, and v_a v_b is even), so we
+# shuffle the sorted point list instead and record the spread.
+#
+# seed  | E8 A_2@.25   | E8 A_2@.70   | E8 A_2@.90   | E8 sig@.70   | Z3 sig@.70  
+# 0     | 2.177e-4     | 3.783e-4     | 5.040e-4     | 4.638e-2%    | 3.459e-1%   
+# 1     | 2.898e-4     | 4.297e-4     | 6.011e-4     | 7.386e-2%    | 6.100e-1%   
+# 2     | 5.689e-4     | 4.764e-4     | 4.701e-4     | 6.743e-2%    | 5.771e-1%   
+# 3     | 1.119e-3     | 9.688e-4     | 8.796e-4     | 1.057e-1%    | 6.248e-1%   
+# 4     | 6.872e-4     | 7.380e-4     | 8.026e-4     | 8.131e-2%    | 6.091e-1%   
+# 5     | 1.376e-3     | 1.179e-3     | 1.051e-3     | 1.264e-1%    | 6.053e-1%   
+# 6     | 2.766e-4     | 3.355e-4     | 4.481e-4     | 6.500e-2%    | 6.257e-1%   
+# 7     | 4.602e-4     | 5.714e-4     | 6.545e-4     | 7.811e-2%    | 5.874e-1%   
+#
+# VERDICT: both lattices move. E8 sigma_tot(0.70) spans 4.64e-2% to 1.26e-1%
+# (2.7x) and Z3 sigma_tot(0.70) spans 3.46e-1% to 6.26e-1% (1.8x) across eight
+# pulling orders. The measurement is therefore dominated by triangulation
+# systematics at the r <= 4.5 safe core (302-389 vertices), for BOTH lattices.
+# The structural results that DO survive: Parseval = 1.0000, mean v2 in
+# 0.966-0.998, and the A_4 log-log slope p = 2.35 (Z3) / 1.93 (E8) at seed 0.

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or the accompanying manuscript, please cite both."
+title: "e8-quasicrystal-regge-gravity: discrete Regge gravity on an E8 -> H3 icosahedral quasicrystal"
+abstract: >-
+  Seven zero-dependency Rust engines for discrete Regge gravity on a three-dimensional
+  E8 -> H3 icosahedral quasicrystal: linear and nonlinear Regge curvature audits, DeWitt
+  conformal-ghost removal, a 1,024-direction spherically-averaged spin-2 anisotropy
+  spectrum, and four microscopic horizon models confronted with the GW250114 echo bound.
+authors:
+  - family-names: "Chen"
+    given-names: "Yen-Fu"
+    email: "dev@jecision.com"
+    affiliation: "Jecision Co., Ltd."
+    orcid: "https://orcid.org/0009-0007-5349-6846"
+version: 0.1.0
+date-released: "2026-12-02"
+license: MIT
+repository-code: "https://github.com/kqalea/e8-quasicrystal-regge-gravity"
+url: "https://github.com/kqalea/e8-quasicrystal-regge-gravity"
+keywords:
+  - Regge calculus
+  - quasicrystals
+  - E8 lattice
+  - gravitational waves
+  - horizon echoes
+  - spin-2
+  - lattice gravity

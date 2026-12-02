@@ -1,0 +1,39 @@
+{
+  "title": "Discrete Regge Gravity on an E8 -> H3 Icosahedral Quasicrystal: Spherically-Averaged Spin-2 Anisotropy and the GW250114 Horizon-Echo Bound",
+  "description": "Archival release of the zero-dependency Rust suite of seven Regge-gravity engines on three-dimensional E8 -> H3 icosahedral quasicrystals, together with complete unmodified execution logs.<br><br>CONTENTS: linear and nonlinear Regge curvature audits (Schlaefli identity, discrete Bianchi identity, DeWitt conformal-ghost removal), a 1,024-direction spherically-averaged spin-2 anisotropy spectrum, four microscopic horizon models confronted with the GW250114 90% CL echo bound |R_s| < 0.059, and a unified KS-2 echo-delay table at the PRL 2025 ringdown parameters.<br><br>HEADLINE RESULTS: the E8 point set and its polytopal DEC complex are I_h symmetric to machine precision (quadrupole norm 4.7e-17 and 5.9e-17), while the pulling-refined Regge complex breaks I_h at 6.6e-3; the resulting spurious A_2 amplitude converges as the inverse square root of the number of polytopes, so the spherically-averaged suppression ratio rises from 7.45x at 302 core vertices to 17.2 +- 1.7x at 1727. Of the four horizon models, the static hard wall and the undissipated E8 band edge exceed the GW250114 bound by 16.9x and are excluded; a dissipative static lattice must absorb more than 99.65% of the incident energy; and the free-falling Painlev&eacute;-Gullstrand E8 horizon gives exactly zero echo because its spin-2 dispersion is strictly sub-luminal.<br><br>Code is MIT; manuscript, figures and logs are CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Chen, Yen-Fu",
+      "affiliation": "Jecision Co., Ltd.",
+      "orcid": "0009-0007-5349-6846"
+    }
+  ],
+  "keywords": [
+    "Regge calculus",
+    "quasicrystals",
+    "E8 lattice",
+    "gravitational waves",
+    "horizon echoes",
+    "spin-2",
+    "lattice gravity",
+    "Rust"
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "publication_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/kqalea/e8-quasicrystal-regge-gravity",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24734895",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "communities": []
+}
