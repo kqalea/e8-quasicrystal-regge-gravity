@@ -149,6 +149,7 @@ TIMING_SEG = re.compile(
     r"|total\s+[0-9.]+\s*s"
     r"|Total time\s+[0-9.]+\s*s"
     r"|\[[0-9.]+s\]"
+    r"|(?<![A-Za-z])Audit [0-9A-Z]{1,3}\s+[0-9.]+\s*s"
 )
 
 
