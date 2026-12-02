@@ -2010,7 +2010,7 @@ fn main() {
         );
     }
     println!(
-        "  [Audit 2B & 2C time] {:.2} s | E8 unconstrained negative modes {} (min l={:.2}), active vertices V_act = {} (V_deep={} + V_shell={});",
+        "  [Audit 2B & 2C time] [{:.2}s] | E8 unconstrained negative modes {} (min l={:.2}), active vertices V_act = {} (V_deep={} + V_shell={});",
         t_2bc.elapsed().as_secs_f64(), sp_e8.uncon_n_neg, sp_e8.uncon_min_eval,
         sp_e8.n_active_v, sp_e8.n_diff_modes / 3, sp_e8.n_active_v - sp_e8.n_diff_modes / 3
     );
@@ -2118,7 +2118,7 @@ fn main() {
     let ghost_cleared = sp_e8.york_dw_min > 0.0 && sp_e8.york_n_neg <= 3;
 
     println!("\n=================================================================================================");
-    println!("[Phase 8.1 -- Module 2 dynamic data verdict] Audit 2D {:.2} s | total {:.2} s", t_2d.elapsed().as_secs_f64(), t_start.elapsed().as_secs_f64());
+    println!("[Phase 8.1 -- Module 2 dynamic data verdict] Audit 2D [{:.2}s] | total [{:.2}s]", t_2d.elapsed().as_secs_f64(), t_start.elapsed().as_secs_f64());
     println!("  1) 3D Delaunay topology and Schlaefli self-check: E8 deficit err = {:.2e} | Schlaefli err = {:.2e} (PASS)", e8_cav.max_deficit_err, e8_cav.max_schlafli_err);
     println!("  2) exact diffeomorphism gauge zero modes (m_g = 0): E8 ||K.D|| = {:.2e} | E8 zero modes {} == 3|V_deep| {} (no fake soft modes; Z^3 blows up {} > {})",
              sp_e8.cohomology_rel_err, sp_e8.uncon_n_zero, sp_e8.n_diff_modes, sp_z3.uncon_n_zero, sp_z3.n_diff_modes);
