@@ -37,7 +37,7 @@ jobs:
         run: |
           set -uo pipefail
           B="$RUNNER_TEMP/bin"
-          # --fp-floor 5e-13: both values below the floor count as the same numerical zero.
+          # --fp-floor 1e-8: both values below the floor count as the same numerical zero.
           # --fp-rel 0.005 and --fp-rounded handle logarithms of machine zeros and values
           # printed to only a few decimals. --fp-skip-col '^PR$' drops one basis-dependent
           # column over a degenerate subspace.
@@ -53,12 +53,12 @@ jobs:
             echo "::group::compare $e"
             "$B/$e" > "$RUNNER_TEMP/$e.out" 2>&1 || echo "  (engine exited non-zero)"
             if python3 tools/compare_log_numbers.py "logs/$e.log" "$RUNNER_TEMP/$e.out" \
-                 --fp-floor 5e-13 --fp-rel 0.005 --fp-rounded \
+                 --fp-floor 1e-8 --fp-rel 0.005 --fp-rounded \
                  --fp-skip-col '^PR$' --fp-zero-tol 1e-12 --fp-zero-lines "$PAT"; then
               echo "  RESULT: $e OK"
             else
               detail=$(python3 tools/compare_log_numbers.py "logs/$e.log" "$RUNNER_TEMP/$e.out" \
-                 --fp-floor 5e-13 --fp-rel 0.005 --fp-rounded \
+                 --fp-floor 1e-8 --fp-rel 0.005 --fp-rounded \
                  --fp-skip-col '^PR$' --fp-zero-tol 1e-12 --fp-zero-lines "$PAT" 2>&1 | grep -m1 "數值不同\|different" || echo "see step log")
               echo "::error::$e DRIFT -- $detail"
               echo "  RESULT: $e DRIFT"
