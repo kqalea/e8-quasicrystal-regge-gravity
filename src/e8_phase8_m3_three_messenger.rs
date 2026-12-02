@@ -2511,7 +2511,7 @@ fn main() {
     let lam_gw_e8 = estimate_max_eig_gw(&e8, c_dd_use, c_tr_use);
     let lam_gw_z3 = estimate_max_eig_gw(&z3, c_dd_use, c_tr_use);
     println!(
-        "  [CFL auto-lock] build + spectrum estimate {:.2} s | E8: sqrt(l_EM)={:.2}, sqrt(l_GW)={:.2} | Z^3: sqrt(l_EM)={:.2}, sqrt(l_GW)={:.2}\n",
+        "  [CFL auto-lock] build + spectrum estimate [{:.2}s] | E8: sqrt(l_EM)={:.2}, sqrt(l_GW)={:.2} | Z^3: sqrt(l_EM)={:.2}, sqrt(l_GW)={:.2}\n",
         t_3b.elapsed().as_secs_f64(), lam_em_e8.sqrt(), lam_gw_e8.sqrt(), lam_em_z3.sqrt(), lam_gw_z3.sqrt()
     );
 

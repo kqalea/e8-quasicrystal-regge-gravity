@@ -1814,7 +1814,7 @@ fn main() {
         );
     }
     println!(
-        "  [Audit 2A time] {:.2} s | self-generated exterior g ~ r^(-{:.4}) (R^2={:.5}, mean ratio {:.4}) | depth ~ A^{:.5}, mass ~ A^{:.5}!\n",
+        "  [Audit 2A time] [{:.2}s] | self-generated exterior g ~ r^(-{:.4}) (R^2={:.5}, mean ratio {:.4}) | depth ~ A^{:.5}, mass ~ A^{:.5}!\n",
         t_2a.elapsed().as_secs_f64(), alpha_ref, r2_ref, g_ratio_ref, well_amp_pow, mass_amp_pow
     );
 
@@ -1915,7 +1915,7 @@ fn main() {
         );
     }
     println!(
-        "  [Audit 2B time] {:.2} s | null control dtheta(0) = {:+.4} deg | amplitude scaling dtheta ~ A^{:.4} (weak field A<=0.20) / A^{:.4} (full range) | h_+/h_x difference {:.3}% ({:.3}% after M_GW normalisation)!\n",
+        "  [Audit 2B time] [{:.2}s] | null control dtheta(0) = {:+.4} deg | amplitude scaling dtheta ~ A^{:.4} (weak field A<=0.20) / A^{:.4} (full range) | h_+/h_x difference {:.3}% ({:.3}% after M_GW normalisation)!\n",
         t_2b.elapsed().as_secs_f64(), theta_null, lens_amp_pow, lens_amp_pow_all, max_pol_diff_pct, max_pol_diff_norm_pct
     );
 

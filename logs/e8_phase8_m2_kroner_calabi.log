@@ -10,7 +10,7 @@
                    raw Delaunay polytope distribution: 4vert-cell:20, 6vert-cell:84, 9vert-cell:20
   [Z^3 cubic (O_h)] Tets =  528 | E_int = 418 | V_deep = 33 | V_tot =  88.00 | deficit err = 1.8e-15 | chain err = 6.7e-16 | symmetry err = 1.1e-15 | Schlaefli err = 8.9e-16
                    raw Delaunay polytope distribution: 8vert-cell:88
-  [Audit 2A time] 0.07 s | all geometric topology and Schlaefli identities pass the machine-precision gate!
+  [Audit 2A time] [0.08s] | all geometric topology and Schlaefli identities pass the machine-precision gate!
 
 =================================================================================================
 [Audit 2B & 2C] discrete Kroner-Calabi cohomology check, unconstrained conformal ghost modes and the DeWitt full-spectrum showdown
@@ -28,7 +28,7 @@
   ------------------------------------------------------------------------------------------------------------------------
   E8 -> H3 (I_h) | 18 (0.675 vs 0.684) G=+0.838 |  30 (d=220) | d=118, G=+2.0544, neg=17, w1=0.3907 | d=118, G=+2.3035, neg= 3, w1=0.2094
   Z^3 cubic (O_h) | 20 (0.714 vs 0.727) G=-0.374 |  30 (d=286) | d=146, G=+0.3390, neg= 0, w1=0.7783 | d=187, G=+1.8820, neg=15, w1=0.6989
-  [Audit 2B & 2C time] 2.25 s | E8 unconstrained negative modes 61 (min l=-3.98), active vertices V_act = 133 (V_deep=31 + V_shell=102);
+  [Audit 2B & 2C time] 2.18 s | E8 unconstrained negative modes 61 (min l=-3.98), active vertices V_act = 133 (V_deep=31 + V_shell=102);
                                E8 full ADM-TT negative = 17 (zero modes=0, G_DW min=+2.0544) | full York-TT negative = 3 (G_DW min=+2.3035)!
   [anti-self-delusion autopsy -- eigenvalues, radii and tet-level trace fractions of the 3 residual York-TT negative modes]:
     residual mode #1: l = -0.36781 | <r>/R_cav = 0.695 | tet-level trace fraction sum V(Tr h)^2 / sum V Tr(h^2) = 10.9%
@@ -57,7 +57,7 @@
     => k_eff^2 -> 0 extrapolated continuum limit: v_GW(0) = 1.00568 (error +0.568%) | conformal/EH(0) = -0.97735 (error +2.265%)
 
 =================================================================================================
-[Phase 8.1 -- Module 2 dynamic data verdict] Audit 2D 0.35 s | total 2.66 s
+[Phase 8.1 -- Module 2 dynamic data verdict] Audit 2D 0.24 s | total 2.50 s
   1) 3D Delaunay topology and Schlaefli self-check: E8 deficit err = 1.78e-15 | Schlaefli err = 4.66e-15 (PASS)
   2) exact diffeomorphism gauge zero modes (m_g = 0): E8 ||K.D|| = 1.01e-17 | E8 zero modes 93 == 3|V_deep| 93 (no fake soft modes; Z^3 blows up 123 > 99)
   3) conformal ghost removal: E8 unconstrained negative modes 61 -> York-TT drops to 3 (suppressed 95.1%, G_DW min=+2.3035 strictly positive)

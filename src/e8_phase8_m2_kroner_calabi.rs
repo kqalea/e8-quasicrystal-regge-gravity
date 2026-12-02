@@ -1969,7 +1969,7 @@ fn main() {
         assert!(rc.max_sym_err < 1e-11, "the Schlaefli derivative matrix must be exactly symmetric!");
         assert!(rc.max_schlafli_err < 1e-11, "the Schlaefli identity sum l_a (dtheta_a/dl_b) must be exactly zero!");
     }
-    println!("  [Audit 2A time] {:.2} s | all geometric topology and Schlaefli identities pass the machine-precision gate!\n", t_2a.elapsed().as_secs_f64());
+    println!("  [Audit 2A time] [{:.2}s] | all geometric topology and Schlaefli identities pass the machine-precision gate!\n", t_2a.elapsed().as_secs_f64());
 
     // -------------------------------------------------------------------------
     // [Audit 2B & 2C] 線性微分同胚上同調、無約束共形鬼魂捕獲與 DeWitt 消鬼全譜實證

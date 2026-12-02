@@ -148,6 +148,7 @@ TIMING_SEG = re.compile(
     r"|(?:time-domain\s*)?race\s+[0-9.]+\s*s"
     r"|total\s+[0-9.]+\s*s"
     r"|Total time\s+[0-9.]+\s*s"
+    r"|\[[0-9.]+s\]"
 )
 
 
