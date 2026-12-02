@@ -95,5 +95,8 @@ comparator therefore has a documented tolerance ladder rather than a blanket thr
 
 Code is MIT; manuscript, figures and logs are CC BY 4.0. See `CITATION.cff` and `LICENSE`.
 
+Archived on Zenodo: [10.5281/zenodo.24750508](https://doi.org/10.5281/zenodo.24750508)
+(concept DOI, which always resolves to the latest version).
+
 Companion artifact: the Paper 2 quasicrystal lattice field theory suite, DOI
 [10.5281/zenodo.24734895](https://doi.org/10.5281/zenodo.24734895).
