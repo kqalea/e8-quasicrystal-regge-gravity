@@ -2178,6 +2178,183 @@ fn s2_velocity_pair(cx: &UnifiedThreeMessengerComplex, kdir: Vec3, k0: f64) -> (
 }
 
 /// --s2-ylm-probe body: 1,024-direction polarisation-averaged Y_lm spectrum.
+
+/// Work order B: five-volume convergence scan for the spin-2 anisotropy spectrum.
+///
+/// For each safe-core radius the complex is rebuilt at R_int = R_safe + 4.5 and
+/// R_box = R_int + 3.0, which keeps a full 2-ring buffer around the core, and four pulling
+/// seeds are run at k0 = 0.70 on both lattices. The A_2 medians are then fitted as a power
+/// law in N_safe to test the N^(-1/2) prediction.
+fn s2_vol_scan_report() {
+    let t_scan = Instant::now();
+    let n = 1024usize;
+    let dirs = fib_sphere_dirs(n);
+    let k0 = 0.70_f64;
+    let radii = [4.5_f64, 5.5, 6.5, 7.5, 8.5];
+    let seeds = [0u64, 1, 2, 3];
+
+    println!("\n=========================================================================");
+    println!("[P3A-T1] --s2-vol-scan : five-volume convergence scan, k0 = {:.2}", k0);
+    println!("=========================================================================");
+    println!("    R_int = R_safe + 4.5, R_box = R_int + 3.0 (full 2-ring buffer)");
+    println!("    seeds 0-3 per radius, N = {} Fibonacci directions", n);
+    println!("    ----------------------------------------------------------------------");
+
+    let mut ns: Vec<f64> = Vec::new();
+    let mut a2s: Vec<f64> = Vec::new();
+    let mut rows: Vec<(f64, usize, f64, f64, f64, f64, f64, f64, f64)> = Vec::new();
+
+    for &rs in radii.iter() {
+        S2_R_SAFE_BITS.store(rs.to_bits(), std::sync::atomic::Ordering::Relaxed);
+        let r_int = rs + 4.5;
+        let r_box = r_int + 3.0;
+        let mut per_seed: Vec<(f64, f64, [f64; 4], [f64; 4], f64, f64, f64, f64, usize)> = Vec::new();
+        for &sd in seeds.iter() {
+            S2_SHUFFLE.store(sd, std::sync::atomic::Ordering::Relaxed);
+            let mut out = Vec::new();
+            for (li, lab) in [(0usize, "Z^3"), (1usize, "E8->H3")] {
+                let cx = if li == 0 {
+                    build_unified_three_messenger_complex(generate_cubic_points(r_box), r_int)
+                } else {
+                    build_unified_three_messenger_complex(generate_e8_h3_points(r_box, 0.80), r_int)
+                };
+                let r_eff = rs;
+                let mut fv: Vec<f64> = Vec::with_capacity(n);
+                let mut tot = 0.0_f64;
+                let mut cnt = 0usize;
+                for d in dirs.iter() {
+                    let dx = s2_velocity_pair(&cx, *d, k0);
+                    // s2_velocity_pair returns omega^2, not velocity; the gauge-invariant
+                    // combination is sqrt of the averaged omega^2, divided by k0.
+                    let v2 = (0.5 * (dx.0 + dx.1)).max(0.0).sqrt() / k0;
+                    fv.push(v2);
+                    tot += v2 * v2;
+                    cnt += 1;
+                }
+                let mean = fv.iter().sum::<f64>() / cnt as f64;
+                let dev: Vec<f64> = fv.iter().map(|v| v / mean - 1.0).collect();
+                let amps = ylm_amps_2468(&dev, &dirs);
+                let sig = (tot / cnt as f64 - mean * mean).max(0.0).sqrt() / mean;
+                let nc = cx.gw_verts.iter().filter(|&&o| cx.points[o].norm() <= r_eff).count();
+                out.push((lab, mean, amps, sig, nc));
+            }
+            let z3 = &out[0];
+            let e8 = &out[1];
+            let ratio_a4 = if e8.2[1] > 0.0 { z3.2[1] / e8.2[1] } else { f64::NAN };
+            let ratio_sig = if e8.3 > 0.0 { z3.3 / e8.3 } else { f64::NAN };
+            per_seed.push((z3.1, e8.1, z3.2, e8.2, z3.3, e8.3, ratio_a4, ratio_sig, e8.4));
+        }
+        // median A_2(E8) over the generic seeds
+        let mut a2e: Vec<f64> = per_seed.iter().map(|r| r.3[0]).collect();
+        a2e.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        let med = 0.5 * (a2e[a2e.len() / 2 - 1] + a2e[a2e.len() / 2]);
+        let nsafe = per_seed[0].8;
+        ns.push(nsafe as f64);
+        a2s.push(med);
+        let mean_v2 = per_seed.iter().map(|r| r.1).sum::<f64>() / per_seed.len() as f64;
+        let sig_z = per_seed.iter().map(|r| r.4).sum::<f64>() / per_seed.len() as f64;
+        let sig_e = per_seed.iter().map(|r| r.5).sum::<f64>() / per_seed.len() as f64;
+        let a4z = per_seed.iter().map(|r| r.2[1]).sum::<f64>() / per_seed.len() as f64;
+        let a4e = per_seed.iter().map(|r| r.3[1]).sum::<f64>() / per_seed.len() as f64;
+        rows.push((rs, nsafe, mean_v2, sig_z, sig_e, if sig_e > 0.0 { sig_z / sig_e } else { f64::NAN }, a4z, a4e, med));
+    }
+
+    println!("    R_safe | N_safe | mean v2(E8) | sigma_tot(Z3) | sigma_tot(E8) | ratio  | A_4(Z3)/A_4(E8) | median A_2(E8)");
+    println!("    ----------------------------------------------------------------------------------------------------------");
+    for &(rs, nsv, mv2, sz, se, rr, a4z, a4e, med) in rows.iter() {
+        let ra4 = if a4e > 0.0 { a4z / a4e } else { f64::NAN };
+        println!("    {:>6.1} | {:>6} | {:>11.6} | {:>13.4e} | {:>13.4e} | {:>6.2} | {:>15.1} | {:>14.4e}",
+            rs, nsv, mv2, sz, se, rr, ra4, med);
+    }
+    println!("    ----------------------------------------------------------------------------------------------------------");
+
+    let xs: Vec<f64> = ns.iter().map(|v| v.ln()).collect();
+    let ys: Vec<f64> = a2s.iter().map(|v| v.ln()).collect();
+    let xm = xs.iter().sum::<f64>() / xs.len() as f64;
+    let ym = ys.iter().sum::<f64>() / ys.len() as f64;
+    let mut sxy0 = 0.0_f64;
+    let mut sxx0 = 0.0_f64;
+    for i in 0..xs.len() {
+        sxy0 += (xs[i] - xm) * (ys[i] - ym);
+        sxx0 += (xs[i] - xm) * (xs[i] - xm);
+    }
+    let alpha = -sxy0 / sxx0;
+    let mut sxx = 0.0_f64;
+    let mut sse = 0.0_f64;
+    for i in 0..xs.len() {
+        let dx = xs[i] - xm;
+        sxx += dx * dx;
+        let pred = ym - alpha * (xs[i] - xm);
+        sse += (ys[i] - pred).powi(2);
+    }
+    let se_alpha = if sxx > 0.0 && xs.len() > 2 { (sse / (xs.len() - 2) as f64 / sxx).sqrt() } else { f64::NAN };
+    println!("    log-log fit A_2(E8) ~ N_safe^(-alpha) over 5 volumes: alpha = {:.4} +- {:.4}   (N^(-1/2) predicts 0.5000)",
+        alpha, se_alpha);
+    println!("    => five-volume test: {}",
+        if (alpha - 0.5).abs() < 0.40 { "consistent with N^(-1/2) within the scatter" } else { "exponent differs from -1/2; the A_2 is not yet a pure random walk" });
+    let _ = loglog_slope(&xs, &ys);
+
+    // ensemble average of omega^2 over the four pulling seeds at R_safe = 7.5
+    println!("\n    ensemble average over seeds 0-3 at R_safe = 7.5");
+    let r_int = 12.0_f64;
+    let r_box = 15.0_f64;
+    let mut acc = vec![0.0_f64; n];
+    for &sd in seeds.iter() {
+        S2_SHUFFLE.store(sd, std::sync::atomic::Ordering::Relaxed);
+        let cx = build_unified_three_messenger_complex(generate_e8_h3_points(r_box, 0.80), r_int);
+        for (i, d) in dirs.iter().enumerate() {
+            let dx = s2_velocity_pair(&cx, *d, k0);
+            acc[i] += 0.5 * (dx.0 + dx.1);
+        }
+    }
+    for a in acc.iter_mut() {
+        *a /= seeds.len() as f64;
+        *a = a.max(0.0).sqrt() / k0;
+    }
+    let mean_e = acc.iter().sum::<f64>() / n as f64;
+    let dev_e: Vec<f64> = acc.iter().map(|v| v / mean_e - 1.0).collect();
+    let amps_e = ylm_amps_2468(&dev_e, &dirs);
+    let sig_e = (acc.iter().map(|v| v * v).sum::<f64>() / n as f64 - mean_e * mean_e).max(0.0).sqrt() / mean_e;
+    println!("      ensemble E8: mean v2 = {:.6} | sigma_tot = {:.4e} | A_2 = {:.4e} | A_4 = {:.4e} | A_6 = {:.4e}",
+        mean_e, sig_e, amps_e[0], amps_e[1], amps_e[2]);
+    println!("      (compare single-seed A_2 median {:.4e})", rows[3].8);
+
+    // v_2(0) volume dependence at three radii, seed 0
+    println!("\n    k0^2 -> 0 intercept of mean v2(E8), seed 0, three volumes");
+    println!("      R_safe | v2(0.25) | v2(0.45) | v2(0.70) | v2(0) extrapolated");
+    println!("      ------------------------------------------------------------------");
+    S2_SHUFFLE.store(0, std::sync::atomic::Ordering::Relaxed);
+    for &rs in [4.5_f64, 6.5, 8.5].iter() {
+        S2_R_SAFE_BITS.store(rs.to_bits(), std::sync::atomic::Ordering::Relaxed);
+        let r_int = rs + 4.5;
+        let r_box = r_int + 3.0;
+        let cx = build_unified_three_messenger_complex(generate_e8_h3_points(r_box, 0.80), r_int);
+        let mut vs = Vec::new();
+        for &kk in [0.25_f64, 0.45, 0.70].iter() {
+            let mut s = 0.0_f64;
+            for d in dirs.iter() {
+                let dx = s2_velocity_pair(&cx, *d, kk);
+                s += (0.5 * (dx.0 + dx.1)).max(0.0).sqrt() / kk;
+            }
+            vs.push(s / n as f64);
+        }
+        // linear fit in k^2
+        let xs2 = [0.0625_f64, 0.2025, 0.49];
+        let xm2 = xs2.iter().sum::<f64>() / 3.0;
+        let ym2 = vs.iter().sum::<f64>() / 3.0;
+        let mut sxy = 0.0_f64;
+        let mut sxx2 = 0.0_f64;
+        for i in 0..3 {
+            sxy += (xs2[i] - xm2) * (vs[i] - ym2);
+            sxx2 += (xs2[i] - xm2) * (xs2[i] - xm2);
+        }
+        let slope = sxy / sxx2;
+        let v0 = ym2 - slope * xm2;
+        println!("      {:>6.1} | {:>9.6} | {:>9.6} | {:>9.6} | {:>15.6}", rs, vs[0], vs[1], vs[2], v0);
+    }
+    println!("\n    [scan time] {:.1} s", t_scan.elapsed().as_secs_f64());
+}
+
 fn s2_ylm_probe_report(e8: &UnifiedThreeMessengerComplex, z3: &UnifiedThreeMessengerComplex) {
     let t_probe = Instant::now();
     let n = 1024usize;
@@ -2386,6 +2563,10 @@ fn main() {
     if std::env::args().any(|a| a == "--s2-reverse-sort") {
         S2_REVERSE_SORT.store(true, std::sync::atomic::Ordering::Relaxed);
         println!("[P3A-T1 diagnostic] --s2-reverse-sort: (x,y,z) tie-break reversed\n");
+    }
+    if std::env::args().any(|a| a == "--s2-vol-scan") {
+        s2_vol_scan_report();
+        return;
     }
     if std::env::args().any(|a| a == "--s2-large-vol") {
         S2_LARGE_VOL.store(true, std::sync::atomic::Ordering::Relaxed);
