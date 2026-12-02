@@ -57,6 +57,10 @@ jobs:
                  --fp-skip-col '^PR$' --fp-zero-tol 1e-12 --fp-zero-lines "$PAT"; then
               echo "  RESULT: $e OK"
             else
+              detail=$(python3 tools/compare_log_numbers.py "logs/$e.log" "$RUNNER_TEMP/$e.out" \
+                 --fp-floor 5e-13 --fp-rel 0.005 --fp-rounded \
+                 --fp-skip-col '^PR$' --fp-zero-tol 1e-12 --fp-zero-lines "$PAT" 2>&1 | grep -m1 "數值不同\|different" || echo "see step log")
+              echo "::error::$e DRIFT -- $detail"
               echo "  RESULT: $e DRIFT"
               failed="$failed $e"
             fi

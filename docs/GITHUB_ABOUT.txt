@@ -1,0 +1,1 @@
+Zero-dependency Rust suite of 7 DEC and conforming P1 -> Schlaefli Regge gravity engines on 3D E8 -> H3 icosahedral quasicrystals (linear/nonlinear Regge, 1024-dir spin-2 Y_lm, dispersive PG / GW250114 near-horizon echo screening).
